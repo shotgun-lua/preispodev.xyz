@@ -25,10 +25,10 @@ def mask_of(im):
     bg = np.isin(lab, list(border))
     # enclosed white holes that are large (gap between straps etc.)
     sizes = ndi.sum(white, lab, range(n + 1))
-    big = np.where(sizes > 900)[0]
+    big = np.where(sizes > 900 * UP * UP)[0]
     bg |= np.isin(lab, [b for b in big if b != 0])
     m = ~bg
-    m = ndi.binary_opening(m, iterations=2)
+    m = ndi.binary_opening(m, iterations=2 * UP)
     m = ndi.binary_fill_holes(m) & ~np.isin(lab, [b for b in big if b != 0 and b not in border]) if False else m
     lab2, n2 = ndi.label(m)
     if n2 > 1:
@@ -38,7 +38,7 @@ def mask_of(im):
     m = ndi.binary_erosion(m, iterations=1)
     return m
 
-def bleed(arr, m, it=8):
+def bleed(arr, m, it=14):
     """push edge colours outward so texture sampling at the seam has no white halo"""
     a = arr.astype(np.float32).copy(); cur = m.copy()
     for _ in range(it):
@@ -54,31 +54,37 @@ def bleed(arr, m, it=8):
         a[ok] = acc[ok] / cnt[ok, None]; cur = cur | ok
     return a.clip(0, 255).astype(np.uint8)
 
-def jpg(arr, q=86):
+def jpg(arr, q=90):
     b = io.BytesIO(); Image.fromarray(arr).save(b, "JPEG", quality=q, optimize=True, progressive=False); return b.getvalue()
 
-def build(imgid, out, depth=0.16, step=5):
-    im = photo(imgid)
+UP = 2
+def build(imgid, out, depth=0.23, step=4):
+    im = photo(imgid).resize((720 * UP, 720 * UP), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
     m = mask_of(im)
     ys, xs = np.where(m); pad = 6
-    y0, y1, x0, x1 = max(ys.min() - pad, 0), min(ys.max() + pad, 719), max(xs.min() - pad, 0), min(xs.max() + pad, 719)
+    L = 720 * UP - 1
+    y0, y1, x0, x1 = max(ys.min() - pad, 0), min(ys.max() + pad, L), max(xs.min() - pad, 0), min(xs.max() + pad, L)
     im = im.crop((x0, x0 and y0 or y0, x1 + 1, y1 + 1)) if False else im.crop((x0, y0, x1 + 1, y1 + 1))
     m = m[y0:y1 + 1, x0:x1 + 1]
     H, W = m.shape
     arr = np.asarray(im)
     front = bleed(arr, m)
     # back: big median smoothing of the fabric inside the mask -> colour zones only
-    sm = Image.fromarray(front).filter(ImageFilter.MedianFilter(21)).filter(ImageFilter.GaussianBlur(3))
+    sm = Image.fromarray(front).filter(ImageFilter.MedianFilter(31)).filter(ImageFilter.GaussianBlur(5))
     back = np.asarray(sm).astype(np.float32) * 0.9
     back = back.clip(0, 255).astype(np.uint8)[:, ::-1]  # mirrored so it lines up when seen from behind
     # height field
     dt = ndi.distance_transform_edt(m)
-    dt = ndi.gaussian_filter(dt, 3)
+    dt = ndi.gaussian_filter(dt, 3 * UP)
+    # steep rim: front photo would stretch there, fade it into smoothed fabric colour
+    w = np.clip(dt / (0.10 * dt.max()), 0, 1); w = w * w * (3 - 2 * w)
+    smooth = np.asarray(sm).astype(np.float32)
+    front = (front.astype(np.float32) * w[..., None] + smooth * (1 - w[..., None])).clip(0, 255).astype(np.uint8)
     scale = max(H, W)
     h = np.sqrt(np.clip(dt, 0, None) / dt.max()) * depth
     # tiny fabric relief from luminance (pockets, seams) on the front only
-    lum = ndi.gaussian_filter(arr.mean(axis=2) / 255.0, 1.2)
-    relief = (lum - ndi.gaussian_filter(lum, 8)) * 0.02
+    lum = ndi.gaussian_filter(arr.mean(axis=2) / 255.0, 1.2 * UP)
+    relief = (lum - ndi.gaussian_filter(lum, 8 * UP)) * 0.02
     gy = list(range(0, H, step)); gx = list(range(0, W, step))
     if gy[-1] != H - 1: gy.append(H - 1)
     if gx[-1] != W - 1: gx.append(W - 1)
