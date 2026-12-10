@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Арсен Васюта — веб-разработчик</title>
+<meta name="claude:search" content="Портфолио фриланс веб-разработчика в палитре Turquoise Navy с ASCII-фактурой и хромированным именем в стиле EXPO 98. При входе посетитель выбирает язык: английский, украинский или русский, затем смотрит работы, таблицу цен, порядок работы и вопросы и пишет на почту.">
+<meta name="description" content="Сайты под ключ: лендинги, визитки, интернет-магазины и редизайн. Дизайн, вёрстка и запуск.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Арсен Васюта — веб-разработчик">
+<meta property="og:description" content="Сайты под ключ для малого бизнеса: лендинги, визитки, интернет-магазины и редизайн.">
+<meta property="og:image" content="https://preispodev.xyz/og.jpg">
+<meta property="og:url" content="https://preispodev.xyz/">
+<link rel="canonical" href="https://preispodev.xyz/">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(!sessionStorage.getItem("pf-picked"))document.documentElement.classList.add("gate-open")}catch(e){document.documentElement.classList.add("gate-open")}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: прямо и по делу, как человек пишет о своей работе
+   IDEA: прайс-лист мастера: имя крупно, работы, таблица цен, как связаться
+   PICTURE: весь первый экран — градиент Turquoise Navy с ASCII и зерном; имя и почта хромом, как EXPO '98; ASCII-плитка по всему сайту
+   COLOUR and TYPE: Turquoise Navy (#D7F9EE #36D9C6 #0D7F7B #062A4A) с ASCII-текстурой, акцент киноварь; Unbounded (хром) + IBM Plex Mono
+   LAYOUT: широкие строки, разделённые линиями, без карточек, без анимаций появления */
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+*{margin:0;padding:0}
+img{display:block;max-width:100%}
+ul,ol{list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+html{font-size:16px;color-scheme:dark;scroll-padding-top:5rem}
+@media (max-width:1920px){html{font-size:.833333vw}}
+@media (max-width:1440px){html{font-size:1.111111vw}}
+@media (max-width:1024px){html{font-size:1.5625vw}}
+@media (max-width:640px){html{font-size:4.444444vw}}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+:root{
+  --turquoise-navy: linear-gradient(in oklab 160deg, #D7F9EE, #36D9C6, #0D7F7B, #062A4A);
+  --bg:#062A4A;
+  --bg-2:#04223D;
+  --bone:#D7F9EE;
+  --bone-2:rgba(215,249,238,.74);
+  --bone-3:rgba(215,249,238,.48);
+  --line:rgba(215,249,238,.16);
+  --verm:#ff5c45;
+  --fh:"Unbounded",system-ui,sans-serif;
+  --fb:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+body{background:var(--bg);color:var(--bone);font-family:var(--fb);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--fh);font-weight:600;letter-spacing:-.03em;line-height:1.05}
+::selection{background:var(--verm);color:var(--bone)}
+body{background-color:var(--bg);background-repeat:repeat}
+@property --sx{syntax:'<number>';inherits:false;initial-value:30}
+@property --sy{syntax:'<number>';inherits:false;initial-value:46}
+.chrome{
+  background-color:#cfe3e6;
+  background-image:linear-gradient(180deg,#ffffff 0%,#dfeef1 30%,#7f9ca6 48%,#1d3c48 51%,#8fcfc8 60%,#f4fdff 80%,#9fb9c0 100%);
+  background-size:150% 190%;
+  background-position:calc(var(--sx) * 1%) calc(var(--sy) * 1%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  transition:--sx 1s cubic-bezier(.2,.8,.2,1),--sy 1s cubic-bezier(.2,.8,.2,1);
+}
+.fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
+h2.chrome,h3.chrome,.nm .chrome,.hname.chrome{padding-bottom:.14em;width:fit-content;max-width:100%}
+.nm .chrome{display:inline-block}
+main .wrap,.ftr .wrap{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.chrome{transition:none}}
+.wrap{max-width:120rem;margin-inline:auto;padding-inline:1.5rem}
+@media (min-width:1024px){.wrap{padding-inline:3rem}}
+.sec{padding-block:5rem;border-top:1px solid var(--line)}
+@media (min-width:1024px){.sec{padding-block:7rem}}
+.sec h2{font-size:2.25rem}
+@media (min-width:1024px){.sec h2{font-size:3.5rem}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:0 1.75rem;background:var(--verm);color:var(--bone);font-weight:600;font-size:1rem;text-decoration:none;transition:background .2s cubic-bezier(.16,1,.3,1),color .2s cubic-bezier(.16,1,.3,1),transform .15s cubic-bezier(.16,1,.3,1)}
+.btn:active,.copy:active,.faq-b:active{transform:scale(.97)}
+.tl{position:relative}
+.tl::after{content:"";position:absolute;inset:-.6rem -.5rem}
+.btn:hover{background:var(--bone);color:var(--bg)}
+.tl{color:var(--verm);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;transition:color .2s}
+.tl:hover{color:var(--bone)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--verm);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<style>
+.hdr{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .3s}
+.hdr.sc{border-bottom-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:4.5rem}
+.hname{font-family:var(--fh);font-weight:600;font-size:1rem;letter-spacing:-.02em;text-decoration:none}
+.hnav{display:flex;gap:2rem;font-size:.9375rem}
+.hnav a{text-decoration:none;color:var(--bone-2);transition:color .2s cubic-bezier(.16,1,.3,1);padding-block:.75rem}
+.hnav a:hover{color:var(--bone)}
+.hnav .opt{display:none}
+.hnav .go{color:var(--verm)}
+@media (min-width:768px){.hnav .opt{display:inline}}
+</style>
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="#top" class="hname chrome" data-me="name"></a>
+    <nav class="hnav" data-ta="nav.aria" aria-label="Навигация">
+      <a class="opt" href="#works" data-t="nav.works">Работы</a>
+      <a class="opt" href="#services" data-t="nav.services">Услуги и цены</a>
+      <a class="opt" href="#faq" data-t="nav.faq">Вопросы</a>
+      <a class="go" href="#contact" data-t="nav.contact">Написать мне</a>
+    </nav>
+    <div class="langs" role="group" data-ta="langs.aria" aria-label="Язык сайта"><button type="button" data-lang="en">EN</button><button type="button" data-lang="uk">UA</button><button type="button" data-lang="ru">RU</button></div>
+  </div>
+</header>
+
+<!-- ================= LANGUAGE GATE ================= -->
+<style>
+.gate{display:none;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;padding:2rem 1.5rem;background:var(--bg);background-image:inherit;transition:opacity .35s cubic-bezier(.16,1,.3,1)}
+html.gate-open{overflow:hidden}
+html.gate-open .gate{display:flex}
+.gate.closing{opacity:0}
+.gate-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2.5rem;text-align:center}
+.gate-t{font-size:.9375rem;line-height:1.7;color:var(--bone-2)}
+.gate-btns{display:flex;flex-direction:column;align-items:center;gap:.75rem}
+.gate-btns button{padding:.15em .5em;border-radius:.2em;font-family:var(--fh);font-weight:700;text-transform:uppercase;letter-spacing:-.01em;line-height:1.15;font-size:clamp(2.2rem,8vw,4.6rem);transition:transform .15s cubic-bezier(.16,1,.3,1)}
+.gate-btns button:hover{transform:scale(1.02)}
+.gate-btns button:active{transform:scale(.97)}
+.gate-btns button:focus-visible{outline:2px solid var(--verm);outline-offset:4px}
+.gate-btns .chrome{display:inline-block;padding-bottom:.12em}
+.langs{display:flex;gap:.25rem;margin-left:1rem}
+.langs button{min-width:2.75rem;min-height:2.75rem;font-size:.8125rem;font-weight:600;color:var(--bone-3);transition:color .2s cubic-bezier(.16,1,.3,1),transform .15s cubic-bezier(.16,1,.3,1)}
+.langs button:hover{color:var(--bone)}
+.langs button:active{transform:scale(.97)}
+.langs button[aria-pressed=true]{color:var(--bone);text-decoration:underline;text-decoration-color:var(--verm);text-underline-offset:.35em;text-decoration-thickness:2px}
+.hdr .wrap{gap:.75rem}
+.hnav{margin-left:auto}
+.hname{white-space:nowrap}
+@media (max-width:520px){.hnav .go{display:none}.langs{margin-left:auto}.langs button{min-width:2.5rem}}
+</style>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
+  <div class="gate-in">
+    <p class="gate-t" id="gateT">Choose your language<br>Оберіть мову<br>Выберите язык</p>
+    <div class="gate-btns">
+      <button type="button" data-pick="en" lang="en"><span class="chrome">English</span></button>
+      <button type="button" data-pick="uk" lang="uk"><span class="chrome">Українська</span></button>
+      <button type="button" data-pick="ru" lang="ru"><span class="chrome">Русский</span></button>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<style>
+.hero{position:relative;overflow:hidden;min-height:calc(100svh - 4.5rem);display:flex;background:linear-gradient(160deg, #D7F9EE, #36D9C6, #0D7F7B, #062A4A)}
+@supports (background:linear-gradient(in oklab 160deg,red,blue)){.hero{background:var(--turquoise-navy)}}
+.hero>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-in{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;justify-content:flex-start;gap:2.5rem;padding-block:2rem 4.5rem}
+.hero-top{order:2}
+.hero h1{order:1}
+.hero h1{font-size:15vw;font-weight:700;line-height:.98;letter-spacing:-.01em;text-transform:uppercase;cursor:default;padding-bottom:.12em}
+.hero h1 span{display:block;width:fit-content;white-space:nowrap}
+.hero-row{display:grid;gap:2rem}
+.intro{font-size:1.375rem;line-height:1.45;max-width:34ch;color:#062A4A;font-weight:500}
+.hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem 2rem}
+.hero .tl{color:#D7F9EE;font-weight:600;text-decoration-color:rgba(215,249,238,.6)}
+.hero .tl:hover{color:#fff}
+.hero-meta{display:flex;flex-wrap:wrap;gap:.5rem 2.5rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(215,249,238,.22);font-size:.9375rem;color:rgba(215,249,238,.8)}
+.hero-meta b{font-weight:500;color:#D7F9EE}
+.hero-meta .tl{color:#D7F9EE}
+
+@media (min-width:1024px){
+  .hero-in{padding-block:2.5rem 4rem;gap:3rem}
+  .hero-row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end;gap:3rem}
+
+  .hero-act{justify-content:flex-end}
+  .intro{font-size:1.75rem}
+}
+</style>
+<section class="hero" id="hero">
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <h1 id="heroName" class="chrome"></h1>
+    <div class="hero-top">
+      <div class="hero-row">
+        <p class="intro" data-t="hero.intro">Делаю сайты для малого бизнеса и личных брендов: лендинги, визитки, интернет-магазины и редизайн старых сайтов. Сам рисую дизайн, сам верстаю и сам запускаю.</p>
+        <div class="hero-act">
+          <a class="btn" href="#contact" data-t="hero.cta">Обсудить проект</a>
+          <a class="tl" href="#services" data-t="hero.price">Сколько стоит</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORKS ================= -->
+<style>
+.works{margin-top:3rem}
+.work{display:grid;gap:1.5rem;padding-block:2.5rem;border-top:1px solid var(--line)}
+.work:first-child{border-top:0;padding-top:0}
+.shot{position:relative;aspect-ratio:16/10;background:var(--bg-2);border:1px solid var(--line);overflow:hidden;transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));transition:transform .15s cubic-bezier(.16,1,.3,1)}
+.shot-link{display:block}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.shot .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:2rem;text-align:center;color:var(--bone-3);font-size:.9375rem}
+.work h3{font-size:1.5rem}
+.wmeta{margin-top:.5rem;color:var(--bone-2);font-size:.9375rem}
+.wdesc{margin-top:1.25rem;max-width:44ch;color:var(--bone-2)}
+.wlink{display:inline-block;margin-top:1.25rem}
+.works-note{margin-top:1rem;color:var(--bone-3);font-size:.9375rem}
+@media (min-width:1024px){
+  .work{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:3rem;padding-block:3.5rem}
+  .work h3{font-size:2rem}
+  .work.noimg{grid-template-columns:minmax(0,1fr)}
+  .work.noimg>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:3rem;align-content:start}
+  .work.noimg h3{grid-row:1 / span 4}
+  .work.noimg>div>*:not(h3){grid-column:2}
+  .work.noimg .wmeta{margin-top:.6rem}
+}
+</style>
+<section class="sec" id="works">
+  <div class="wrap">
+    <h2 class="chrome" data-t="works.h">Работы</h2>
+    <p class="works-note" id="worksNote" data-t="works.note">Сайты сделаны целиком: дизайн, вёрстка и рабочие формы. BSAFE — редизайн действующего магазина, «Варка» и «Мята» — концепты для вымышленных бизнесов.</p>
+    <div class="works" id="worksList"></div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<style>
+.svc-top{display:grid;gap:1.5rem}
+.svc-lead{max-width:48ch;color:var(--bone-2)}
+.ptab{width:100%;margin-top:3rem;border-collapse:collapse}
+.ptab th{text-align:left;font-weight:500;font-size:.875rem;color:var(--bone-3);padding:0 1.5rem 1rem 0;border-bottom:1px solid var(--line)}
+.ptab td{padding:1.75rem 1.5rem 1.75rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ptab th:last-child,.ptab td:last-child{text-align:right;padding-right:0}
+.ptab .nm{font-family:var(--fh);font-weight:600;font-size:1.375rem;letter-spacing:-.02em;white-space:nowrap}
+.ptab .ds{color:var(--bone-2);max-width:40ch}
+.ptab .tm{white-space:nowrap;color:var(--bone-2)}
+.ptab .pr{font-family:var(--fh);font-weight:600;font-size:1.375rem;white-space:nowrap;color:var(--verm)}
+.incl{margin-top:2rem;max-width:60ch;color:var(--bone-2)}
+@media (min-width:1024px){.svc-top{grid-template-columns:1fr 1fr;align-items:end}.svc-lead{justify-self:end}}
+@media (max-width:767px){
+  .ptab thead{display:none}
+  .ptab tr{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;padding-block:1.5rem;border-bottom:1px solid var(--line)}
+  .ptab td{display:block;padding:0;border:0;text-align:left!important}
+  .ptab .ds{grid-row:3}
+  .ptab .tm{grid-row:4;font-size:.9375rem}
+  .ptab .tm::before{content:attr(data-l)}
+  .ptab .pr{grid-row:2}
+}
+</style>
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="svc-top">
+      <h2 class="chrome" data-t="svc.h">Услуги и цены</h2>
+      <p class="svc-lead" data-t="svc.lead">Цены ориентировочные. Точную сумму называю после короткого разговора о задаче, до начала работы.</p>
+    </div>
+    <table class="ptab">
+      <thead><tr><th data-t="th.what">Что делаю</th><th data-t="th.inside">Что внутри</th><th data-t="th.term">Срок</th><th data-t="th.price">Цена</th></tr></thead>
+      <tbody id="svcRows"></tbody>
+    </table>
+    <p class="incl" data-t="svc.incl">В любой проект входит адаптив под телефоны, базовое SEO, правки по ходу работы и помощь с хостингом и доменом.</p>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<style>
+.steps{margin-top:3rem}
+.steps li{display:grid;gap:.75rem;padding-block:1.75rem;border-top:1px solid var(--line)}
+.steps h3{font-size:1.25rem}
+.steps p{color:var(--bone-2);max-width:56ch}
+@media (min-width:1024px){.steps li{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:3rem;padding-block:2.25rem}.steps h3{font-size:1.5rem}.steps p{font-size:1.125rem}}
+</style>
+<section class="sec" id="process">
+  <div class="wrap">
+    <h2 class="chrome" data-t="proc.h">Как проходит работа</h2>
+    <ol class="steps">
+      <li><h3 class="chrome" data-t="proc.1h">Разговор о задаче</h3><p data-t="proc.1p">Переписываемся: чем вы занимаетесь, кто ваши клиенты, какие сайты нравятся. В конце фиксируем задачу, срок и цену.</p></li>
+      <li><h3 class="chrome" data-t="proc.2h">Дизайн главной</h3><p data-t="proc.2p">Собираю макет первой страницы и показываю вам. Правим вместе, пока вы не скажете, что это то, что нужно.</p></li>
+      <li><h3 class="chrome" data-t="proc.3h">Вёрстка и наполнение</h3><p data-t="proc.3p">Делаю остальные страницы, подключаю формы и всё, что нужно. По ходу показываю, как продвигается работа.</p></li>
+      <li><h3 class="chrome" data-t="proc.4h">Запуск</h3><p data-t="proc.4p">Размещаю сайт на хостинге, подключаю домен, проверяю его на телефонах и передаю вам все доступы.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<style>
+.about{display:grid;gap:2rem}
+.about-t{display:flex;flex-direction:column;gap:1.25rem;max-width:58ch}
+.about-t p{color:var(--bone-2)}
+.about-t p:first-child{font-size:1.375rem;line-height:1.45;color:var(--bone)}
+@media (min-width:1024px){.about{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:3rem}.about-t p:first-child{font-size:1.625rem}}
+</style>
+<section class="sec" id="about">
+  <div class="wrap about">
+    <h2 class="chrome" data-t="about.h">Обо мне</h2>
+    <div class="about-t">
+      <p data-t="about.p1" data-name>Меня зовут <span data-me="name"></span>. Я делаю сайты на фрилансе и веду каждый проект сам, от первого сообщения до запуска.</p>
+      <p data-t="about.p2">Мне важно, чтобы человек, который зашёл на сайт, сразу понял, куда попал и что делать дальше. Поэтому я начинаю не с красивых эффектов, а с того, что ваш клиент должен увидеть первым.</p>
+      <p data-t="about.p3">Работаю с HTML, CSS и JavaScript, макеты собираю в Figma. После запуска остаюсь на связи и помогаю, если нужно что-то поменять.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<style>
+.faq{display:grid;gap:2rem}
+.faq-row{border-top:1px solid var(--line)}
+.faq-row:last-child{border-bottom:1px solid var(--line)}
+.faq-row h3{font:inherit}
+.faq-b{width:100%;display:flex;justify-content:space-between;align-items:center;gap:2rem;padding-block:1.5rem;text-align:left}
+.faq-q{font-weight:500;font-size:1.1875rem;line-height:1.35}
+.plus{font-size:1.75rem;line-height:1;color:var(--verm);transition:transform .3s cubic-bezier(.16,1,.3,1);flex:none}
+.faq-b[aria-expanded=true] .plus{transform:rotate(45deg)}
+.faq-p{height:0;overflow:hidden;transition:height .4s cubic-bezier(.16,1,.3,1)}
+.faq-p p{padding-bottom:1.75rem;max-width:60ch;color:var(--bone-2)}
+@media (min-width:1024px){.faq{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:3rem}.faq-q{font-size:1.375rem}}
+</style>
+<section class="sec" id="faq">
+  <div class="wrap faq">
+    <h2 class="chrome" data-t="faq.h">Вопросы</h2>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<style>
+.contact{background:rgba(4,34,61,.55)}
+.contact h2{max-width:16ch}
+.ctext{margin-top:1.5rem;max-width:48ch;color:var(--bone-2);font-size:1.125rem}
+.bigmail{display:inline-block;margin-top:3rem;font-family:var(--fh);font-weight:700;font-size:7.2vw;letter-spacing:-.02em;line-height:1.15;text-decoration:none;overflow-wrap:anywhere;padding-bottom:.1em}
+.cact{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;margin-top:2rem}
+.copy{min-height:2.75rem;padding:0 1.25rem;border:1px solid var(--line);font-size:.9375rem;transition:border-color .2s cubic-bezier(.16,1,.3,1),transform .15s cubic-bezier(.16,1,.3,1)}
+.copy:hover{border-color:var(--bone)}
+.cnote{font-size:.9375rem;color:var(--bone-3)}
+@media (min-width:1024px){.bigmail{font-size:4.6rem}}
+</style>
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <h2 class="chrome" data-t="ct.h">Расскажите, какой сайт вам нужен</h2>
+    <p class="ctext" data-t="ct.text">Напишите пару строк о себе и о задаче. Отвечу в течение дня, задам вопросы и назову цену.</p>
+    <a class="bigmail chrome" data-me="mail" href="#"></a>
+    <div class="cact">
+      <button class="copy" id="copyMail" type="button" data-t="ct.copy">Скопировать почту</button>
+      <span id="tgWrap" hidden><span data-t="ct.tg">или в Telegram:</span> <a class="tl" id="tgLink" href="#" target="_blank" rel="noopener noreferrer"></a></span>
+      <span class="cnote" id="copyNote" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<style>
+.ftr .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding-block:2rem;border-top:1px solid var(--line);font-size:.9375rem;color:var(--bone-3)}
+.ftr a{color:var(--bone-2);text-decoration:none;padding-block:.75rem}
+.ftr a:hover{color:var(--bone)}
+</style>
+<footer class="ftr">
+  <div class="wrap">
+    <p>© 2026 <span data-me="name"></span></p>
+    <a href="#top" data-t="ftr.top">Наверх</a>
+  </div>
+</footer>
+
+<style>
+/* больше хрома: линии между разделами, ободки кнопок, активный язык */
+.sec{border-top:2px solid transparent;border-image:linear-gradient(90deg,rgba(207,227,230,0),#cfe3e6 12%,#ffffff 30%,#4f6a74 48%,#0b2c3c 52%,#8fcfc8 62%,#f1fdff 78%,rgba(207,227,230,0)) 1}
+.btn{border:2px solid transparent;background:linear-gradient(var(--verm),var(--verm)) padding-box,linear-gradient(180deg,#ffffff 0%,#cfe3e6 30%,#4f6a74 50%,#1d3c48 54%,#8fcfc8 70%,#f1fdff 100%) border-box}
+.btn:hover{background:linear-gradient(var(--bone),var(--bone)) padding-box,linear-gradient(180deg,#ffffff 0%,#cfe3e6 30%,#4f6a74 50%,#1d3c48 54%,#8fcfc8 70%,#f1fdff 100%) border-box}
+.copy{border:2px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(180deg,#ffffff 0%,#cfe3e6 30%,#4f6a74 50%,#1d3c48 54%,#8fcfc8 70%,#f1fdff 100%) border-box}
+.copy:hover{background:linear-gradient(#0a3557,#0a3557) padding-box,linear-gradient(180deg,#ffffff 0%,#cfe3e6 30%,#4f6a74 50%,#1d3c48 54%,#8fcfc8 70%,#f1fdff 100%) border-box}
+.langs button[aria-pressed=true]{text-decoration:none;box-shadow:inset 0 -2px 0 #cfe3e6}
+</style>
+<script type="module">
+{
+/* ================================================================
+   ТВОИ ДАННЫЕ — меняй только здесь
+   ================================================================ */
+const ME = {
+  email: "preispodev@gmail.com",
+  telegram: ""            // ник без @; пусто = строка с Telegram не показывается
+};
+const LINKS = {
+  bsafe: { url: "/bsafe/", img: "img/bsafe.webp" },
+  varka: { url: "/varka/", img: "img/varka.webp" },
+  myata: { url: "/myata/", img: "img/myata.webp" }
+};
+
+/* Тексты сайта на трёх языках. Ключи t-* совпадают с data-t в разметке. */
+const I18N = {
+  ru: {
+    name: "Арсен Васюта", title: "Арсен Васюта — веб-разработчик",
+    desc: "Сайты под ключ: лендинги, визитки, интернет-магазины и редизайн. Дизайн, вёрстка и запуск.",
+    t: {
+      "nav.aria": "Навигация", "nav.works": "Работы", "nav.services": "Услуги и цены", "nav.faq": "Вопросы", "nav.contact": "Написать мне",
+      "hero.intro": "Делаю сайты для малого бизнеса и личных брендов: лендинги, визитки, интернет-магазины и редизайн старых сайтов. Сам рисую дизайн, сам верстаю и сам запускаю.",
+      "hero.cta": "Обсудить проект", "hero.price": "Сколько стоит",
+      "works.h": "Работы", "works.note": "Сайты сделаны целиком: дизайн, вёрстка и рабочие формы. BSAFE — редизайн действующего магазина, «Варка» и «Мята» — концепты для вымышленных бизнесов.",
+      "svc.h": "Услуги и цены", "svc.lead": "Цены ориентировочные. Точную сумму называю после короткого разговора о задаче, до начала работы.",
+      "th.what": "Что делаю", "th.inside": "Что внутри", "th.term": "Срок", "th.price": "Цена",
+      "svc.incl": "В любой проект входит адаптив под телефоны, базовое SEO, правки по ходу работы и помощь с хостингом и доменом.",
+      "proc.h": "Как проходит работа",
+      "proc.1h": "Разговор о задаче", "proc.1p": "Переписываемся: чем вы занимаетесь, кто ваши клиенты, какие сайты нравятся. В конце фиксируем задачу, срок и цену.",
+      "proc.2h": "Дизайн главной", "proc.2p": "Собираю макет первой страницы и показываю вам. Правим вместе, пока вы не скажете, что это то, что нужно.",
+      "proc.3h": "Вёрстка и наполнение", "proc.3p": "Делаю остальные страницы, подключаю формы и всё, что нужно. По ходу показываю, как продвигается работа.",
+      "proc.4h": "Запуск", "proc.4p": "Размещаю сайт на хостинге, подключаю домен, проверяю его на телефонах и передаю вам все доступы.",
+      "about.h": "Обо мне",
+      "about.p1": "Меня зовут {name}. Я делаю сайты на фрилансе и веду каждый проект сам, от первого сообщения до запуска.",
+      "about.p2": "Мне важно, чтобы человек, который зашёл на сайт, сразу понял, куда попал и что делать дальше. Поэтому я начинаю не с красивых эффектов, а с того, что ваш клиент должен увидеть первым.",
+      "about.p3": "Работаю с HTML, CSS и JavaScript, макеты собираю в Figma. После запуска остаюсь на связи и помогаю, если нужно что-то поменять.",
+      "faq.h": "Вопросы", "ct.h": "Расскажите, какой сайт вам нужен",
+      "ct.text": "Напишите пару строк о себе и о задаче. Отвечу в течение дня, задам вопросы и назову цену.",
+      "ct.copy": "Скопировать почту", "ct.tg": "или в Telegram:", "ftr.top": "Наверх", "langs.aria": "Язык сайта"
+    },
+    copied: "Почта скопирована", open: "Открыть сайт", term: "Срок: ",
+    works: { bsafe: ["BSAFE", "Редизайн магазина спецодежды, концепт", "Новый вид для действующего магазина be-safe.com.ua: каталог с фильтрами, выбор размера и роста, корзина, подбор размера по меркам, оптовая заявка и чат-помощник, который отвечает про доставку, возврат и размеры. Цены и условия взяты с текущего сайта."],
+             varka: ["Варка", "Интернет-магазин кофе, концепт", "Магазин небольшой обжарочной: каталог с выбором веса и помола, корзина, оформление заказа с доставкой Новой Почтой, дата ближайшей обжарки считается сама. Политика конфиденциальности и условия возврата — на месте."],
+             myata: ["Мята", "Сайт стоматологии, концепт", "Визитка клиники: цены таблицей, как проходит первый визит, онлайн-запись с выбором дня и свободного времени и отметка «открыто сейчас» по часам работы."] },
+    services: [["Лендинг", "Одна страница под продукт или услугу, с формой заявки", "3–4 дня", "от $40"],
+               ["Сайт-визитка", "Несколько страниц: о вас, услуги, работы, контакты", "4–5 дней", "от $50"],
+               ["Интернет-магазин", "Каталог, корзина и оформление заказа", "от 10 дней", "от $125"],
+               ["Редизайн", "Новый вид и нормальная скорость для сайта, который уже есть", "4–7 дней", "от $40"]],
+    faq: [["Сколько стоит сайт?", "Зависит от объёма: простой лендинг стоит от $40, многостраничный сайт или магазин дороже. Точную цену называю после короткого разговора о задаче, до начала работы."],
+          ["Сколько времени занимает разработка?", "Лендинг обычно делаю за 3–4 дня, сайт-визитку до недели, магазин от 10 дней. Срок фиксируем заранее."],
+          ["Что нужно от меня?", "Тексты, логотип и фотографии, если они есть. Если нет, помогу собрать структуру и подскажу, где взять хорошие изображения."],
+          ["Как проходит оплата?", "Обычно половина перед стартом и половина после сдачи готового сайта."],
+          ["Поможете с хостингом и доменом?", "Да. Подскажу, где разместить сайт, подключу домен и всё настрою, вам останется только открыть ссылку."]]
+  },
+  uk: {
+    name: "Арсен Васюта", title: "Арсен Васюта — веб-розробник",
+    desc: "Сайти під ключ: лендинги, візитки, інтернет-магазини й редизайн. Дизайн, верстка й запуск.",
+    t: {
+      "nav.aria": "Навігація", "nav.works": "Роботи", "nav.services": "Послуги й ціни", "nav.faq": "Питання", "nav.contact": "Написати мені",
+      "hero.intro": "Роблю сайти для малого бізнесу та особистих брендів: лендинги, візитки, інтернет-магазини й редизайн старих сайтів. Сам малюю дизайн, сам верстаю і сам запускаю.",
+      "hero.cta": "Обговорити проєкт", "hero.price": "Скільки коштує",
+      "works.h": "Роботи", "works.note": "Сайти зроблені повністю: дизайн, верстка й робочі форми. BSAFE — редизайн діючого магазину, «Варка» і «Мята» — концепти для вигаданих бізнесів.",
+      "svc.h": "Послуги й ціни", "svc.lead": "Ціни орієнтовні. Точну суму називаю після короткої розмови про задачу, до початку роботи.",
+      "th.what": "Що роблю", "th.inside": "Що всередині", "th.term": "Термін", "th.price": "Ціна",
+      "svc.incl": "У будь-який проєкт входить адаптив під телефони, базове SEO, правки під час роботи й допомога з хостингом і доменом.",
+      "proc.h": "Як проходить робота",
+      "proc.1h": "Розмова про задачу", "proc.1p": "Листуємося: чим ви займаєтеся, хто ваші клієнти, які сайти подобаються. Наприкінці фіксуємо задачу, термін і ціну.",
+      "proc.2h": "Дизайн головної", "proc.2p": "Збираю макет першої сторінки й показую вам. Правимо разом, доки ви не скажете, що це те, що потрібно.",
+      "proc.3h": "Верстка й наповнення", "proc.3p": "Роблю решту сторінок, підключаю форми й усе, що потрібно. По ходу показую, як просувається робота.",
+      "proc.4h": "Запуск", "proc.4p": "Розміщую сайт на хостингу, підключаю домен, перевіряю його на телефонах і передаю вам усі доступи.",
+      "about.h": "Про мене",
+      "about.p1": "Мене звати {name}. Я роблю сайти на фрилансі й веду кожен проєкт сам, від першого повідомлення до запуску.",
+      "about.p2": "Мені важливо, щоб людина, яка зайшла на сайт, одразу зрозуміла, куди потрапила й що робити далі. Тому я починаю не з красивих ефектів, а з того, що ваш клієнт має побачити першим.",
+      "about.p3": "Працюю з HTML, CSS і JavaScript, макети збираю у Figma. Після запуску залишаюся на зв'язку й допомагаю, якщо треба щось змінити.",
+      "faq.h": "Питання", "ct.h": "Розкажіть, який сайт вам потрібен",
+      "ct.text": "Напишіть кілька рядків про себе й про задачу. Відповім протягом дня, поставлю питання й назву ціну.",
+      "ct.copy": "Скопіювати пошту", "ct.tg": "або в Telegram:", "ftr.top": "Нагору", "langs.aria": "Мова сайту"
+    },
+    copied: "Пошту скопійовано", open: "Відкрити сайт", term: "Термін: ",
+    works: { bsafe: ["BSAFE", "Редизайн магазину спецодягу, концепт", "Новий вигляд для діючого магазину be-safe.com.ua: каталог із фільтрами, вибір розміру й зросту, кошик, підбір розміру за мірками, оптова заявка й чат-помічник, що відповідає про доставку, повернення й розміри. Ціни та умови взяті з поточного сайту."],
+             varka: ["Варка", "Інтернет-магазин кави, концепт (сайт російською)", "Магазин невеликої обсмажувальні: каталог із вибором ваги й помелу, кошик, оформлення замовлення з доставкою Новою Поштою, дата найближчого обсмаження рахується сама. Політика конфіденційності й умови повернення — на місці."],
+             myata: ["М'ята", "Сайт стоматології, концепт (сайт російською)", "Візитка клініки: ціни таблицею, як проходить перший візит, онлайн-запис із вибором дня й вільного часу та позначка «відчинено зараз» за годинами роботи."] },
+    services: [["Лендинг", "Одна сторінка під продукт або послугу, з формою заявки", "3–4 дні", "від $40"],
+               ["Сайт-візитка", "Кілька сторінок: про вас, послуги, роботи, контакти", "4–5 днів", "від $50"],
+               ["Інтернет-магазин", "Каталог, кошик і оформлення замовлення", "від 10 днів", "від $125"],
+               ["Редизайн", "Новий вигляд і нормальна швидкість для сайту, який уже є", "4–7 днів", "від $40"]],
+    faq: [["Скільки коштує сайт?", "Залежить від обсягу: простий лендинг коштує від $40, багатосторінковий сайт або магазин дорожче. Точну ціну називаю після короткої розмови про задачу, до початку роботи."],
+          ["Скільки часу займає розробка?", "Лендинг зазвичай роблю за 3–4 дні, сайт-візитку до тижня, магазин від 10 днів. Термін фіксуємо заздалегідь."],
+          ["Що потрібно від мене?", "Тексти, логотип і фотографії, якщо вони є. Якщо ні, допоможу зібрати структуру й підкажу, де взяти гарні зображення."],
+          ["Як відбувається оплата?", "Зазвичай половина перед стартом і половина після здачі готового сайту."],
+          ["Допоможете з хостингом і доменом?", "Так. Підкажу, де розмістити сайт, підключу домен і все налаштую — вам залишиться тільки відкрити посилання."]]
+  },
+  en: {
+    name: "Arsen Vasiuta", title: "Arsen Vasiuta — web developer",
+    desc: "Turnkey websites: landing pages, business-card sites, online stores and redesigns. Design, code and launch.",
+    t: {
+      "nav.aria": "Navigation", "nav.works": "Work", "nav.services": "Services & prices", "nav.faq": "FAQ", "nav.contact": "Contact me",
+      "hero.intro": "I build websites for small businesses and personal brands: landing pages, business-card sites, online stores and redesigns of old sites. I design, code and launch them myself.",
+      "hero.cta": "Discuss a project", "hero.price": "What it costs",
+      "works.h": "Work", "works.note": "Complete websites: design, code and working forms. BSAFE is a redesign of a live store; Varka and Myata are concepts for fictional businesses.",
+      "svc.h": "Services & prices", "svc.lead": "Prices are approximate. I give the exact amount after a short chat about the task, before any work starts.",
+      "th.what": "What I make", "th.inside": "What's included", "th.term": "Time", "th.price": "Price",
+      "svc.incl": "Every project includes a mobile-friendly layout, basic SEO, revisions along the way and help with hosting and a domain.",
+      "proc.h": "How the work goes",
+      "proc.1h": "Talking about the task", "proc.1p": "We message each other: what you do, who your customers are, which sites you like. At the end we agree on the task, the deadline and the price.",
+      "proc.2h": "Home page design", "proc.2p": "I put together a mock-up of the first page and show it to you. We adjust it together until you say it's what you need.",
+      "proc.3h": "Layout and content", "proc.3p": "I build the remaining pages and connect the forms and anything else you need. Along the way I show you how it's going.",
+      "proc.4h": "Launch", "proc.4p": "I put the site on hosting, connect the domain, check it on phones and hand over all the access details.",
+      "about.h": "About me",
+      "about.p1": "My name is {name}. I build websites as a freelancer and run every project myself, from the first message to launch.",
+      "about.p2": "What matters to me is that someone who lands on the site understands right away where they are and what to do next. So I don't start with flashy effects, I start with what your customer should see first.",
+      "about.p3": "I work with HTML, CSS and JavaScript and design mock-ups in Figma. After launch I stay in touch and help if something needs changing.",
+      "faq.h": "FAQ", "ct.h": "Tell me what kind of website you need",
+      "ct.text": "Write a couple of lines about yourself and the task. I'll reply within a day, ask a few questions and give you a price.",
+      "ct.copy": "Copy email", "ct.tg": "or on Telegram:", "ftr.top": "Back to top", "langs.aria": "Site language"
+    },
+    copied: "Email copied", open: "Open site", term: "Time: ",
+    works: { bsafe: ["BSAFE", "Workwear store redesign, concept (site in Ukrainian)", "A new look for the live store be-safe.com.ua: filtered catalogue, size and height picker, cart, size finder from body measurements, wholesale request form and a chat assistant that answers about delivery, returns and sizing. Prices and terms come from the current site."],
+             varka: ["Varka", "Coffee online store, concept (site in Russian)", "Store for a small coffee roastery: catalogue with weight and grind options, cart, checkout with Nova Poshta delivery, and the next roast date worked out automatically. Privacy policy and returns policy included."],
+             myata: ["Myata", "Dental clinic website, concept (site in Russian)", "Clinic website: price table, what happens at the first visit, online booking with a choice of day and free time, and an “open now” status based on opening hours."] },
+    services: [["Landing page", "One page for a product or service, with an enquiry form", "3–4 days", "from $40"],
+               ["Business-card site", "A few pages: about you, services, work, contacts", "4–5 days", "from $50"],
+               ["Online store", "Catalogue, cart and checkout", "from 10 days", "from $125"],
+               ["Redesign", "A new look and decent speed for a site you already have", "4–7 days", "from $40"]],
+    faq: [["How much does a website cost?", "It depends on the scope: a simple landing page starts at $40, a multi-page site or a store costs more. I give the exact price after a short chat about the task, before work begins."],
+          ["How long does it take?", "A landing page usually takes 3–4 days, a business-card site up to a week, a store from 10 days. We agree on the deadline in advance."],
+          ["What do you need from me?", "Texts, a logo and photos, if you have them. If not, I'll help put together the structure and suggest where to get good images."],
+          ["How does payment work?", "Usually half before the start and half after the finished site is handed over."],
+          ["Can you help with hosting and a domain?", "Yes. I'll suggest where to host the site, connect the domain and set everything up, so all you have to do is open the link."]]
+  }
+};
+const WORK_ORDER = ["bsafe", "varka", "myata"];
+
+/* ================================================================ */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+/* ===== Язык: выбор при входе + переключатель в шапке ===== */
+let LANG = "ru";
+function applyLang(lang) {
+  const L = I18N[lang] || I18N.ru;
+  LANG = I18N[lang] ? lang : "ru";
+  document.documentElement.lang = LANG === "uk" ? "uk" : LANG;
+  document.title = L.title;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', L.desc);
+  $$('[data-t]').forEach(el => {
+    const v = L.t[el.dataset.t]; if (v == null) return;
+    if (el.hasAttribute('data-name')) el.innerHTML = esc(v).replace('{name}', `<span data-me="name">${esc(L.name)}</span>`);
+    else el.textContent = v;
+  });
+  $$('[data-ta]').forEach(el => el.setAttribute('aria-label', L.t[el.dataset.ta]));
+  $('#heroName').innerHTML = L.name.split(' ').map(w => `<span>${esc(w)}</span>`).join(' ');
+  $('#heroName').setAttribute('aria-label', L.name);
+  $$('[data-me=name]').forEach(el => el.textContent = L.name);
+  $('#worksList').innerHTML = WORK_ORDER.map(k => {
+    const [title, type, desc] = L.works[k], { url, img } = LINKS[k];
+    return `
+    <article class="work">
+      <a class="shot-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><div class="shot"><img src="${esc(img)}" alt="" width="1200" height="750" loading="lazy"></div></a>
+      <div>
+        <h3 class="chrome">${esc(title)}</h3>
+        <p class="wmeta">${esc(type)}, 2026</p>
+        <p class="wdesc">${esc(desc)}</p>
+        <a class="tl wlink" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(L.open)}</a>
+      </div>
+    </article>`; }).join('');
+  $('#svcRows').innerHTML = L.services.map(([n, d, t, p]) => `<tr><td class="nm"><span class="chrome">${esc(n)}</span></td><td class="ds">${esc(d)}</td><td class="tm" data-l="${esc(L.term)}">${esc(t)}</td><td class="pr">${esc(p)}</td></tr>`).join('');
+  $('#faqList').innerHTML = L.faq.map(([q, a], i) => `
+  <div class="faq-row">
+    <h3><button class="faq-b" id="fq${i}" aria-expanded="false" aria-controls="fa${i}"><span class="faq-q">${esc(q)}</span><span class="plus" aria-hidden="true">+</span></button></h3>
+    <div class="faq-p" id="fa${i}" role="region" aria-labelledby="fq${i}"><p>${esc(a)}</p></div>
+  </div>`).join('');
+  $$('.faq-p').forEach(p => faqRO.observe(p.firstElementChild));
+  $$('.langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
+  bindShots();
+  window.__chromeScan?.();
+  fitName();
+  try { localStorage.setItem('pf-lang', LANG); } catch (e) {}
+}
+
+$$('[data-me=mail]').forEach(el => { el.textContent = ME.email; el.href = 'mailto:' + ME.email; });
+if (ME.telegram) {
+  $('#tgWrap').hidden = false;
+  const t = $('#tgLink'); t.textContent = '@' + ME.telegram; t.href = 'https://t.me/' + ME.telegram;
+}
+
+const faqRO = new ResizeObserver(() => $$('.faq-b[aria-expanded=true]').forEach(b => { const p = document.getElementById(b.getAttribute('aria-controls')); p.style.height = p.scrollHeight + 'px'; }));
+$('#faqList').addEventListener('click', e => {
+  const b = e.target.closest('.faq-b'); if (!b) return;
+  const p = document.getElementById(b.getAttribute('aria-controls'));
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', String(open));
+  p.style.height = open ? p.scrollHeight + 'px' : '0px';
+});
+
+/* Стартовый язык: прошлый выбор, иначе язык браузера */
+let startLang = 'ru';
+try { startLang = localStorage.getItem('pf-lang') || ''; } catch (e) {}
+if (!I18N[startLang]) { const nl = (navigator.language || '').toLowerCase(); startLang = nl.startsWith('uk') ? 'uk' : nl.startsWith('ru') ? 'ru' : nl ? 'en' : 'ru'; }
+applyLang(startLang);
+$$('.langs button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+
+/* Окно выбора языка при входе (раз за сессию браузера) */
+const gate = $('#gate'), gateOpen = () => document.documentElement.classList.contains('gate-open');
+if (gateOpen()) setTimeout(() => gate.querySelector(`[data-pick="${LANG}"]`)?.focus({ preventScroll: true }), 50);
+gate.addEventListener('click', e => {
+  const b = e.target.closest('[data-pick]'); if (!b) return;
+  applyLang(b.dataset.pick);
+  try { sessionStorage.setItem('pf-picked', '1'); } catch (er) {}
+  gate.classList.add('closing');
+  setTimeout(() => { document.documentElement.classList.remove('gate-open'); gate.classList.remove('closing'); window.__lenis?.start(); $('#heroName').scrollIntoView({ block: 'start' }); scrollTo(0, 0); }, 350);
+});
+gate.addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const bs = [...gate.querySelectorAll('[data-pick]')], i = bs.indexOf(document.activeElement);
+  e.preventDefault();
+  bs[(i + (e.shiftKey ? bs.length - 1 : 1)) % bs.length].focus();
+});
+
+/* Подсказка «Почта скопирована» не исчезает, пока на неё или на кнопку наведён курсор */
+{
+  const note = $('#copyNote'), btn = $('#copyMail');
+  let left = 0, timer = 0, started = 0, hovered = false;
+  const run = () => { clearTimeout(timer); started = Date.now(); timer = setTimeout(() => note.textContent = '', left); };
+  const pause = () => { hovered = true; if (timer) { clearTimeout(timer); timer = 0; left = Math.max(800, left - (Date.now() - started)); } };
+  const resume = () => { hovered = false; if (note.textContent && !timer) run(); };
+  [note, btn].forEach(el => { el.addEventListener('pointerenter', pause); el.addEventListener('pointerleave', resume); });
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(ME.email); note.textContent = I18N[LANG].copied; }
+    catch (e) { note.textContent = ME.email; }
+    left = 2500; timer = 0;
+    if (!hovered) run();
+  });
+}
+
+/* 3D parallax: скриншот работы слегка наклоняется за курсором и увеличивается на 2% */
+function bindShots() {
+  if (!matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
+  $$('.shot').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.setProperty('--ry', (x * 6).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg'); el.style.setProperty('--sc', '1.02');
+    });
+    el.addEventListener('pointerleave', () => ['--rx', '--ry', '--sc'].forEach(v => el.style.removeProperty(v)));
+  });
+}
+
+/* Turquoise Navy + ASCII: символы из .:-=+*#%@ в моноширинной сетке, гуще там, где градиент темнее.
+   Размер клетки подобран под панель ~625 px и масштабируется вместе с ней. */
+function asciiTexture(box) {
+  const STOPS = ["#D7F9EE", "#36D9C6", "#0D7F7B", "#062A4A"], RAMP = ".:-=+*#%@", ANGLE = 160;
+  const lin = c => (c /= 255) <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+  const gam = c => 255 * (c <= .0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - .055);
+  const toLab = h => {
+    const [r, g, b] = [1, 3, 5].map(i => lin(parseInt(h.slice(i, i + 2), 16)));
+    const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+    return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s];
+  };
+  const toRgb = ([L, a, b]) => {
+    const l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3;
+    return [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s].map(v => Math.max(0, Math.min(255, gam(Math.max(0, v)))));
+  };
+  const labs = STOPS.map(toLab);
+  const at = t => { // цвет градиента в точке t (0..1), интерполяция в oklab
+    const x = Math.max(0, Math.min(1, t)) * (labs.length - 1), i = Math.min(labs.length - 2, Math.floor(x)), f = x - i;
+    return labs[i].map((v, k) => v + (labs[i + 1][k] - v) * f);
+  };
+  const cv = box.querySelector("canvas"), ctx = cv.getContext("2d");
+  // зерно: маленькая плитка случайного шума, повторённая по всей площади
+  const grain = document.createElement("canvas"); grain.width = grain.height = 128;
+  { const g = grain.getContext("2d"), d = g.createImageData(128, 128);
+    for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() < .5 ? 0 : 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = Math.random() * 22; }
+    g.putImageData(d, 0, 0); }
+  function draw() {
+    const W = box.clientWidth, H = box.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+    if (!W || !H) return;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const cell = Math.min(18, Math.max(10, Math.round(13 * W / 625))), rad = ANGLE * Math.PI / 180;
+    const dx = Math.sin(rad), dy = -Math.cos(rad), len = Math.abs(W * dx) + Math.abs(H * dy);
+    ctx.font = `700 ${cell}px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    let seed = 7;
+    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const stepX = cell * .62, stepY = cell * 1.08;
+    for (let y = stepY / 2; y < H + stepY; y += stepY) {
+      for (let x = stepX / 2; x < W + stepX; x += stepX) {
+        const t = ((x - W / 2) * dx + (y - H / 2) * dy) / len + .5;
+        const lab = at(t), L = lab[0];
+        const dark = Math.max(0, Math.min(1, 1 - (L - .32) / (.97 - .32)));
+        const k = Math.max(0, Math.min(RAMP.length - 1, Math.round(2 + dark * (RAMP.length - 3) + (rnd() - .5) * 2)));
+        const c = toRgb([L + (L > .6 ? -.1 : .11), lab[1] * 1.05, lab[2] * 1.05]);
+        ctx.fillStyle = `rgb(255 92 69 / ${(.22 + dark * .5).toFixed(3)})`;
+        ctx.fillText(RAMP[k], x, y);
+      }
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = ctx.createPattern(grain, "repeat");
+    ctx.fillRect(0, 0, cv.width, cv.height);
+  }
+  window.__heroTex = { L: (x, y, W, H) => { const rad = ANGLE * Math.PI / 180, dx = Math.sin(rad), dy = -Math.cos(rad), len = Math.abs(W * dx) + Math.abs(H * dy); return at(((x - W / 2) * dx + (y - H / 2) * dy) / len + .5)[0]; } };
+  const texRO = new ResizeObserver(draw);
+  texRO.observe(box);
+  draw();
+}
+asciiTexture($('#hero'));
+
+/* Жидкий хром как в EXPO '98: металлическая текстура + объёмная фаска (SVG-фильтр).
+   Когда ведёшь мышкой по надписи, источник света и отражения едут за курсором. */
+(function chrome() {
+  let texUrl = '', n = 0;
+  const done = new Set();
+  const W = 900, H = 480, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d'), img = c.createImageData(W, H), d = img.data;
+  const ST = [[0, [44, 82, 94]], [.16, [118, 150, 158]], [.34, [190, 214, 219]], [.5, [255, 255, 255]], [.63, [176, 226, 219]], [.76, [236, 249, 249]], [.9, [128, 160, 168]], [1, [40, 78, 88]]];
+  const cmap = v => { for (let i = 1; i < ST.length; i++) if (v <= ST[i][0]) { const [a, ca] = ST[i - 1], [b, cb] = ST[i], f = (v - a) / (b - a); return ca.map((x, k) => x + (cb[k] - x) * f); } return ST[ST.length - 1][1]; };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const u = x / W, v = y / H;
+    const w = v * 2.4 + .2 * Math.sin(u * 8 + Math.sin(v * 5) * 1.8) + .08 * Math.sin(u * 21 + v * 9) + .05 * Math.sin(u * 47 - v * 13);
+    const col = cmap(.5 + .5 * Math.sin(w * Math.PI * 2)), o = (y * W + x) * 4;
+    d[o] = col[0]; d[o + 1] = col[1]; d[o + 2] = col[2]; d[o + 3] = 255;
+  }
+  c.putImageData(img, 0, 0);
+  cv.toBlob(b => { if (!b) return; texUrl = URL.createObjectURL(b); done.forEach(el => el.style.backgroundImage = `url(${texUrl})`); });
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true');
+  svg.style.position = 'absolute';
+  document.body.appendChild(svg);
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function add(el) {
+    if (done.has(el)) return;
+    done.add(el);
+    if (texUrl) el.style.backgroundImage = `url(${texUrl})`;
+    const id = 'chromeFx' + (n++);
+    const f = document.createElementNS(NS, 'filter');
+    f.setAttribute('id', id); f.setAttribute('x', '-8%'); f.setAttribute('y', '-25%'); f.setAttribute('width', '116%'); f.setAttribute('height', '175%');
+    f.setAttribute('color-interpolation-filters', 'sRGB');
+    svg.appendChild(f);
+    let light = null, cur = [0, 0], tgt = [0, 0], raf = 0;
+    function build() {
+      const fs = parseFloat(getComputedStyle(el).fontSize) || 100, r = el.getBoundingClientRect();
+      const k = v => (fs * v).toFixed(2);
+      f.innerHTML = `
+        <feGaussianBlur in="SourceAlpha" stdDeviation="${k(.022)}" result="b"/>
+        <feSpecularLighting in="b" surfaceScale="${k(.05)}" specularConstant="1.15" specularExponent="26" lighting-color="#ffffff" result="sp"><fePointLight x="0" y="0" z="${k(1.6)}"/></feSpecularLighting>
+        <feComposite in="sp" in2="SourceAlpha" operator="in" result="spi"/>
+        <feComposite in="SourceGraphic" in2="spi" operator="arithmetic" k1="0" k2="1" k3=".85" k4="0" result="lit"/>
+        <feMorphology in="SourceAlpha" operator="dilate" radius="${(fs < 40 ? .35 : Math.max(.7, fs * .007)).toFixed(2)}" result="dl"/>
+        <feFlood flood-color="#0a2733"/><feComposite in2="dl" operator="in" result="ol"/>
+        <feMorphology in="SourceAlpha" operator="dilate" radius="${(fs < 40 ? Math.max(.6, fs * .04) : Math.max(1.6, fs * .022)).toFixed(2)}" result="dl2"/>
+        <feFlood flood-color="#ff5c45"/><feComposite in2="dl2" operator="in" result="ol2"/>
+        <feOffset in="dl2" dy="${k(.045)}" result="ex0"/><feFlood flood-color="#03161f"/><feComposite in2="ex0" operator="in" result="ex"/>
+        <feGaussianBlur in="SourceAlpha" stdDeviation="${k(.04)}" result="sb"/><feOffset in="sb" dy="${k(.08)}" result="so"/>
+        <feFlood flood-color="#000" flood-opacity=".4"/><feComposite in2="so" operator="in" result="sh"/>
+        <feMerge><feMergeNode in="sh"/><feMergeNode in="ex"/><feMergeNode in="ol2"/><feMergeNode in="ol"/><feMergeNode in="lit"/></feMerge>`;
+      light = f.querySelector('fePointLight');
+      cur = tgt = [-r.width * .15, -r.height * .9];
+      setLight();
+    }
+    const setLight = () => { light.setAttribute('x', cur[0].toFixed(1)); light.setAttribute('y', cur[1].toFixed(1)); };
+    const step = () => {
+      cur = [cur[0] + (tgt[0] - cur[0]) * .12, cur[1] + (tgt[1] - cur[1]) * .12];
+      setLight();
+      raf = Math.hypot(tgt[0] - cur[0], tgt[1] - cur[1]) > .5 ? requestAnimationFrame(step) : 0;
+    };
+    const go = () => { if (RM) { cur = tgt; setLight(); } else if (!raf) raf = requestAnimationFrame(step); };
+    el.style.filter = `url(#${id})`;
+    build();
+    document.fonts?.ready.then(build);
+    new ResizeObserver(build).observe(el);
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      tgt = [x, y - r.height * .6];
+      el.style.setProperty('--sx', (100 - x / r.width * 100).toFixed(1));
+      el.style.setProperty('--sy', (15 + y / r.height * 70).toFixed(1));
+      go();
+    });
+    el.addEventListener('pointerleave', () => {
+      const r = el.getBoundingClientRect();
+      tgt = [-r.width * .15, -r.height * .9];
+      el.style.removeProperty('--sx'); el.style.removeProperty('--sy');
+      go();
+    });
+  }
+  const scan = () => $$('.chrome').forEach(add);
+  window.__chromeScan = scan;
+  scan();
+})();
+
+/* ASCII по всему сайту: бесшовная плитка из символов .:-=+*#%@ поверх тёмно-синего фона */
+(function siteTexture() {
+  const T = 600, dpr = Math.min(2, devicePixelRatio || 1), RAMP = ".:-=+*#%@";
+  const cell = 13, cols = Math.round(T / (cell * .62)), rows = Math.round(T / (cell * 1.08));
+  const sx = T / cols, sy = T / rows, P = Math.PI * 2;
+  const cv = document.createElement('canvas'); cv.width = cv.height = T * dpr;
+  const c = cv.getContext('2d'); c.scale(dpr, dpr);
+  c.font = `700 ${cell}px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace`;
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const u = i / cols, v = j / rows;
+    const n = Math.max(0, Math.min(1, .5 + .22 * Math.sin(P * (2 * u + v) + 1) + .18 * Math.sin(P * (3 * v - u) + 2) + .1 * Math.sin(P * (u + 4 * v))));
+    const k = Math.max(0, Math.min(RAMP.length - 1, Math.round(n * (RAMP.length - 1) + (rnd() - .5) * 2)));
+    c.fillStyle = `rgba(255,92,69,${(.05 + n * .11).toFixed(3)})`;
+    c.fillText(RAMP[k], (i + .5) * sx, (j + .5) * sy);
+  }
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  const d = c.getImageData(0, 0, cv.width, cv.height);
+  for (let i = 0; i < d.data.length; i += 4) if (Math.random() < .35) { const g = Math.random() < .5 ? 0 : 255; d.data[i] = (d.data[i] + g) / 2; d.data[i + 1] = (d.data[i + 1] + g) / 2; d.data[i + 2] = (d.data[i + 2] + g) / 2; d.data[i + 3] = Math.max(d.data[i + 3], 10); }
+  c.putImageData(d, 0, 0);
+  cv.toBlob(b => { if (!b) return; document.body.style.backgroundImage = `url(${URL.createObjectURL(b)})`; document.body.style.backgroundSize = `${T}px ${T}px`; });
+})();
+
+/* ASCII переливается по всему сайту: возле курсора символы вспыхивают и перебираются,
+   а раз в несколько секунд по экрану проходит полоса света. Рисуется под текстом. */
+(function asciiShimmer() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const RAMP = ".:-=+*#%@0123456789", cell = 13, SX = cell * .62, SY = cell * 1.08, R = 170;
+  const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+  cv.className = 'fx'; cv.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cv);
+  let dpr = 1, ptr = null, lastMove = -1e9, sweepAt = performance.now() + 1500, raf = 0, timer = 0;
+  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; };
+  size(); addEventListener('resize', size);
+  const hash = (i, j, k) => { const x = Math.sin(i * 12.9898 + j * 78.233 + k * 37.719) * 43758.5453; return x - Math.floor(x); };
+  const hero = $('#hero');
+  const tex = window.__heroTex;
+  const colorAt = (px, py, a) => `rgba(${a > .45 ? '255,138,118' : '255,92,69'},${a})`; // киноварь, как у кнопок
+  function frame(now) {
+    raf = 0;
+    const W = innerWidth, H = innerHeight;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.font = `700 ${cell}px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const tick = Math.floor(now / 90), oy = scrollY % SY;
+    const fade = Math.max(0, 1 - (now - lastMove) / 900);
+    const sw = (now - sweepAt) / 2400; // 0..1 — полоса идёт по экрану
+    const sweeping = sw >= 0 && sw <= 1;
+    const dx = Math.sin(160 * Math.PI / 180), dy = -Math.cos(160 * Math.PI / 180), len = W * Math.abs(dx) + H * Math.abs(dy);
+    const draw = (x0, x1, y0, y1, fn) => {
+      const j0 = Math.floor((y0 + oy) / SY), j1 = Math.ceil((y1 + oy) / SY), i0 = Math.floor(x0 / SX), i1 = Math.ceil(x1 / SX);
+      const js = Math.floor(scrollY / SY);
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+        const x = (i + .5) * SX, y = (j + .5) * SY - oy, f = fn(x, y);
+        if (f <= .02) continue;
+        const ch = RAMP[Math.floor(hash(i, j + js, tick + i * 3) * RAMP.length)];
+        ctx.fillStyle = colorAt(x, y, (.12 + .6 * f).toFixed(3));
+        ctx.fillText(ch, x, y);
+      }
+    };
+    if (ptr && fade > 0) draw(ptr[0] - R, ptr[0] + R, ptr[1] - R, ptr[1] + R, (x, y) => { const q = 1 - Math.hypot(x - ptr[0], y - ptr[1]) / R; return q > 0 ? q * q * fade : 0; });
+    if (sweeping) {
+      const c0 = -.15 + sw * 1.3, band = .07;
+      draw(0, W, 0, H, (x, y) => { const t = ((x - W / 2) * dx + (y - H / 2) * dy) / len + .5, q = 1 - Math.abs(t - c0) / band; return q > 0 ? q * .4 : 0; });
+    }
+    if (!sweeping && now - sweepAt > 2400) sweepAt = now + 6000;
+    schedule(now, fade > 0 || sweeping);
+  }
+  function schedule(now, busy) {
+    if (raf || document.hidden) return;
+    clearTimeout(timer);
+    if (busy) raf = requestAnimationFrame(frame);
+    else timer = setTimeout(() => { raf = requestAnimationFrame(frame); }, Math.max(16, sweepAt - now));
+  }
+  addEventListener('pointermove', e => { ptr = [e.clientX, e.clientY]; lastMove = performance.now(); schedule(lastMove, true); }, { passive: true });
+  addEventListener('scroll', () => schedule(performance.now(), true), { passive: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(performance.now(), true); });
+  schedule(performance.now(), false);
+})();
+
+function fitName() {
+  const h = $('#heroName'), W = h.clientWidth;
+  if (!W || !h.children.length) return;
+  const widest = () => Math.max(...[...h.children].map(s => s.getBoundingClientRect().width));
+  h.style.fontSize = '100px';
+  let fs = Math.min(100 * W / widest() * 0.96, 360);
+  h.style.fontSize = fs + 'px';
+  for (let i = 0; i < 12 && widest() > W; i++) { fs *= .97; h.style.fontSize = fs + 'px'; }
+}
+fitName();
+document.fonts?.ready.then(fitName);
+document.fonts?.addEventListener?.('loadingdone', fitName);
+document.fonts?.load('700 100px Unbounded', 'АРСЕН ВАСЮТА ARSEN VASIUTA').then(fitName).catch(() => {});
+new ResizeObserver(fitName).observe($('#hero'));
+addEventListener('resize', fitName);
+
+const hdr = $('#hdr');
+const onScroll = () => hdr.classList.toggle('sc', scrollY > 10);
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+let lenis = null;
+try {
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const { default: Lenis } = await import('https://cdn.jsdelivr.net/npm/lenis@1.3.19/+esm');
+    lenis = new Lenis({ smoothWheel: true });
+    window.__lenis = lenis;
+    if (document.documentElement.classList.contains('gate-open')) lenis.stop();
+    lenis.on('scroll', onScroll);
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+} catch (e) { /* без плавного скролла тоже всё работает */ }
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const h = a.getAttribute('href');
+  e.preventDefault();
+  if (h === '#' ) return;
+  const t = h === '#top' ? 0 : $(h);
+  if (lenis) lenis.scrollTo(t, { offset: h === '#top' ? 0 : -72, duration: 1.2 });
+  else if (t === 0) scrollTo({ top: 0, behavior: 'smooth' });
+  else t?.scrollIntoView({ behavior: 'smooth' });
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мята — стоматология</title>
+<meta name="claude:search" content="Концепт сайта стоматологической клиники: цены на услуги таблицей, как проходит первый визит, кто из врачей принимает, онлайн-запись с выбором услуги, дня и времени, часы работы с отметкой «открыто сейчас». Светлая мята и тёмно-зелёный с коралловыми кнопками, мягкий округлый шрифт.">
+<meta name="description" content="Стоматология «Мята»: показываем план лечения и смету до начала работы. Запись онлайн.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: спокойная клиника, которая говорит понятно и без обещаний
+   IDEA: прайс и график как на стойке ресепшена — всё, что спрашивают по телефону, видно сразу
+   PICTURE: светлый кабинет на первом экране, врач за работой у записи
+   COLOUR and TYPE: тёмная хвоя #0f3b36 + светлая мята #dff3ea, акцент коралл #c2334f (напротив зелёного); Nunito
+   LAYOUT: мятный первый экран, белые разделы, тёмно-зелёная запись и контакты */
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+*{margin:0;padding:0}
+:root{--pine:#0f3b36;--pine-2:#14504a;--mint:#dff3ea;--mint-2:#c6e9da;--white:#fff;--ink:#0f3b36;--mute:#4d6964;--line:#d3e3dd;--coral:#c2334f;--coral-d:#a3253f;--coral-l:#ff8aa0;--f:"Nunito",system-ui,sans-serif}
+html{color-scheme:light;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font:17px/1.6 var(--f);color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,16px)}
+.sec{padding-block:clamp(48px,7vw,96px)}
+.sec h2{font-size:clamp(32px,4.2vw,52px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--coral);color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--coral-d)}
+.btn.out{background:transparent;color:var(--pine);box-shadow:inset 0 0 0 2px var(--pine)}
+.btn.out:hover{background:var(--pine);color:#fff}
+.tl-btn{color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:inherit;padding:0}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.photo{position:relative;overflow:hidden;border-radius:20px;background:repeating-linear-gradient(135deg,var(--mint-2) 0 14px,#d2eee2 14px 28px)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo::after{content:attr(data-cap);position:absolute;left:16px;bottom:12px;font-size:13px;color:var(--mute)}
+.photo svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.photo:has(img,svg)::after{content:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<style>
+.hdr{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:24px;min-height:68px}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none}
+.logo b{font-size:28px;font-weight:800;letter-spacing:-.03em}
+.logo span{font-size:14px;color:var(--mute)}
+.hnav{display:none;gap:28px;margin-left:auto;font-size:16px;font-weight:600}
+.hnav a{text-decoration:none}.hnav a:hover{color:var(--coral)}
+.htel{display:none;font-weight:700;text-decoration:none;white-space:nowrap}
+.hdr .btn{margin-left:auto;min-height:44px;padding:0 20px}
+@media (min-width:980px){.hnav{display:flex}.htel{display:inline}.hdr .btn{margin-left:0}}
+</style>
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top"><b>мята</b><span>стоматология</span></a>
+    <nav class="hnav" aria-label="Разделы"><a href="#prices">Услуги и цены</a><a href="#visit">Первый визит</a><a href="#contacts">Контакты</a></nav>
+    <a class="htel" href="tel:+380000000000">+380 (00) 000-00-00</a>
+    <a class="btn" href="#book">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<style>
+.hero{background:var(--mint);padding-block:clamp(32px,5vw,72px)}
+.hero .wrap{display:grid;gap:32px}
+.hero h1{font-size:clamp(38px,5.4vw,68px)}
+.hero p.lead{margin-top:20px;max-width:44ch;font-size:clamp(17px,1.5vw,20px);color:var(--mute)}
+.hero .act{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.now{margin-top:28px;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:16px}
+.now strong{font-weight:800}
+.now .open{color:#0d7a4e}.now .closed{color:var(--coral-d)}
+.hero .photo{aspect-ratio:4/3;background:repeating-linear-gradient(135deg,var(--mint-2) 0 14px,#bfe3d3 14px 28px)}
+@media (min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:56px}.hero .photo{aspect-ratio:1/1}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Лечим зубы без спешки и без сюрпризов в счёте</h1>
+      <p class="lead">До начала лечения врач показывает снимок, объясняет, что происходит, и даёт письменный план со сметой. Вы решаете, что делать и когда.</p>
+      <div class="act"><a class="btn" href="#book">Записаться на консультацию</a><a class="btn out" href="#prices">Посмотреть цены</a></div>
+      <p class="now" id="nowStatus"><span>Пн–Пт 9:00–20:00, Сб 10:00–16:00</span></p>
+    </div>
+    <div class="photo" data-art="hero"></div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<style>
+.ptop{display:grid;gap:16px}
+.ptop p{max-width:52ch;color:var(--mute)}
+.pt{width:100%;margin-top:36px;border-collapse:collapse}
+.pt caption{text-align:left;font-size:20px;font-weight:800;padding:0 0 8px}
+.pt td{padding:16px 0;border-top:1px solid var(--line);vertical-align:top}
+.pt td:first-child{padding-right:24px}
+.pt td:first-child small{display:block;color:var(--mute);font-size:15px}
+.pt td:last-child{text-align:right;white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}
+.pnote{margin-top:24px;font-size:15px;color:var(--mute);max-width:70ch}
+@media (min-width:900px){.ptop{grid-template-columns:1fr 1fr;align-items:end}.ptop p{justify-self:end}.tables{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}}
+</style>
+<section class="sec" id="prices">
+  <div class="wrap">
+    <div class="ptop"><h2>Услуги и цены</h2><p>Точную стоимость лечения врач называет после осмотра и снимка — в письменном плане, до начала работы.</p></div>
+    <div class="tables" id="priceTables"></div>
+    <p class="pnote">Цены в гривнах, анестезия входит в стоимость лечения. Цены в этом концепте примерные и приведены для иллюстрации.</p>
+  </div>
+</section>
+
+<!-- FIRST VISIT -->
+<style>
+.visit{background:var(--mint)}
+.vgrid{display:grid;gap:40px;margin-top:32px}
+.steps li{list-style:none;display:grid;gap:6px;padding-block:20px;border-top:1px solid var(--mint-2)}
+.steps li:first-child{border-top:0;padding-top:0}
+.steps h3{font-size:21px}
+.steps p{color:var(--mute);max-width:56ch}
+.vgrid .photo{aspect-ratio:4/3}
+@media (min-width:900px){.vgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:start}.vgrid .photo{aspect-ratio:4/5}}
+</style>
+<section class="sec visit" id="visit">
+  <div class="wrap">
+    <h2>Как проходит первый визит</h2>
+    <div class="vgrid">
+      <ol class="steps">
+        <li><h3>Разговор и осмотр</h3><p>Врач спрашивает, что беспокоит, и осматривает все зубы, а не только тот, с которым вы пришли.</p></li>
+        <li><h3>Снимок</h3><p>Если нужно, делаем прицельный снимок или 3D-томограмму прямо в клинике и показываем их вам на экране.</p></li>
+        <li><h3>План и смета</h3><p>Вы получаете письменный план: что лечить в первую очередь, что может подождать и сколько стоит каждый этап.</p></li>
+        <li><h3>Решение за вами</h3><p>Можно начать лечение в тот же день или взять план домой и подумать. За консультацию вы платите в любом случае только её стоимость.</p></li>
+      </ol>
+      <div class="photo" data-art="xray"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<style>
+.docs{margin-top:32px}
+.docs li{list-style:none;display:grid;gap:4px;padding-block:18px;border-top:1px solid var(--line)}
+.docs li:last-child{border-bottom:1px solid var(--line)}
+.docs h3{font-size:20px}
+.docs p{color:var(--mute)}
+.dgrid{display:grid;gap:40px}
+.dgrid .photo{aspect-ratio:4/3}
+@media (min-width:900px){.docs li{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;align-items:baseline}.dgrid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:64px;align-items:end}}
+</style>
+<section class="sec" id="team">
+  <div class="wrap dgrid">
+    <div>
+      <h2>Кто вас примет</h2>
+      <ul class="docs">
+        <li><h3>Терапевт</h3><p>Лечение кариеса, каналов, замена старых пломб.</p></li>
+        <li><h3>Гигиенист</h3><p>Профессиональная чистка, удаление камня, советы по домашнему уходу.</p></li>
+        <li><h3>Хирург-имплантолог</h3><p>Удаление зубов, включая зубы мудрости, и установка имплантов.</p></li>
+        <li><h3>Ортопед</h3><p>Коронки, виниры и протезирование на имплантах.</p></li>
+        <li><h3>Детский стоматолог</h3><p>Принимает детей с 3 лет. До 14 лет ребёнок приходит с родителем или законным представителем, который подписывает согласие на лечение.</p></li>
+      </ul>
+    </div>
+    <div class="photo" data-art="tools"></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<style>
+.book{background:var(--pine);color:#fff}
+.book .wrap{display:grid;gap:40px}
+.book h2{color:#fff}
+.book .intro p{margin-top:16px;max-width:44ch;color:rgba(255,255,255,.8)}
+.book .intro a{color:#fff;font-weight:700;white-space:nowrap}
+.form{background:#fff;color:var(--ink);border-radius:20px;padding:clamp(20px,3vw,36px);display:grid;gap:16px}
+.row2{display:grid;gap:16px}
+.fld{display:grid;gap:6px}
+.fld label{font-size:15px;font-weight:700}
+.fld input,.fld select,.fld textarea{width:100%;min-height:50px;padding:0 14px;border:1.5px solid #b9cfc8;border-radius:12px;background:#fff;font-size:16px}
+.fld textarea{min-height:96px;padding:12px 14px;resize:vertical}
+.form.tried .fld input:invalid{border-color:var(--coral)}
+.hint{font-size:14px;color:var(--mute)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5}
+.chk input{width:20px;height:20px;margin-top:1px;accent-color:var(--coral);flex:none}
+.chk .tl-btn{color:var(--coral)}
+.err{color:var(--coral-d);font-size:14px;font-weight:700;min-height:1px}
+.form .btn{justify-self:start}
+.ok{display:grid;gap:12px}
+.ok h3{font-size:28px}
+.ok p{color:var(--mute)}
+@media (min-width:640px){.row2{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){.book .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}}
+</style>
+<section class="sec book" id="book">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Запись на приём</h2>
+      <p>Оставьте телефон, и администратор перезвонит в рабочее время, чтобы подтвердить запись. Если удобнее голосом, звоните: <a href="tel:+380000000000">+380 (00) 000-00-00</a>.</p>
+      <p>Если что-то болит прямо сейчас, напишите об этом в комментарии — постараемся принять в тот же день.</p>
+    </div>
+    <form class="form" id="bookForm" novalidate>
+      <div class="row2">
+        <div class="fld"><label for="b-name">Имя</label><input id="b-name" type="text" autocomplete="name" required placeholder=" "></div>
+        <div class="fld"><label for="b-tel">Телефон</label><input id="b-tel" type="tel" autocomplete="tel" inputmode="tel" required pattern="[+0-9()\s\-]{10,}" placeholder="+380 __ ___ __ __"></div>
+      </div>
+      <div class="fld"><label for="b-svc">Что нужно</label><select id="b-svc"></select></div>
+      <div class="row2">
+        <div class="fld"><label for="b-date">Желаемый день</label><input id="b-date" type="date" required></div>
+        <div class="fld"><label for="b-time">Время</label><select id="b-time"></select></div>
+      </div>
+      <p class="hint" id="dayHint">В воскресенье клиника не работает.</p>
+      <div class="fld"><label for="b-msg">Комментарий <span class="hint">(необязательно)</span></label><textarea id="b-msg" placeholder="Например: болит зуб слева внизу или записываю ребёнка 7 лет"></textarea></div>
+      <label class="chk"><input id="b-ok" type="checkbox" required><span>Я согласен на обработку моих данных для записи на приём по <button type="button" class="tl-btn" data-doc="privacy">политике конфиденциальности</button>.</span></label>
+      <p class="err" id="bErr" role="alert"></p>
+      <button class="btn" type="submit">Отправить заявку</button>
+    </form>
+    <div class="form ok" id="bookOk" hidden tabindex="-1">
+      <h3>Заявка принята</h3>
+      <p>Это демонстрационный сайт, поэтому заявка никуда не отправлена. В настоящей клинике администратор перезвонил бы вам для подтверждения.</p>
+      <button class="btn out" type="button" id="bookAgain">Заполнить ещё раз</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<style>
+.faq{display:grid;gap:32px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:64px;padding-block:12px;cursor:pointer;font-size:19px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:28px;color:var(--coral);transition:transform .3s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:20px;max-width:62ch;color:var(--mute)}
+@media (min-width:900px){.faq{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:64px}}
+</style>
+<section class="sec" id="faq">
+  <div class="wrap faq">
+    <h2>Частые вопросы</h2>
+    <div>
+      <details><summary>Будет ли больно?</summary><p>Лечение проводим под местной анестезией. Перед уколом наносим обезболивающий гель, поэтому сам укол почти не чувствуется. Если вы боитесь, скажите врачу — он объяснит каждый шаг до того, как начнёт.</p></details>
+      <details><summary>Можно ли оплатить лечение частями?</summary><p>Можно платить поэтапно, по мере лечения: каждый этап из плана оплачивается после того, как он сделан. Оплата наличными или картой.</p></details>
+      <details><summary>Сколько стоит консультация?</summary><p>Консультация с осмотром и планом лечения стоит столько, сколько указано в таблице цен. Если нужен снимок, его стоимость добавляется отдельно, и врач скажет о ней заранее.</p></details>
+      <details><summary>Что взять с собой?</summary><p>Паспорт или другой документ, а если есть — старые снимки и выписки. Для ребёнка до 14 лет нужен сопровождающий взрослый с документом.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<style>
+.ct{background:var(--mint)}
+.ct .wrap{display:grid;gap:32px}
+.ct dl{display:grid;gap:20px;margin-top:24px}
+.ct dt{font-size:15px;color:var(--mute)}
+.ct dd{font-size:19px;font-weight:700}
+.ct dd a{text-decoration:none}
+.hours td{padding:6px 24px 6px 0;font-size:17px}
+.hours tr.today td{font-weight:800;color:var(--coral-d)}
+@media (min-width:900px){.ct .wrap{grid-template-columns:1fr 1fr;gap:64px}}
+</style>
+<section class="sec ct" id="contacts">
+  <div class="wrap">
+    <div>
+      <h2>Контакты</h2>
+      <dl>
+        <div><dt>Адрес</dt><dd>ул. Садовая, 8, 1 этаж</dd></div>
+        <div><dt>Телефон</dt><dd><a href="tel:+380000000000">+380 (00) 000-00-00</a></dd></div>
+        <div><dt>Почта</dt><dd>hello@myata.example</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3 style="font-size:24px">Часы работы</h3>
+      <table class="hours" style="margin-top:16px"><tbody id="hours"></tbody></table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<style>
+.ftr{background:var(--pine);color:rgba(255,255,255,.75);font-size:15px;padding-block:40px 32px}
+.ftr .wrap{display:grid;gap:20px}
+.ftr .logo b{color:#fff}.ftr .logo span{color:rgba(255,255,255,.6)}
+.ftr-l{display:flex;flex-wrap:wrap;gap:10px 28px}
+.ftr .tl-btn{color:#fff}
+.concept{padding-top:20px;border-top:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.6)}
+.concept a{color:var(--coral-l)}
+</style>
+<footer class="ftr">
+  <div class="wrap">
+    <a class="logo" href="#top"><b>мята</b><span>стоматология</span></a>
+    <p>Лицензия МОЗ Украины на медицинскую практику: номер и дата указываются здесь.</p>
+    <div class="ftr-l"><button class="tl-btn" type="button" data-doc="privacy">Политика конфиденциальности</button></div>
+    <p class="concept">Это концепт-проект для портфолио <a href="https://preispodev.xyz/" id="authorLink">Арсена Васюты</a>. Клиника «Мята», адрес и телефон вымышленные, заявки никуда не отправляются.</p>
+  </div>
+</footer>
+
+<style>
+dialog{border:0;padding:0;border-radius:20px;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 48px);margin:auto;color:var(--ink)}
+dialog::backdrop{background:rgba(10,35,32,.55)}
+.doc-in{padding:24px clamp(20px,4vw,40px) 32px}
+.doc-in h2{font-size:30px;margin-bottom:8px}
+.doc-in h3{font-size:18px;margin-top:20px}
+.doc-in p,.doc-in li{margin-top:8px;color:#2f4b46}
+.doc-in ul{padding-left:20px}
+.x{float:right;min-width:44px;min-height:44px;font-size:28px;line-height:1}
+</style>
+<dialog id="doc" aria-labelledby="docTitle"><div class="doc-in">
+  <button class="x" type="button" data-close aria-label="Закрыть">×</button>
+  <h2 id="docTitle">Политика конфиденциальности</h2>
+  <p>Мы просим только те данные, которые нужны, чтобы записать вас на приём.</p>
+  <h3>Что мы получаем через сайт</h3><ul><li>Имя и телефон — чтобы перезвонить и подтвердить запись.</li><li>Выбранную услугу, день и время, а также комментарий, если вы его оставили.</li></ul>
+  <p>Пожалуйста, не пишите в комментарии подробности о здоровье, которые не нужны для записи: всё остальное врач уточнит на приёме.</p>
+  <h3>Кто видит эти данные</h3><p>Только администраторы клиники. Мы не передаём их третьим лицам и не используем для рекламы.</p>
+  <h3>Cookies</h3><p>Сайт не использует рекламные и аналитические cookies.</p>
+  <h3>Как удалить данные</h3><p>Позвоните или напишите нам, и мы удалим заявку. Медицинскую документацию, заведённую после приёма, клиника хранит в сроки, установленные законом.</p>
+</div></dialog>
+
+<script>
+/* ===== Иллюстрации «Мяты»: рисуются кодом, без внешних файлов ===== */
+const ART = (() => {
+  let uid = 0;
+  const id = p => `${p}${++uid}`;
+
+  function hero() {
+    const WALL = id('w'), SKY = id('s'), UP = id('u'), FL = id('f'), LMP = id('l');
+    let blinds = '';
+    for (let y = 150; y < 560; y += 26) blinds += `<rect x="96" y="${y}" width="268" height="3" fill="#fff" opacity=".35"/>`;
+    return `<svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Светлый стоматологический кабинет: кресло у окна, лампа и шкаф с растением">
+<defs>
+<linearGradient id="${WALL}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f6ef"/><stop offset=".78" stop-color="#d4efe3"/><stop offset=".78" stop-color="#b9ddcd"/><stop offset="1" stop-color="#a9d3c1"/></linearGradient>
+<linearGradient id="${SKY}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfeadf"/></linearGradient>
+<linearGradient id="${UP}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d6157"/><stop offset="1" stop-color="#0f3b36"/></linearGradient>
+<linearGradient id="${FL}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="${LMP}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3eeea"/></linearGradient>
+</defs>
+<rect width="1000" height="1000" fill="url(#${WALL})"/>
+<path d="M80 780L380 780L470 1000H0V900Z" fill="url(#${FL})" opacity=".7"/>
+<rect x="74" y="118" width="312" height="472" rx="6" fill="#fff"/><rect x="92" y="136" width="276" height="436" fill="url(#${SKY})"/>${blinds}
+<rect x="226" y="136" width="8" height="436" fill="#fff"/><rect x="92" y="350" width="276" height="8" fill="#fff"/>
+<rect x="60" y="586" width="340" height="16" rx="4" fill="#fff"/>
+<rect x="700" y="560" width="250" height="220" rx="8" fill="#fff"/><rect x="700" y="560" width="250" height="14" rx="7" fill="#000" opacity=".04"/>
+<line x1="825" y1="580" x2="825" y2="770" stroke="#dbe8e3" stroke-width="3"/><rect x="800" y="650" width="6" height="40" rx="3" fill="#9db8b0"/><rect x="844" y="650" width="6" height="40" rx="3" fill="#9db8b0"/>
+<path d="M792 560h66l-8 -58h-50z" fill="#c2334f"/>
+<path d="M825 505C800 430 760 420 740 410C780 412 812 440 825 480C830 430 850 395 885 380C860 410 840 450 828 505Z" fill="#14504a"/><path d="M826 500C830 460 815 420 790 395C820 410 838 450 836 500Z" fill="#1d6a5f"/>
+<rect x="760" y="250" width="160" height="110" rx="10" fill="#0f3b36"/><rect x="770" y="260" width="140" height="90" rx="6" fill="#123f3a"/>
+<path d="M790 320q20-30 40-10t40-20" stroke="#8fd8bb" stroke-width="4" fill="none" stroke-linecap="round"/>
+<line x1="840" y1="360" x2="840" y2="400" stroke="#cfdcd8" stroke-width="10"/>
+<path d="M600 0V150L540 250" stroke="#cfdcd8" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="rotate(-14 520 280)"><rect x="430" y="248" width="190" height="62" rx="30" fill="url(#${LMP})"/><rect x="452" y="296" width="146" height="10" rx="5" fill="#fffbe9"/></g>
+<ellipse cx="540" cy="900" rx="190" ry="30" fill="#0f3b36" opacity=".14"/>
+<rect x="510" y="760" width="56" height="140" rx="10" fill="#e9f0ee"/><ellipse cx="538" cy="900" rx="120" ry="18" fill="#dde8e4"/>
+<path d="M330 690Q340 650 390 648L640 646Q700 646 735 690L760 728Q768 742 750 744L350 744Q322 742 330 690Z" fill="url(#${UP})"/>
+<path d="M660 650L760 520Q778 498 800 508L812 514Q830 524 818 546L724 700Z" fill="url(#${UP})"/>
+<rect x="770" y="452" width="96" height="64" rx="28" transform="rotate(32 818 484)" fill="#14504a"/>
+<path d="M300 700Q290 760 330 770L420 772" stroke="#0f3b36" stroke-width="30" fill="none" stroke-linecap="round"/>
+<rect x="360" y="744" width="380" height="26" rx="10" fill="#e9f0ee"/>
+<path d="M420 660L620 656" stroke="#fff" stroke-width="6" opacity=".18" stroke-linecap="round"/>
+<path d="M260 700h120" stroke="#cfdcd8" stroke-width="12" stroke-linecap="round"/><rect x="200" y="660" width="90" height="16" rx="6" fill="#fff"/>
+</svg>`;
+  }
+
+  function xray() {
+    const SC = id('c'), T = id('t');
+    const tooth = (x, y, up, w, h) => {
+      const root = up ? `M${x - w * .3} ${y}L${x - w * .15} ${y - h * 1.1}Q${x} ${y - h * 1.25} ${x + w * .15} ${y - h * 1.1}L${x + w * .3} ${y}` : `M${x - w * .3} ${y}L${x - w * .15} ${y + h * 1.1}Q${x} ${y + h * 1.25} ${x + w * .15} ${y + h * 1.1}L${x + w * .3} ${y}`;
+      const crown = `<rect x="${x - w / 2}" y="${up ? y : y - h}" width="${w}" height="${h}" rx="${w * .35}" fill="url(#${T})"/>`;
+      return `<path d="${root}" fill="#9fb7b2" opacity=".75"/>${crown}`;
+    };
+    let teeth = '';
+    for (let i = 0; i < 14; i++) {
+      const t = (i - 6.5) / 6.5, x = 400 + t * 230, curve = 24 * t * t, w = 30 - Math.abs(t) * 2 + (Math.abs(t) > .55 ? 8 : 0);
+      teeth += tooth(x, 448 - curve * -1 + 0, true, w, 46);
+      teeth += tooth(x, 470 + curve, false, w, 44);
+    }
+    return `<svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Панорамный снимок зубов на мониторе в кабинете">
+<defs><radialGradient id="${SC}" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#2b3d3b"/><stop offset="1" stop-color="#0a1312"/></radialGradient>
+<linearGradient id="${T}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbf8"/><stop offset="1" stop-color="#c7d8d4"/></linearGradient></defs>
+<rect width="800" height="1000" fill="#dff3ea"/><rect y="760" width="800" height="240" fill="#c6e9da"/>
+<rect x="0" y="742" width="800" height="22" fill="#fff"/>
+<rect x="360" y="640" width="80" height="104" fill="#0f3b36"/><rect x="290" y="726" width="220" height="18" rx="6" fill="#0f3b36"/>
+<rect x="70" y="250" width="660" height="410" rx="20" fill="#0f3b36"/>
+<rect x="92" y="272" width="616" height="366" rx="8" fill="url(#${SC})"/>
+<path d="M150 420Q400 330 650 420L650 500Q400 600 150 500Z" fill="#4c605d" opacity=".45"/>
+${teeth}
+<rect x="112" y="288" width="120" height="10" rx="5" fill="#8fd8bb" opacity=".6"/>
+<rect x="150" y="830" width="300" height="40" rx="8" fill="#fff"/><rect x="480" y="836" width="60" height="30" rx="15" fill="#fff"/>
+</svg>`;
+  }
+
+  function tools() {
+    const ST = id('s'), MR = id('m');
+    return `<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Стоматологические инструменты на подносе: зеркало, зонд, пинцет и ватные валики">
+<defs><linearGradient id="${ST}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f5f4"/><stop offset=".5" stop-color="#b9c4c1"/><stop offset="1" stop-color="#8d9a97"/></linearGradient>
+<radialGradient id="${MR}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#cfe9df"/><stop offset="1" stop-color="#7fa79c"/></radialGradient></defs>
+<rect width="800" height="600" fill="#c6e9da"/>
+<rect x="90" y="70" width="620" height="460" rx="18" fill="#dff3ea" transform="rotate(-4 400 300)"/>
+<rect x="150" y="120" width="500" height="360" rx="26" fill="url(#${ST})"/><rect x="166" y="136" width="468" height="328" rx="18" fill="#e6ecea"/>
+<g transform="rotate(-24 400 300)">
+<rect x="210" y="210" width="300" height="12" rx="6" fill="url(#${ST})"/><circle cx="545" cy="216" r="34" fill="#9aa8a5"/><circle cx="545" cy="216" r="28" fill="url(#${MR})"/>
+<rect x="200" y="290" width="290" height="12" rx="6" fill="url(#${ST})"/><path d="M490 296Q540 296 548 268" stroke="#8d9a97" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M200 360L520 350M200 368L520 382" stroke="url(#${ST})" stroke-width="10" stroke-linecap="round"/>
+</g>
+<rect x="430" y="380" width="130" height="34" rx="17" fill="#fff"/><rect x="440" y="420" width="130" height="34" rx="17" fill="#fbfdfc"/>
+<rect x="210" y="390" width="70" height="56" rx="10" fill="#c2334f" opacity=".9"/><rect x="214" y="394" width="62" height="12" rx="6" fill="#fff" opacity=".25"/>
+</svg>`;
+  }
+
+  return { hero, xray, tools };
+})();
+
+</script>
+<script>
+{
+document.querySelectorAll("[data-art]").forEach(el => el.innerHTML = ART[el.dataset.art]());
+const AUTHOR_URL = "https://preispodev.xyz/"; // ссылка на портфолио
+const PRICES = [
+  ["Диагностика", [["Консультация с осмотром и планом лечения", "", "400"], ["Прицельный снимок", "", "250"], ["3D-томограмма одной челюсти", "", "1 200"]]],
+  ["Гигиена", [["Профессиональная чистка", "ультразвук, Air Flow, полировка", "1 800"], ["Детская профессиональная чистка", "", "900"]]],
+  ["Лечение", [["Лечение кариеса", "пломба из светоотверждаемого материала", "от 1 500"], ["Лечение каналов", "за один канал, под микроскопом", "от 2 400"]]],
+  ["Хирургия и протезирование", [["Удаление зуба", "", "от 1 200"], ["Удаление зуба мудрости", "", "от 2 800"], ["Имплант под ключ", "имплант, абатмент и коронка", "от 26 000"], ["Металлокерамическая коронка", "", "от 5 500"]]]
+];
+const HOURS = [[1, "Понедельник", 9, 20], [2, "Вторник", 9, 20], [3, "Среда", 9, 20], [4, "Четверг", 9, 20], [5, "Пятница", 9, 20], [6, "Суббота", 10, 16], [0, "Воскресенье", null, null]];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = s => document.querySelector(s);
+$("#authorLink").href = AUTHOR_URL;
+
+$("#priceTables").innerHTML = PRICES.map(([cat, rows]) => `<table class="pt"><caption>${esc(cat)}</caption><tbody>${rows.map(([n, d, p]) => `<tr><td>${esc(n)}${d ? `<small>${esc(d)}</small>` : ""}</td><td>${esc(p)} грн</td></tr>`).join("")}</tbody></table>`).join("");
+
+const svc = $("#b-svc");
+svc.innerHTML = `<option>Консультация и план лечения</option>` + PRICES.flatMap(([, r]) => r.map(x => x[0])).filter(n => !n.startsWith("Консультация")).map(n => `<option>${esc(n)}</option>`).join("") + `<option>Острая боль, нужно срочно</option>`;
+
+/* open now + hours table */
+const now = new Date(), dow = now.getDay(), h = now.getHours() + now.getMinutes() / 60;
+const today = HOURS.find(x => x[0] === dow);
+$("#hours").innerHTML = HOURS.map(([d, n, o, c]) => `<tr${d === dow ? ' class="today"' : ""}><td>${n}</td><td>${o === null ? "выходной" : `${o}:00–${c}:00`}</td></tr>`).join("");
+const isOpen = today[2] !== null && h >= today[2] && h < today[3];
+let nextOpen = "";
+if (!isOpen) {
+  for (let i = 0; i < 8; i++) {
+    const d = (dow + i) % 7, x = HOURS.find(y => y[0] === d);
+    if (x[2] === null || (i === 0 && h >= x[2])) continue;
+    nextOpen = (i === 0 ? "сегодня" : i === 1 ? "завтра" : x[1].toLowerCase()) + ` в ${x[2]}:00`;
+    break;
+  }
+}
+$("#nowStatus").innerHTML = isOpen
+  ? `<strong class="open">Сейчас открыто</strong><span>сегодня до ${today[3]}:00</span>`
+  : `<strong class="closed">Сейчас закрыто</strong><span>откроемся ${nextOpen}</span>`;
+
+/* booking: date and time slots */
+const dateIn = $("#b-date"), timeSel = $("#b-time");
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+dateIn.min = iso(now);
+const maxD = new Date(now); maxD.setDate(maxD.getDate() + 60); dateIn.max = iso(maxD);
+function slots() {
+  const v = dateIn.value;
+  if (!v) { timeSel.innerHTML = `<option value="">Сначала выберите день</option>`; timeSel.disabled = true; return; }
+  const [y, m, d] = v.split("-").map(Number), day = new Date(y, m - 1, d), x = HOURS.find(z => z[0] === day.getDay());
+  if (x[2] === null) { timeSel.innerHTML = `<option value="">Выходной</option>`; timeSel.disabled = true; $("#dayHint").textContent = "В воскресенье клиника не работает, выберите другой день."; return; }
+  $("#dayHint").textContent = "Администратор перезвонит и подтвердит точное время.";
+  const opts = [];
+  for (let t = x[2]; t < x[3]; t++) { if (v === iso(now) && t <= now.getHours()) continue; opts.push(`<option>${t}:00</option>`); }
+  timeSel.innerHTML = opts.length ? opts.join("") : `<option value="">На сегодня всё занято</option>`;
+  timeSel.disabled = !opts.length;
+}
+dateIn.addEventListener("change", slots); slots();
+
+$("#bookForm").addEventListener("submit", e => {
+  e.preventDefault();
+  e.target.classList.add("tried");
+  const err = $("#bErr");
+  const bad = ["#b-name", "#b-tel", "#b-date"].map(s => $(s)).find(i => !i.checkValidity());
+  if (bad) { err.textContent = bad.id === "b-tel" ? "Проверьте номер телефона." : bad.id === "b-date" ? "Выберите день приёма." : "Укажите, как к вам обращаться."; bad.focus(); return; }
+  if (timeSel.disabled || !timeSel.value) { err.textContent = "Выберите рабочий день и время."; dateIn.focus(); return; }
+  if (!$("#b-ok").checked) { err.textContent = "Нужно согласие на обработку данных."; $("#b-ok").focus(); return; }
+  err.textContent = "";
+  e.target.hidden = true; $("#bookOk").hidden = false; $("#bookOk").focus();
+});
+$("#bookAgain").addEventListener("click", () => { $("#bookOk").hidden = true; $("#bookForm").hidden = false; $("#b-name").focus(); });
+
+const dlg = $("#doc");
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-doc]")) dlg.showModal();
+  if (e.target.closest("[data-close]")) dlg.close();
+});
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+}
+</script>
+</body>
+</html>

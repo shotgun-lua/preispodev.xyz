@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BSAFE — спецодяг SteelUZ та AURUM від виробника</title>
+<meta name="claude:search" content="Інтернет-магазин робочого одягу BSAFE: каталог курток, штанів, напівкомбінезонів, костюмів і жилетів SteelUZ та AURUM з фільтрами, фотогалереєю, кошиком і чат-помічником. Темно-синій сайт з оранжевими акцентами, схожий на магазин спецодягу виробника.">
+<meta name="description" content="Спецодяг BSAFE від виробника: куртки, штани, напівкомбінезони й костюми SteelUZ та AURUM. Гарантія до 2 років, повернення 60 днів.">
+<meta name="theme-color" content="#161B22">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BSAFE — спецодяг від виробника">
+<meta property="og:description" content="Куртки, штани, напівкомбінезони й костюми SteelUZ та AURUM. Повернення 60 днів.">
+<meta property="og:image" content="https://preispodev.xyz/bsafe/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: прямий, робочий, як каталог виробника
+   IDEA: склад спецодягу — ряди товару, бирки з розміром
+   PICTURE: фото їхніх моделей, акордеон розділів у першому екрані
+   COLOUR+TYPE: графіт (#161B22) і сталевий синій (#2F5F8A) — основні, акцент — оранжевий з каски на логотипі (#E95821); світлий холодний бетон (#E7EBEE); IBM Plex Sans Condensed + IBM Plex Sans + IBM Plex Mono
+   LAYOUT: шапка, акордеон, каталог з фільтрами зліва, розміри, про нас, доставка, опт, контакти */
+:root{
+  --navy:#161B22; --navy2:#202833; --navy3:#2E3B4A; --tq:#8DB6DE; --teal:#2F5F8A; --mint:#E7EBEE;
+  --con:#E7EBEE; --con2:#D5DCE2; --white:#F6F8F9;
+  --ora:#E95821; --ora2:#B23E10; --oink:#14100E;
+  --ink:#161B22; --mut:#4A5664; --mutl:#A9B6C3;
+  --line:rgba(22,27,34,.14); --linel:rgba(231,235,238,.15);
+  --fh:"IBM Plex Sans Condensed","Arial Narrow",sans-serif; --fb:"IBM Plex Sans",system-ui,sans-serif; --fm:"IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1); --hdr:68px;
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--con);color:var(--ink);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;font:400 17px/1.55 var(--fb);background:var(--con);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+[id]{scroll-margin-top:calc(var(--hdr) + 16px)}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--fh);font-weight:700;text-transform:uppercase;letter-spacing:-.005em;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,56px)}
+h3{font-size:22px}
+p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:2px solid transparent;border-radius:4px;font:600 16px/1.1 var(--fb);text-decoration:none;text-align:center;transition:transform 150ms var(--ease),background-color 150ms var(--ease),border-color 150ms var(--ease);-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97)}
+.btn-o{background:var(--ora);color:var(--oink)}.btn-o:hover{background:#F36A33}
+.btn-l{border-color:currentColor;background:transparent}.btn-l:hover{background:rgba(255,255,255,.08)}
+.btn-l.ink{color:var(--navy)}.btn-l.ink:hover{background:rgba(18,37,59,.06)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.btn-s{min-height:44px;padding:0 16px;font-size:15px}
+.ibtn{display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:4px;background:transparent;transition:background-color 150ms,transform 150ms var(--ease)}
+.ibtn:hover{background:rgba(127,140,155,.16)}.ibtn:active{transform:scale(.94)}
+.linkbtn{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;color:inherit;font:inherit;cursor:pointer}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price b{font:700 23px/1 var(--fh);letter-spacing:0;white-space:nowrap}
+.price s{color:var(--mut);font-size:15px;white-space:nowrap}
+.stock{font-size:14px;color:#2E6B45}
+.inp{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);font-size:16px;transition:border-color 150ms}
+textarea.inp{min-height:90px;padding:12px 14px;resize:vertical}
+.inp:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(47,95,138,.3)}
+.inp[aria-invalid=true]{border-color:#D13A3F}
+.fld{display:grid;gap:6px;margin-bottom:16px}.fld label{font-size:14px;font-weight:500}
+.err{font-size:14px;color:#B4232A}.err:empty{display:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:600px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<style>
+.hdr{position:sticky;top:0;z-index:40;background:var(--navy);color:var(--con);border-bottom:1px solid var(--linel)}
+.hdr .wrap{display:flex;align-items:center;gap:24px;height:var(--hdr)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 25px/1 var(--fh);letter-spacing:.02em;color:#fff}
+.logo img{width:46px;height:46px;border-radius:6px;background:#fff}
+.nav{display:flex;gap:2px}
+.nav a{padding:10px 11px;border-radius:4px;text-decoration:none;font-size:15px;color:#C9D2DB;transition:background-color 150ms,color 150ms}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:6px}
+.tel{text-decoration:none;font:500 15px var(--fm);padding:10px 8px;white-space:nowrap}.tel:hover{color:var(--tq)}
+.cartbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--linel);border-radius:4px;background:transparent;color:var(--con);transition:background-color 150ms,transform 150ms var(--ease)}
+.cartbtn:hover{background:rgba(255,255,255,.07)}.cartbtn:active{transform:scale(.96)}
+.cnt{min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--ora);color:var(--oink);font:600 13px/24px var(--fm);text-align:center}
+.cnt[data-z="1"]{background:var(--navy3);color:var(--con)}
+.menubtn{display:none}.mnav{display:none}
+@media (max-width:1060px){.nav,.tel{display:none}.menubtn{display:inline-grid}
+  .mnav{display:grid;grid-template-rows:0fr;transition:grid-template-rows 220ms var(--ease);background:var(--navy);border-bottom:1px solid var(--linel)}
+  .mnav.open{grid-template-rows:1fr}.mnav>div{overflow:hidden}.mnav nav{display:grid;padding:6px 0 14px}
+  .mnav a{padding:14px 0;text-decoration:none;color:var(--con);border-top:1px solid var(--linel)}}
+@media (max-width:420px){.logo span{display:none}}
+</style>
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="BSAFE, на початок сторінки"><img src="img/logo.jpg" alt="" width="46" height="46"><span>BSAFE</span></a>
+    <nav class="nav" aria-label="Розділи">
+      <a href="#catalog">Каталог</a><a href="#sizes">Таблиця розмірів</a><a href="#about">Про нас</a><a href="#delivery">Доставка й повернення</a><a href="#opt">Опт</a><a href="#contacts">Контакти</a>
+    </nav>
+    <div class="hdr-r">
+      <a class="tel" href="tel:+380681313101">+380 68 131 31 01</a>
+      <button class="cartbtn" id="cartOpen" type="button" aria-label="Кошик">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>
+        <span class="cnt" id="cartCnt" data-z="1">0</span>
+      </button>
+      <button class="ibtn menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Меню"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav"><div><nav class="wrap" aria-label="Розділи">
+    <a href="#catalog">Каталог</a><a href="#sizes">Таблиця розмірів</a><a href="#about">Про нас</a><a href="#delivery">Доставка й повернення</a><a href="#opt">Опт</a><a href="#contacts">Контакти</a><a href="tel:+380681313101">Подзвонити: +380 68 131 31 01</a>
+  </nav></div></div>
+</header>
+
+<main id="top">
+<style>
+.hero{position:relative;overflow:hidden;color:#fff;padding:52px 0 60px;background:linear-gradient(160deg,#2F5F8A 0%,#1F2C3A 48%,#161B22 100%)}
+.hero .wrap{position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center}
+.hero h1{font-size:clamp(46px,6vw,88px);color:#fff}
+.hero h1 span{display:block;color:var(--ora)}
+.lead{margin-top:20px;max-width:540px;font-size:19px;color:#CFD8E0}
+.hero .btn-l{color:#fff}.hero .btn-l:hover{background:rgba(255,255,255,.08)}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px 36px;margin:36px 0 0;padding:20px 0 0;border-top:1px solid rgba(231,235,238,.2)}
+.facts div{display:grid;gap:4px;align-content:start}
+.facts dt{font:700 34px/1 var(--fh);color:#fff;white-space:nowrap}
+.facts dd{margin:0;font-size:14px;color:var(--mutl);max-width:170px}
+/* image accordion */
+.acc{display:flex;gap:8px;height:clamp(380px,42vw,520px)}
+.acc button{position:relative;flex:1;min-width:0;border:0;padding:0;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:flex-grow 260ms var(--ease)}
+.acc button.on{flex-grow:4.2}
+.acc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.acc span{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 14px;background:linear-gradient(to top,rgba(22,27,34,.94),rgba(22,27,34,0));color:#fff;text-align:left;font:700 18px/1.15 var(--fh);text-transform:uppercase;letter-spacing:.02em;opacity:0;transition:opacity 200ms var(--ease)}
+.acc span small{display:block;font:400 13px var(--fm);text-transform:none;color:var(--mutl);margin-top:4px}
+.acc button.on span{opacity:1}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.facts dt{font-size:26px}
+  .acc{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .acc button,.acc button.on{flex:0 0 62%;aspect-ratio:4/5;scroll-snap-align:start}.acc span{opacity:1}}
+@media (max-width:520px){.facts{grid-template-columns:1fr}.facts div{grid-template-columns:100px 1fr;align-items:baseline}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Спецодяг від виробника <span>Safety first</span></h1>
+      <p class="lead">BSAFE розробляє й шиє робочий одяг брендів SteelUZ, AURUM і UZGROUP. Куртки, штани, напівкомбінезони й костюми вроздріб і оптом.</p>
+      <div class="acts"><a class="btn btn-o" href="#catalog">Перейти до каталогу</a><a class="btn btn-l" href="#sizes">Таблиця розмірів</a></div>
+      <dl class="facts">
+        <div><dt>до 2 років</dt><dd>гарантія на спецодяг</dd></div>
+        <div><dt>60 днів</dt><dd>на обмін чи повернення, зворотна доставка безкоштовна</dd></div>
+        <div><dt id="factN">277</dt><dd>товарів у каталозі</dd></div>
+      </dl>
+    </div>
+    <div class="acc" id="acc" role="group" aria-label="Розділи каталогу"></div>
+  </div>
+</section>
+
+<style>
+.sec{padding:80px 0}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 32px;margin-bottom:30px}
+.sec-h p{max-width:560px;color:var(--mut)}
+.cat-l{display:grid;grid-template-columns:270px minmax(0,1fr);gap:34px;align-items:start}
+.side{position:sticky;top:calc(var(--hdr) + 16px);max-height:calc(100vh - var(--hdr) - 32px);overflow:auto;padding-right:6px;scrollbar-width:thin}
+.fg{border-top:1px solid var(--line);padding:14px 0}
+.fg:first-child{border-top:0;padding-top:0}
+.fg h3{font-size:16px;margin-bottom:8px;letter-spacing:.03em}
+.cl{display:grid;gap:1px}
+.cl button{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;min-height:40px;padding:7px 10px;border:0;border-radius:4px;background:transparent;text-align:left;font-size:15px;line-height:1.25;transition:background-color 150ms}
+.cl button:hover{background:rgba(18,37,59,.06)}
+.cl button[aria-pressed=true]{background:var(--navy);color:var(--mint)}
+.n{font:400 13px var(--fm);color:var(--mut);white-space:nowrap}
+.cl button[aria-pressed=true] .n{color:var(--mutl)}
+.ck{display:flex;align-items:center;gap:10px;min-height:38px;font-size:15px;cursor:pointer;line-height:1.25}
+.ck input{width:19px;height:19px;flex:none;accent-color:var(--navy)}
+.ck .n{margin-left:auto}
+.ck.zero{opacity:.45}
+.prc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prc .inp{min-height:44px;font-size:15px}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;margin-bottom:12px}
+.srch{position:relative}
+.srch svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mut)}
+.srch .inp{padding-left:42px;min-height:48px}
+select{min-height:48px;padding:0 36px 0 12px;border:1px solid var(--line);border-radius:4px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2312253B' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;-webkit-appearance:none;appearance:none;font-size:15px}
+.fbtn{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:0;margin-bottom:14px}
+.chips:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:#fff;font-size:14px;transition:border-color 150ms}
+.chip:hover{border-color:var(--navy)}
+.found{color:var(--mut);font-size:15px;margin-bottom:18px}
+.cath{font:700 26px/1.1 var(--fh);text-transform:uppercase;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:30px 18px}
+.tile{display:flex;flex-direction:column;gap:10px}
+.tile .ph{position:relative;aspect-ratio:1;background:#fff;border-radius:6px;overflow:hidden;border:1px solid var(--line);padding:0;width:100%}
+.sp{display:block;background-size:400% 400%;background-repeat:no-repeat;background-color:#fff}
+.tile .ph .sp{position:absolute;inset:0;transition:opacity 200ms var(--ease),transform 150ms var(--ease)}
+.tile .ph .alt2{opacity:0}
+.tile .ph:hover .sp{transform:scale(1.02)}
+@media (hover:hover){.tile .ph:hover .alt2{opacity:1}}
+.tag{position:absolute;top:10px;left:10px;z-index:1;padding:5px 8px;border-radius:3px;background:var(--ora);color:var(--oink);font:600 13px/1 var(--fm)}
+.tile .meta{font:500 12.5px var(--fm);color:var(--mut);display:flex;gap:10px;flex-wrap:wrap}
+.tile h4{margin:0;font:600 15.5px/1.35 var(--fb);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.tile h4 a{text-decoration:none}.tile h4 a:hover{text-decoration:underline}
+.more{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:34px}
+.empty{padding:30px 0;max-width:520px}.empty p{color:var(--mut);margin:8px 0 18px}
+.skel{aspect-ratio:1;border-radius:6px;background:linear-gradient(90deg,#d5dce2,#e9edf0,#d5dce2);background-size:200% 100%;animation:sk 1.2s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+@media (max-width:960px){.cat-l{grid-template-columns:1fr}.side{display:none}.fbtn{display:inline-flex}.tools{grid-template-columns:minmax(0,1fr) auto}.tools select{grid-column:1/-1}}
+@media (max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:22px 12px}.tile h4{font-size:14px}.price b{font-size:19px}.tile .btn{padding:0 8px;font-size:14px}}
+</style>
+<section class="sec" id="catalog" aria-labelledby="catT">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="catT">Каталог</h2><p>Усі товари в наявності на складі. Для партії від 2 штук на частину моделей діють оптові ціни, вони вказані в картці товару.</p></div>
+    <div class="cat-l">
+      <aside class="side" id="side" aria-label="Фільтри"><div id="fpanel"></div></aside>
+      <div>
+        <div class="tools">
+          <div class="srch">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <label class="sr" for="q">Пошук у каталозі</label>
+            <input class="inp" id="q" type="search" placeholder="Пошук: назва, артикул, колір" autocomplete="off">
+          </div>
+          <button class="btn btn-s btn-l ink fbtn" id="fOpen" type="button">Фільтри</button>
+          <label class="sr" for="sort">Сортування</label>
+          <select id="sort"><option value="pop">Спочатку популярні</option><option value="asc">Спочатку дешевші</option><option value="desc">Спочатку дорожчі</option><option value="disc">Найбільша знижка</option></select>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div id="cath"></div>
+        <p class="found" id="found" aria-live="polite">Завантажуємо каталог…</p>
+        <div class="grid" id="grid">
+          <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
+        </div>
+        <div class="more" id="more"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dark{background:var(--navy);color:var(--mint)}
+.dark .sec-h p{color:var(--mutl)}
+.sz{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:start}
+.tbl{overflow-x:auto;margin-bottom:26px}
+.tbl caption{text-align:left;font:700 19px var(--fh);text-transform:uppercase;color:var(--tq);padding-bottom:10px;letter-spacing:.03em}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--linel);white-space:nowrap}
+thead th{font:500 12.5px var(--fm);color:var(--mutl)}
+tbody th{text-align:left;font-weight:500;color:var(--mutl)}
+td{font-family:var(--fm);color:#fff}
+td.hit,th.hit{background:rgba(233,88,33,.28)}
+.picker{padding:28px;border:1px solid var(--linel);border-radius:6px;position:sticky;top:calc(var(--hdr) + 16px)}
+.picker h3{color:#fff;margin-bottom:6px}
+.picker>p{color:var(--mutl);font-size:15px;margin-bottom:18px}
+.dark .inp{background:var(--navy2);border-color:var(--linel);color:#fff}
+.dark .err{color:#FF9592}
+.res{margin-top:16px;padding-top:16px;border-top:1px solid var(--linel)}
+.res:empty{display:none}
+.res b{display:block;font:700 36px/1.05 var(--fh);color:var(--tq);margin-bottom:6px}
+.res p{color:#CFD8E0;font-size:15px}
+@media (max-width:960px){.sz{grid-template-columns:1fr}.picker{position:static}}
+</style>
+<section class="sec dark" id="sizes" aria-labelledby="szT">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="szT">Таблиця розмірів</h2><p>Розмірні сітки виробника. Не вгадали з розміром — обміняємо протягом 60 днів, зворотна доставка безкоштовна.</p></div>
+    <div class="sz">
+      <div id="szTables"></div>
+      <form class="picker" id="picker" novalidate>
+        <h3>Підібрати розмір</h3>
+        <p>Введіть мірки, у таблиці підсвітиться ваш стовпчик.</p>
+        <div class="two">
+          <div class="fld"><label for="pH">Зріст, см</label><input class="inp" id="pH" inputmode="numeric" autocomplete="off" required data-min="165" data-max="200" data-msg="Зріст від 165 до 200 см"><span class="err" id="pH-e"></span></div>
+          <div class="fld"><label for="pC">Обхват грудей, см</label><input class="inp" id="pC" inputmode="numeric" autocomplete="off" required data-min="80" data-max="150" data-msg="Обхват від 80 до 150 см"><span class="err" id="pC-e"></span></div>
+        </div>
+        <button class="btn btn-o" type="submit">Показати розмір</button>
+        <div class="res" id="pRes" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:52px}
+.about .txt p{font-size:17.5px}.about .txt p+p{margin-top:14px}
+.about .logo-full{width:180px;border-radius:6px;margin-top:26px}
+.prin{margin:0}
+.prin div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.prin div:last-child{border-bottom:1px solid var(--line)}
+.prin dt{font:700 20px/1.2 var(--fh);text-transform:uppercase;color:var(--teal)}
+.prin dd{margin:0;color:var(--mut)}
+.revs{margin-top:64px}.revs h3{margin-bottom:20px}
+.rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.rv figure{margin:0;padding-top:14px;border-top:2px solid var(--navy)}
+.rv blockquote{margin:0 0 10px;font-size:18px}
+.rv figcaption{font-size:14px;color:var(--mut)}
+.rv-all{margin-top:22px;color:var(--mut);font-size:15px}
+@media (max-width:900px){.about{grid-template-columns:1fr;gap:30px}.rv{grid-template-columns:1fr}.prin div{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="sec" id="about" aria-labelledby="abT">
+  <div class="wrap">
+    <div class="about">
+      <div class="txt"><h2 id="abT" style="margin-bottom:24px">Про нас</h2><div id="aboutTxt"></div><img class="logo-full" src="img/logo-full.jpg" alt="Логотип B-SAFE Safety First" width="180" height="180" loading="lazy"></div>
+      <dl class="prin" id="prin"></dl>
+    </div>
+    <div class="revs">
+      <h3>Відгуки покупців на Prom.ua</h3>
+      <div class="rv">
+        <figure><blockquote>«Розмір підійшов,якість перевірена часом.»</blockquote><figcaption>Андрій С., листопад 2026</figcaption></figure>
+        <figure><blockquote>«Рекомендую!»</blockquote><figcaption>Василь Д., листопад 2026</figcaption></figure>
+        <figure><blockquote>«З кольором не то ))) хотів салотові )))»</blockquote><figcaption>Кодинський Олексій, жовтень 2026</figcaption></figure>
+      </div>
+      <p class="rv-all">10 відгуків, з них 8 з оцінкою «Відмінно». <a href="https://be-safe.com.ua/ua/testimonials" target="_blank" rel="noopener">Читати всі відгуки</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.dl h3{color:#fff;margin-bottom:14px}
+.dl ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.dl li{padding-left:18px;position:relative;color:#CFD8E0}
+.dl li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:2px;background:var(--ora)}
+.dl p{color:#CFD8E0}.dl p+p{margin-top:10px}
+@media (max-width:900px){.dl{grid-template-columns:1fr;gap:30px}}
+</style>
+<section class="sec dark" id="delivery" aria-labelledby="dlT">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="dlT">Доставка, оплата, повернення</h2></div>
+    <div class="dl">
+      <div><h3>Доставка</h3><ul><li>Нова Пошта</li><li>Доставка кур'єром</li><li>Доставка поштою</li><li>Транспортна компанія</li><li>Самовивіз: Вишневе, вул. Київська, 1/5</li></ul>
+        <p style="margin-top:14px">Доставку товару оплачує покупець. Просимо звернути увагу на комісію Нової Пошти за оплату товару післяплатою, вона складає 2% від вартості товару.</p></div>
+      <div><h3>Оплата</h3><ul><li>Пром-оплата</li><li>Післяплата</li><li>Готівкою</li><li>Оплата за реквізитами</li></ul></div>
+      <div><h3>Повернення та обмін</h3>
+        <p>Повернення та обмін товарів можливий протягом 60 днів після отримання товару покупцем. Зворотня доставка товарів здійснюється безкоштовно.</p>
+        <p>Якщо розмір Вам не підходить, ми зробимо обмін на потрібний, просто вкажіть необхідний розмір та відправляйте посилку назад.</p>
+        <p><button class="linkbtn" type="button" data-doc="returns">Повні умови повернення</button></p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.opt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:52px;align-items:start}
+.opt .txt p{font-size:18px;color:var(--mut)}.opt .txt p+p{margin-top:14px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--mut);margin:4px 0 6px;cursor:pointer;min-height:44px}
+.consent input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--navy)}
+.ok h3{margin-bottom:10px}.ok p{color:var(--mut)}
+.ok .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media (max-width:900px){.opt{grid-template-columns:1fr;gap:30px}}
+</style>
+<section class="sec" id="opt" aria-labelledby="optT">
+  <div class="wrap opt">
+    <div class="txt"><h2 id="optT" style="margin-bottom:22px">Опт для підприємств</h2>
+      <p>Працюємо з підприємствами та бригадами. Підберемо моделі під умови роботи й розміри на кожного працівника, виставимо рахунок для оплати за реквізитами.</p>
+      <p>Опишіть, що потрібно, і менеджер Ігор зв'яжеться з вами в робочі години, пн–пт 9:00–17:00.</p></div>
+    <div id="optBox">
+      <form id="optForm" novalidate>
+        <div class="two">
+          <div class="fld"><label for="oCo">Компанія</label><input class="inp" id="oCo" name="company" autocomplete="organization" required data-msg="Вкажіть назву компанії"><span class="err" id="oCo-e"></span></div>
+          <div class="fld"><label for="oNm">Контактна особа</label><input class="inp" id="oNm" name="name" autocomplete="name" required data-msg="Як до вас звертатися?"><span class="err" id="oNm-e"></span></div>
+        </div>
+        <div class="two">
+          <div class="fld"><label for="oPh">Телефон</label><input class="inp" id="oPh" name="phone" type="tel" autocomplete="tel" required data-phone placeholder="+380" data-msg="Вкажіть номер у форматі +380XXXXXXXXX"><span class="err" id="oPh-e"></span></div>
+          <div class="fld"><label for="oQ">Орієнтовна кількість, шт.</label><input class="inp" id="oQ" name="qty" inputmode="numeric" required data-min="1" data-max="100000" data-msg="Вкажіть кількість числом"><span class="err" id="oQ-e"></span></div>
+        </div>
+        <div class="fld"><label for="oTx">Що потрібно</label><textarea class="inp" id="oTx" name="text" required data-msg="Опишіть, які моделі чи для якої роботи" placeholder="Наприклад: утеплені костюми для складу, 25 комплектів, розміри від 48 до 60"></textarea><span class="err" id="oTx-e"></span></div>
+        <label class="consent"><input type="checkbox" id="oOk" required data-msg="Потрібна ваша згода"><span>Погоджуюсь на обробку контактних даних для відповіді на заявку відповідно до <button class="linkbtn" type="button" data-doc="privacy">політики конфіденційності</button>.</span></label>
+        <span class="err" id="oOk-e" style="display:block;margin-bottom:12px"></span>
+        <button class="btn btn-o" type="submit">Надіслати заявку</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+.ct{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px}
+.ct dt{font:500 13px var(--fm);color:var(--mutl);margin-bottom:8px}
+.ct dd{margin:0;display:grid;gap:6px;justify-items:start}
+.ct a{text-decoration:none;font-size:19px;color:#fff}.ct a:hover{color:var(--tq)}
+.copy{border:0;background:none;color:var(--mutl);font-size:14px;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+.copy:hover{color:#fff}
+.status{color:#fff;font-size:17px}.status small{display:block;color:var(--mutl);font-size:14px}
+@media (max-width:900px){.ct{grid-template-columns:1fr 1fr}}@media (max-width:520px){.ct{grid-template-columns:1fr}}
+</style>
+<section class="sec dark" id="contacts" aria-labelledby="ctT">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="ctT">Контакти</h2></div>
+    <dl class="ct">
+      <div><dt>Телефони, Ігор</dt><dd><a href="tel:+380681313101">+380 68 131 31 01</a><a href="tel:+380502806703">+380 50 280 67 03</a><button class="copy" type="button" data-copy="+380681313101">Скопіювати номер</button></dd></div>
+      <div><dt>Пошта</dt><dd><a href="mailto:be.safe.opt@gmail.com">be.safe.opt@gmail.com</a><button class="copy" type="button" data-copy="be.safe.opt@gmail.com">Скопіювати пошту</button></dd></div>
+      <div><dt>Адреса</dt><dd><span style="color:#fff;font-size:19px">Вишневе, вул. Київська, 1/5</span><a class="copy" style="font-size:14px;color:var(--mutl)" href="https://www.google.com/maps/search/?api=1&query=%D0%92%D0%B8%D1%88%D0%BD%D0%B5%D0%B2%D0%B5%2C%20%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F%20%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0%201%2F5" target="_blank" rel="noopener">Маршрут у Google Maps</a></dd></div>
+      <div><dt>Графік роботи</dt><dd><span class="status" id="status"></span></dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:#0F1318;color:var(--mutl);padding:36px 0 110px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+footer .linkbtn{color:var(--mutl);min-height:40px}footer .linkbtn:hover{color:#fff}
+footer .cr{width:100%;padding-top:16px;border-top:1px solid var(--linel);display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
+</style>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="img/logo.jpg" alt="" width="46" height="46"><span>BSAFE</span></a>
+    <nav aria-label="Документи">
+      <button class="linkbtn" type="button" data-doc="privacy">Політика конфіденційності</button>
+      <button class="linkbtn" type="button" data-doc="terms">Умови продажу</button>
+      <button class="linkbtn" type="button" data-doc="returns">Повернення та обмін</button>
+      <button class="linkbtn" type="button" data-doc="cookies">Дані в браузері</button>
+    </nav>
+    <div class="cr"><span>© 2026 BSAFE. Каталог і ціни перенесено з <a href="https://be-safe.com.ua" target="_blank" rel="noopener">be-safe.com.ua</a> станом на 10 грудня 2026.</span><span>Редизайн: <a id="author" href="#" target="_blank" rel="noopener">Арсен Васюта</a></span></div>
+  </div>
+</footer>
+
+<style>
+dialog{border:0;padding:0;color:var(--ink);background:var(--white);max-width:min(1060px,100vw - 24px);width:100%;max-height:min(94vh,940px);border-radius:6px}
+dialog::backdrop{background:rgba(8,18,30,.6)}
+dialog[open]{animation:dIn 200ms var(--ease)}
+@keyframes dIn{from{opacity:0;transform:translateY(12px)}}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px 14px 26px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--white);z-index:3}
+.dh h2{font-size:22px}
+.db{padding:22px 26px 26px}
+.pd{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:30px;align-items:start}
+.gal{position:sticky;top:76px}
+.gmain{position:relative;aspect-ratio:1;background:#fff;border-radius:4px;overflow:hidden}
+.gtrack{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gtrack::-webkit-scrollbar{display:none}
+.gtrack .sp{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(22,27,34,.78);color:#fff;display:grid;place-items:center;transition:background-color 150ms,transform 150ms var(--ease)}
+.gnav:hover{background:var(--navy)}.gnav:active{transform:translateY(-50%) scale(.94)}
+.gnav.p{left:10px}.gnav.n{right:10px}
+.gcnt{position:absolute;right:10px;bottom:10px;padding:4px 8px;border-radius:3px;background:rgba(18,37,59,.78);color:#fff;font:500 12.5px var(--fm)}
+.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.thumbs button{flex:0 0 64px;height:64px;padding:0;border:2px solid transparent;border-radius:4px;background:#fff;overflow:hidden}
+.thumbs button[aria-current=true]{border-color:var(--teal)}
+.thumbs .sp{width:100%;height:100%}
+.pd h3{font:700 26px/1.15 var(--fh);text-transform:none;letter-spacing:0;margin:0 0 8px}
+.pd .meta{font:500 13px var(--fm);color:var(--mut);display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.pd .price b{font-size:30px}
+.tpanel{overflow-x:auto}
+dialog{overflow-x:hidden}
+.whl{margin-top:10px;font-size:14px;color:var(--mut)}
+.whl b{color:var(--ink)}
+.grp{margin-top:18px}.grp>span{display:block;font-size:14px;font-weight:500;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button,.opts a{min-width:58px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:#fff;font:500 14.5px var(--fm);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:background-color 150ms,border-color 150ms,transform 150ms var(--ease)}
+.opts button:hover,.opts a:hover{border-color:var(--navy)}
+.opts button:active{transform:scale(.96)}
+.opts [aria-checked=true],.opts [aria-current=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:4px;background:#fff}
+.qty button{width:44px;height:44px;border:0;background:none;font-size:20px}
+.qty output{min-width:34px;text-align:center;font-family:var(--fm)}
+.pd .acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.keys{margin:18px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:14.5px}
+.keys dt{color:var(--mut)}.keys dd{margin:0}
+.tabs{display:flex;gap:4px;margin-top:28px;border-bottom:1px solid var(--line)}
+.tabs button{min-height:44px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;font-weight:600;font-size:15px;color:var(--mut)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--teal)}
+.tpanel{padding-top:16px}
+.desc{font-size:15.5px;line-height:1.6;color:#2B3846}
+.desc p{margin:0 0 8px}.desc h3{font:600 17px/1.3 var(--fb);text-transform:none;margin:14px 0 8px}
+.desc table{border-collapse:collapse;width:auto;font-size:14px;margin:8px 0}.desc td,.desc th{border:1px solid var(--line);padding:6px 8px;text-align:left;white-space:normal;color:inherit;font-family:inherit}
+.desc .vid a{font-weight:600}
+.chars{width:100%;font-size:14.5px}.chars th,.chars td{text-align:left;white-space:normal;border-bottom:1px solid var(--line);padding:9px 6px;color:var(--ink);font-family:var(--fb)}
+.chars th{color:var(--mut);font-weight:400;width:45%}
+.small{font-size:14px;color:var(--mut)}
+@media (max-width:820px){.pd{grid-template-columns:1fr}.gal{position:static}.db{padding:18px}.dh{padding:10px 10px 10px 18px}}
+.drawer{margin:0 0 0 auto;height:100dvh;max-height:100dvh;max-width:440px;border-radius:0}
+.drawer[open]{animation:dR 220ms var(--ease);display:flex;flex-direction:column}
+@keyframes dR{from{transform:translateX(40px);opacity:0}}
+.drawer .db{flex:1;overflow:auto}
+.fdrawer{margin:0 auto 0 0;max-width:360px}
+.fdrawer[open]{animation:dL 220ms var(--ease)}
+@keyframes dL{from{transform:translateX(-40px);opacity:0}}
+.ci{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ci .cimg{width:72px;height:72px;border-radius:4px}
+.ci h4{margin:0 0 2px;font-size:14.5px;font-weight:600;line-height:1.3}
+.ci .mono{font:400 13px var(--fm);color:var(--mut)}
+.ci .qty{margin-top:8px}.ci .qty button{width:36px;height:36px}
+.ci .linkbtn{align-self:start;font-size:14px;color:var(--mut)}
+.dfoot{padding:18px 26px 22px;border-top:1px solid var(--line);display:grid;gap:12px}
+.sum{display:flex;justify-content:space-between;align-items:baseline}.sum b{font:700 28px var(--fh);white-space:nowrap}
+.dfoot p{font-size:14px;color:var(--mut)}
+.fset{border:0;padding:0;margin:0 0 14px}.fset legend{font-size:14px;font-weight:500;margin-bottom:6px;padding:0}
+.radio{display:flex;align-items:center;gap:10px;min-height:42px;cursor:pointer}.radio input{width:20px;height:20px;accent-color:var(--navy)}
+.doc h3{margin:20px 0 8px;font-size:18px}.doc p,.doc li{color:#33414F;font-size:15.5px}.doc p+p{margin-top:8px}.doc ul{padding-left:20px;margin:6px 0}
+</style>
+<dialog id="pdlg" aria-labelledby="pdT"><div class="dh"><h2 id="pdT">Товар</h2><button class="ibtn" type="button" data-close aria-label="Закрити"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="db" id="pdBody"></div></dialog>
+<dialog id="cart" class="drawer" aria-labelledby="cartT"><div class="dh"><h2 id="cartT">Кошик</h2><button class="ibtn" type="button" data-close aria-label="Закрити"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="db" id="cartBody"></div><div class="dfoot" id="cartFoot"></div></dialog>
+<dialog id="fdlg" class="drawer fdrawer" aria-labelledby="fT"><div class="dh"><h2 id="fT">Фільтри</h2><button class="ibtn" type="button" data-close aria-label="Закрити"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="db" id="fHost"></div><div class="dfoot"><button class="btn btn-o" type="button" data-close id="fShow">Показати</button></div></dialog>
+<dialog id="co" aria-labelledby="coT" style="max-width:620px"><div class="dh"><h2 id="coT">Оформлення</h2><button class="ibtn" type="button" data-close aria-label="Закрити"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="db" id="coBody"></div></dialog>
+<dialog id="doc" aria-labelledby="docT" style="max-width:720px"><div class="dh"><h2 id="docT"></h2><button class="ibtn" type="button" data-close aria-label="Закрити"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="db doc" id="docBody"></div></dialog>
+
+<style>
+.toast{position:fixed;left:50%;bottom:24px;z-index:80;transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:14px;padding:12px 12px 12px 18px;background:var(--navy);color:#fff;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform 200ms var(--ease),opacity 200ms var(--ease);max-width:calc(100vw - 24px)}
+.toast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.toast button{min-height:40px;padding:0 12px;border:1px solid var(--linel);border-radius:4px;background:transparent;color:#fff;font-size:14px}
+.cks{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 18px;background:var(--white);border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.22);font-size:15px}
+.cks p{flex:1 1 260px}.cks[hidden]{display:none}
+.chat-l{position:fixed;right:20px;bottom:20px;z-index:70;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 16px;border:0;border-radius:28px;background:var(--ora);color:var(--oink);font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform 150ms var(--ease),bottom 200ms var(--ease)}
+.chat-l:hover{transform:scale(1.02)}.chat-l:active{transform:scale(.96)}
+@media (max-width:820px){body.ck-on .chat-l{bottom:120px}}
+.chat{position:fixed;right:20px;bottom:20px;z-index:75;width:min(420px,100vw - 24px);height:min(660px,100dvh - 40px);display:flex;flex-direction:column;background:var(--white);border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden;transform-origin:bottom right;transition:transform 200ms var(--ease),opacity 200ms var(--ease)}
+.chat[hidden]{display:flex;transform:scale(.94) translateY(10px);opacity:0;pointer-events:none;visibility:hidden}
+.chat header{display:flex;align-items:center;gap:12px;padding:10px 8px 10px 16px;background:var(--navy);color:#fff}
+.chat header img{width:36px;height:36px;border-radius:4px;background:#fff}
+.chat header div{flex:1}
+.chat header b{display:block;font:700 18px var(--fh);text-transform:uppercase;letter-spacing:.03em}
+.chat header small{color:var(--mutl);font-size:12.5px}
+.chat header .ibtn{color:#fff}
+.msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--con)}
+.m{max-width:90%;padding:10px 14px;border-radius:8px;font-size:15px;line-height:1.45;animation:mIn 180ms var(--ease);overflow-wrap:anywhere}
+@keyframes mIn{from{opacity:0;transform:translateY(6px)}}
+.m.bot{background:#fff;align-self:flex-start;border-bottom-left-radius:2px}
+.m.me{background:var(--navy);color:#fff;align-self:flex-end;border-bottom-right-radius:2px;white-space:pre-wrap}
+.m.wait{color:var(--mut)}
+.m p+p{margin-top:6px}
+.m .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.m .acts .btn{min-height:40px;padding:0 14px;font-size:14px}
+.mp{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.mp .mimg{width:52px;height:52px;border:1px solid var(--line);border-radius:3px}
+.mp span{font-size:13.5px;line-height:1.3}.mp b{display:block;font-family:var(--fh);font-weight:700;font-size:15.5px}
+.mp .btn{min-height:38px;padding:0 10px;font-size:13.5px}
+.qr{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 4px;background:var(--white);scrollbar-width:none}
+.qr button{flex:none;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:19px;background:#fff;font-size:14px;transition:border-color 150ms,transform 150ms var(--ease)}
+.qr button:hover{border-color:var(--navy)}.qr button:active{transform:scale(.96)}
+.cin{display:flex;gap:8px;padding:10px 12px 12px;background:var(--white)}
+.cin textarea{flex:1;min-height:46px;max-height:120px;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:#fff;font-size:16px;resize:none;line-height:1.3}
+.cin textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(47,95,138,.3)}
+.cin .btn{min-height:46px;padding:0 16px;align-self:end}
+@media (max-width:520px){.chat{left:0;right:0;bottom:0;width:auto;height:100dvh;border-radius:0}.chat-l{right:12px;bottom:12px}}
+</style>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span><button type="button" id="toastB" hidden></button></div>
+<div class="cks" id="cks" hidden><p>Сайт зберігає у вашому браузері лише кошик і цей вибір. Аналітики й рекламних cookie немає.</p><div style="display:flex;gap:8px"><button class="btn btn-s btn-l ink" type="button" data-doc="cookies">Детальніше</button><button class="btn btn-s btn-o" type="button" id="cksOk">Зрозуміло</button></div></div>
+<button class="chat-l" id="chatL" type="button" aria-controls="chat" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Запитати помічника</button>
+<section class="chat" id="chat" hidden aria-label="Помічник BSAFE">
+  <header><img src="img/logo.jpg" alt="" width="36" height="36"><div><b>Помічник BSAFE</b><small id="chatMode">Знає весь каталог, підбирає модель і розмір</small></div><button class="ibtn" type="button" id="chatX" aria-label="Закрити чат"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="qr" id="qr"></div>
+  <form class="cin" id="cin" autocomplete="off"><label class="sr" for="cinI">Ваше питання</label><textarea id="cinI" rows="1" placeholder="Напишіть, що шукаєте" maxlength="600"></textarea><button class="btn btn-o" type="submit">Надіслати</button></form>
+</section>
+
+<script>
+{
+"use strict";
+const AUTHOR_URL = "https://preispodev.xyz/";
+const PHONE = "+380681313101", PHONE2 = "+380502806703", EMAIL = "be.safe.opt@gmail.com";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => n.toLocaleString("uk-UA", {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2}).replace(/[\s  ]/g, " ") + " ₴";
+const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c; };
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("#author").href = AUTHOR_URL;
+
+/* ---------- toast ---------- */
+const toast = (() => {
+  const el = $("#toast"), tx = $("#toastT"), bt = $("#toastB"); let timer = 0, left = 0, started = 0, hover = false;
+  const hide = () => el.classList.remove("show");
+  const run = () => { clearTimeout(timer); started = Date.now(); timer = setTimeout(hide, left); };
+  el.addEventListener("pointerenter", () => { hover = true; clearTimeout(timer); left = Math.max(800, left - (Date.now() - started)); });
+  el.addEventListener("pointerleave", () => { hover = false; if (el.classList.contains("show")) run(); });
+  return (msg, action) => {
+    const host = [...document.querySelectorAll("dialog[open]")].pop() || document.body;
+    if (el.parentNode !== host) host.appendChild(el);
+    tx.textContent = msg;
+    if (action) { bt.hidden = false; bt.textContent = action.label; bt.onclick = () => { hide(); action.fn(); }; } else bt.hidden = true;
+    el.classList.add("show"); left = action ? 5200 : 3200; if (!hover) run();
+  };
+})();
+
+
+/* ---------- sizes (виробник: SteelUZ і AURUM) ---------- */
+const CHART_ST = {
+  title: "SteelUZ, зріст 170–180", h: "170–180",
+  head: ["S", "M", "L", "XL", "2XL"], ukr: ["44–46", "48–50", "52–54", "56–58", "60–62"],
+  chest: ["86–94", "94–102", "102–110", "110–118", "118–126"], waist: ["72–84", "84–94", "94–104", "104–112", "112–116"], weight: ["55–66", "67–78", "80–95", "97–110", "112–125"]
+};
+const CHART_ST_T = {
+  title: "SteelUZ, зріст 182–190 (185–195 для 3XLT)", h: "182–190",
+  head: ["ST", "MT", "LT", "XLT", "2XLT", "3XLT"], ukr: ["44–46", "48–50", "52–54", "56–58", "60–62", "65–75"],
+  chest: ["86–94", "94–102", "102–110", "110–118", "118–126", "135–150"], waist: ["72–84", "84–94", "94–104", "104–112", "112–116", "130–140"], weight: ["57–69", "70–80", "82–97", "98–112", "115–127", "130+"]
+};
+const CHART_AU = {
+  title: "AURUM ANTISTAT BLUE (170–176 і 182–188)",
+  head: ["XS / XS", "S / ST", "M / MT", "L / LT", "XL / XLT", "2XL / 2XLT"], ukr: ["40–42", "44–46", "48–50", "52–54", "56–58", "60–62"],
+  chest: ["82–90", "86–94", "94–102", "102–110", "110–118", "118–126"], waist: ["68–80", "72–84", "84–94", "94–104", "104–112", "112–116"]
+};
+function chartHTML(c, id) {
+  const row = (lab, arr) => arr ? `<tr><th scope="row">${lab}</th>${arr.map((v, i) => `<td data-i="${i}">${v}</td>`).join("")}</tr>` : "";
+  return `<div class="tbl"><table id="${id}"><caption>${c.title}</caption><thead><tr><th scope="col">Розмір</th>${c.head.map((h, i) => `<th scope="col" data-i="${i}">${h}</th>`).join("")}</tr></thead>
+  <tbody>${row("Розмір УКР", c.ukr)}${row("Обхват грудей", c.chest)}${row("Обхват талії", c.waist)}${row("Вага, кг", c.weight)}</tbody></table></div>`;
+}
+$("#szTables").innerHTML = chartHTML(CHART_ST, "tST") + chartHTML(CHART_ST_T, "tSTT") + chartHTML(CHART_AU, "tAU");
+const lo = s => +s.split("–")[0], hi = s => +String(s.split("–")[1] || s).replace("+", "");
+function sizeFor(h, c) {
+  const tall = h > 181, ch = tall ? CHART_ST_T : CHART_ST;
+  let i = ch.chest.findIndex(r => c >= lo(r) && c < hi(r));
+  if (i < 0) i = c < lo(ch.chest[0]) ? 0 : ch.chest.length - 1;
+  if (tall && i === 5 && h < 185) i = 4;
+  if (!tall && c >= 126) i = 4;
+  return {tall, i, label: ch.head[i], ukr: ch.ukr[i], table: tall ? "tSTT" : "tST"};
+}
+function hit(table, i) { $$("#szTables .hit").forEach(x => x.classList.remove("hit")); if (table) $$(`#${table} [data-i="${i}"]`).forEach(x => x.classList.add("hit")); }
+
+/* ---------- data ---------- */
+let D = null, ITEMS = [], BY = {}, DESC = null, GROUPS = {};
+const CATN = {}, CATFULL = {};
+const ACC = ["g92582989:6867180059", "g14672403:6548196595", "g14614883:6155957901", "g92582827:7104379457", "g152415756:7607698578", "g100363196:7705805437"];
+const pic = (id, alt = "", cls = "") => { const k = D.sp[id] ?? 0, n = Math.floor(k / 16), c = k % 16;
+  return `<span class="sp ${cls}"${alt ? ` role="img" aria-label="${esc(alt)}"` : ' aria-hidden="true"'} style="background-image:url(s/${n}.webp);background-position:${(c % 4) * 100 / 3}% ${Math.floor(c / 4) * 100 / 3}%"></span>`; };
+const pct = p => p.o ? Math.round((1 - p.pr / p.o) * 100) : 0;
+const SIZE_TOKEN = /(XXXXL|XXXLT|XXXL|XXL|2XLT|3XLT|розмір\s*\d{2,3}(?:\/\d+)?|рoзмір\s*\w+)/i;
+function sizeOptions(p) {
+  const fixed = p.n.match(SIZE_TOKEN);
+  if (fixed) return {fixed: fixed[0].replace(/^р[oо]змір\s*/i, "")};
+  if (["g111960138"].includes(p.c)) return /кепк|бейсбол|шапк/i.test(p.n) ? {fixed: "універсальний"} : {list: ["S", "M", "L", "XL", "2XL", "3XL"]};
+  if (p.h === "182" || p.h === "188") return {list: CHART_ST_T.head.slice(0, /aurum/i.test(p.n) ? 5 : 6)};
+  return {list: (/aurum/i.test(p.n) ? ["XS"] : []).concat(CHART_ST.head)};
+}
+async function load() {
+  try {
+    const r = await fetch("data/catalog.json"); if (!r.ok) throw new Error(r.status);
+    D = await r.json();
+  } catch (e) {
+    $("#found").innerHTML = `Не вдалося завантажити каталог. <button class="linkbtn" type="button" id="retry">Спробувати ще раз</button>`;
+    $("#grid").innerHTML = ""; $("#retry").onclick = () => { $("#found").textContent = "Завантажуємо каталог…"; load(); };
+    return;
+  }
+  ITEMS = D.items; ITEMS.forEach((p, i) => { p.i = i; BY[p.id] = p; (GROUPS[p.g] ||= []).push(p); });
+  D.cats.forEach(([id, t]) => { CATN[id] = t; CATFULL[id] = D.fullTitles[id]; });
+  $("#factN").textContent = ITEMS.length;
+  renderAbout(); renderAcc(); restoreCart(); buildFilters(); render(); routeHash();
+}
+
+/* ---------- about (тексти з be-safe.com.ua) ---------- */
+function renderAbout() {
+  const a = D.about, prin = a.filter(l => /^\d\.\s/.test(l)), rest = a.filter(l => !/^\d\.\s/.test(l));
+  $("#aboutTxt").innerHTML = rest.map(l => `<p>${esc(l)}</p>`).join("");
+  $("#prin").innerHTML = prin.map(l => { const m = l.replace(/^\d\.\s*/, "").match(/^(\S+)\s*-\s*(.*)$/); return m ? `<div><dt>${esc(m[1])}</dt><dd>${esc(m[2])}</dd></div>` : ""; }).join("");
+}
+
+/* ---------- image accordion ---------- */
+function renderAcc() {
+  const acc = $("#acc");
+  acc.innerHTML = ACC.map((x, k) => { const [c, im] = x.split(":"); const n = ITEMS.filter(p => p.c === c).length;
+    return `<button type="button" class="${k === 0 ? "on" : ""}" data-c="${c}" aria-label="${esc(CATN[c])}, ${n} товарів"><img src="img/c/${im}.webp" alt="" loading="${k < 2 ? "eager" : "lazy"}"><span>${esc(CATN[c])}<small>${n} ${plural(n, "товар", "товари", "товарів")}</small></span></button>`; }).join("");
+  const on = b => $$("button", acc).forEach(x => x.classList.toggle("on", x === b));
+  acc.addEventListener("pointerover", e => { const b = e.target.closest("button"); if (b && matchMedia("(hover:hover)").matches) on(b); });
+  acc.addEventListener("focusin", e => { const b = e.target.closest("button"); if (b) on(b); });
+  acc.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; F.cat = b.dataset.c; F.page = 1; syncFilters(); render(); $("#catalog").scrollIntoView({behavior: RM ? "auto" : "smooth"}); });
+}
+
+/* ---------- filters ---------- */
+const F = {cat: "", q: "", min: "", max: "", sale: false, h: new Set(), s: new Set(), cm: new Set(), kit: new Set(), col: new Set(), sort: "pop", page: 1};
+const FACETS = [["h", "Зріст (см)", p => p.h ? [p.h] : []], ["s", "Сезон", p => [p.s]], ["cm", "Склад тканини", p => [p.cm]], ["kit", "Комплектація набору", p => p.kit], ["col", "Колір", p => [p.col]]];
+const norm = s => s.toLowerCase().replace(/ё/g, "е").replace(/['’ʼ`]/g, "'");
+function matches(p, skip) {
+  if (F.cat && skip !== "cat" && !(F.cat === "sale" ? p.o : p.c === F.cat)) return false;
+  if (F.sale && p.o == null) return false;
+  if (F.min !== "" && p.pr < +F.min) return false;
+  if (F.max !== "" && p.pr > +F.max) return false;
+  if (F.q) { const hay = norm(p.n + " " + p.sku + " " + p.col + " " + p.s + " " + (CATN[p.c] || "")); if (!norm(F.q).split(/\s+/).filter(Boolean).every(w => hay.includes(w))) return false; }
+  for (const [k, , get] of FACETS) if (k !== skip && F[k].size && !get(p).some(v => F[k].has(v))) return false;
+  return true;
+}
+function buildFilters() {
+  const host = $("#fpanel");
+  host.innerHTML = `<div class="fg"><h3>Розділи</h3><div class="cl" id="fCats"></div></div>
+    <div class="fg"><h3>Ціна, ₴</h3><div class="prc"><label class="sr" for="fMin">Від</label><input class="inp" id="fMin" inputmode="numeric" placeholder="від"><label class="sr" for="fMax">До</label><input class="inp" id="fMax" inputmode="numeric" placeholder="до"></div></div>
+    <div class="fg"><h3>Наявність</h3><label class="ck"><input type="checkbox" checked disabled> В наявності <span class="n">${ITEMS.length}</span></label><label class="ck"><input type="checkbox" id="fSale"> Зі знижкою <span class="n" id="nSale"></span></label></div>
+    ${FACETS.map(([k, t]) => `<div class="fg"><h3>${t}</h3><div id="f-${k}"></div></div>`).join("")}`;
+  host.addEventListener("click", e => { const b = e.target.closest("#fCats button"); if (!b) return; F.cat = b.dataset.c; F.page = 1; syncFilters(); render(); });
+  host.addEventListener("change", e => {
+    const t = e.target;
+    if (t.id === "fSale") F.sale = t.checked;
+    else if (t.dataset.f) { const set = F[t.dataset.f]; t.checked ? set.add(t.value) : set.delete(t.value); }
+    else return;
+    F.page = 1; syncFilters(); render();
+  });
+  let tm; host.addEventListener("input", e => { if (e.target.id !== "fMin" && e.target.id !== "fMax") return; clearTimeout(tm); tm = setTimeout(() => { F.min = $("#fMin").value.replace(/\D/g, ""); F.max = $("#fMax").value.replace(/\D/g, ""); F.page = 1; syncFilters(); render(); }, 300); });
+  syncFilters();
+}
+function syncFilters() {
+  const cats = [["", "Усі товари", ITEMS.filter(p => matches(p, "cat")).length]].concat(D.cats.filter(([id]) => id !== "g14722268").map(([id, t]) => [id, t, ITEMS.filter(p => p.c === id && matches(p, "cat")).length]));
+  $("#fCats").innerHTML = cats.map(([id, t, n]) => `<button type="button" data-c="${id}" aria-pressed="${F.cat === id}"><span>${esc(t)}</span><span class="n">${n}</span></button>`).join("");
+  $("#fSale").checked = F.sale; $("#nSale").textContent = ITEMS.filter(p => p.o && matches(p)).length;
+  if (document.activeElement?.id !== "fMin") $("#fMin").value = F.min;
+  if (document.activeElement?.id !== "fMax") $("#fMax").value = F.max;
+  for (const [k, , get] of FACETS) {
+    const all = {}; ITEMS.forEach(p => get(p).forEach(v => all[v] = 0));
+    ITEMS.filter(p => matches(p, k)).forEach(p => get(p).forEach(v => all[v]++));
+    let keys = Object.keys(all);
+    const tot = {}; ITEMS.forEach(p => get(p).forEach(v => tot[v] = (tot[v] || 0) + 1));
+    if (k === "h") keys.sort(); else keys.sort((a, b) => (a === "Не вказано") - (b === "Не вказано") || tot[b] - tot[a]);
+    $(`#f-${k}`).innerHTML = keys.map(v => `<label class="ck${all[v] || F[k].has(v) ? "" : " zero"}"><input type="checkbox" data-f="${k}" value="${esc(v)}"${F[k].has(v) ? " checked" : ""}> ${esc(v)} <span class="n">${all[v]}</span></label>`).join("");
+  }
+  // chips
+  const ch = [];
+  if (F.cat) ch.push([`${CATN[F.cat]}`, () => F.cat = ""]);
+  if (F.q) ch.push([`«${F.q}»`, () => { F.q = ""; $("#q").value = ""; }]);
+  if (F.sale) ch.push(["Зі знижкою", () => F.sale = false]);
+  if (F.min || F.max) ch.push([`Ціна ${F.min || 0}–${F.max || "∞"} ₴`, () => { F.min = F.max = ""; }]);
+  for (const [k, t] of FACETS) F[k].forEach(v => ch.push([`${k === "h" ? "Зріст " : ""}${v}`, () => F[k].delete(v)]));
+  CHIPS = ch;
+  $("#chips").innerHTML = ch.map(([t], i) => `<button class="chip" type="button" data-x="${i}" aria-label="Прибрати фільтр ${esc(t)}">${esc(t)} <span aria-hidden="true">×</span></button>`).join("") + (ch.length > 1 ? `<button class="linkbtn" type="button" id="clearAll" style="font-size:14px;min-height:34px">Скинути всі</button>` : "");
+}
+let CHIPS = [];
+$("#chips").addEventListener("click", e => {
+  if (e.target.closest("#clearAll")) { resetF(); return; }
+  const b = e.target.closest("[data-x]"); if (!b) return; CHIPS[+b.dataset.x][1](); F.page = 1; syncFilters(); render();
+});
+function resetF() { Object.assign(F, {cat: "", q: "", min: "", max: "", sale: false, page: 1}); FACETS.forEach(([k]) => F[k].clear()); $("#q").value = ""; syncFilters(); render(); }
+let qtm; $("#q").addEventListener("input", e => { clearTimeout(qtm); qtm = setTimeout(() => { F.q = e.target.value.trim(); F.page = 1; syncFilters(); render(); }, 220); });
+$("#sort").addEventListener("change", e => { F.sort = e.target.value; F.page = 1; render(); });
+
+/* ---------- grid ---------- */
+const PER = 24;
+function tile(p) {
+  const second = p.img[1] ? pic(p.img[1], "", "alt2") : "";
+  return `<article class="tile">
+    <button class="ph" type="button" data-open="${p.id}" aria-label="${esc(p.n)}">${pct(p) ? `<span class="tag">−${pct(p)}%</span>` : ""}${pic(p.img[0], p.n)}${second}</button>
+    <div class="meta"><span>${esc(p.sku)}</span>${p.h ? `<span>зріст ${p.h}</span>` : ""}</div>
+    <h4><a href="#p${p.id}">${esc(p.n)}</a></h4>
+    <div class="price"><b>${money(p.pr)}</b>${p.o ? `<s>${money(p.o)}</s>` : ""}</div>
+    <div class="stock">В наявності</div>
+    <button class="btn btn-s btn-l ink" type="button" data-open="${p.id}">Купити</button>
+  </article>`;
+}
+function sorted(list) {
+  const l = [...list];
+  if (F.sort === "asc") l.sort((a, b) => a.pr - b.pr); else if (F.sort === "desc") l.sort((a, b) => b.pr - a.pr);
+  else if (F.sort === "disc") l.sort((a, b) => pct(b) - pct(a) || a.i - b.i);
+  return l;
+}
+function render() {
+  if (!D) return;
+  const list = sorted(ITEMS.filter(p => matches(p))), shown = list.slice(0, F.page * PER);
+  $("#cath").innerHTML = F.cat ? `<div class="cath">${esc(CATFULL[F.cat] || CATN[F.cat])}</div>` : "";
+  $("#found").textContent = list.length ? `Знайдено ${list.length} ${plural(list.length, "товар", "товари", "товарів")}` : "Нічого не знайдено";
+  if (!list.length) {
+    $("#grid").innerHTML = `<div class="empty" style="grid-column:1/-1"><h3>Таких товарів немає</h3><p>Спробуйте прибрати частину фільтрів або змінити пошук. Можна також спитати помічника, він підбере схожі моделі.</p><button class="btn btn-l ink" type="button" id="resetE">Скинути фільтри</button></div>`;
+    $("#more").innerHTML = ""; return;
+  }
+  $("#grid").innerHTML = shown.map(tile).join("");
+  $("#more").innerHTML = list.length > shown.length ? `<span class="small">Показано ${shown.length} з ${list.length}</span><button class="btn btn-l ink" type="button" id="moreB">Показати ще ${Math.min(PER, list.length - shown.length)}</button>` : "";
+}
+$("#grid").addEventListener("click", e => {
+  if (e.target.closest("#resetE")) { resetF(); return; }
+  const o = e.target.closest("[data-open]"); if (o) openProduct(o.dataset.open);
+});
+$("#more").addEventListener("click", e => { if (!e.target.closest("#moreB")) return; const n = $$("#grid .tile").length; F.page++; render(); $$("#grid .tile")[n]?.querySelector("a")?.focus({preventScroll: true}); });
+// mobile filters
+$("#fOpen").addEventListener("click", () => { $("#fHost").appendChild($("#fpanel")); $("#fdlg").showModal(); });
+$("#fdlg").addEventListener("close", () => { $("#side").appendChild($("#fpanel")); if ($("#catalog").getBoundingClientRect().top < 0) $("#catalog").scrollIntoView(); });
+const updShow = () => { if ($("#fdlg").open) { const n = ITEMS.filter(p => matches(p)).length; $("#fShow").textContent = `Показати ${n} ${plural(n, "товар", "товари", "товарів")}`; } };
+new MutationObserver(updShow).observe($("#found"), {childList: true, characterData: true, subtree: true});
+
+/* ---------- dialogs ---------- */
+$$("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) d.close(); }));
+let lastSize = store.get("bsafe-size", null);
+async function loadDesc() {
+  if (DESC) return DESC;
+  try { const r = await fetch("data/desc.json"); if (!r.ok) throw 0; DESC = await r.json(); } catch { DESC = null; }
+  return DESC;
+}
+function openProduct(id, opts = {}) {
+  const p = BY[id]; if (!p) return;
+  const so = sizeOptions(p);
+  const sel = {size: so.fixed || (lastSize && so.list?.includes(lastSize) ? lastSize : null), q: 1, gi: 0};
+  const sibs = (GROUPS[p.g] || []).filter(x => x.id !== p.id || true).sort((a, b) => (a.h || "").localeCompare(b.h || "") || a.pr - b.pr);
+  const sibLabel = x => (x.h ? `зріст ${x.h}` : "") + (x.n.match(SIZE_TOKEN) ? ` ${x.n.match(SIZE_TOKEN)[0].replace(/^р[oо]змір\s*/i, "")}` : "") || x.sku;
+  const keys = [["Сезон", p.s !== "Не вказано" ? p.s : ""], ["Утеплювач", p.ins], ["Температура", p.t], ["Склад", p.cm !== "Не вказано" ? p.cm : ""], ["Колір", p.col !== "Не вказано" ? p.col : ""], ["Особливості", p.f]].filter(k => k[1]);
+  $("#pdT").textContent = CATN[p.c] || "Товар";
+  $("#pdBody").innerHTML = `<div class="pd">
+    <div class="gal">
+      <div class="gmain"><div class="gtrack" id="gtrack" tabindex="0" aria-label="Фото товару, гортайте">${p.img.map((m, i) => pic(m, `${p.n}, фото ${i + 1}`)).join("")}</div>
+        ${p.img.length > 1 ? `<button class="gnav p" type="button" data-g="-1" aria-label="Попереднє фото"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="gnav n" type="button" data-g="1" aria-label="Наступне фото"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="gcnt" id="gcnt">1 / ${p.img.length}</span>` : ""}</div>
+      ${p.img.length > 1 ? `<div class="thumbs" id="thumbs">${p.img.map((m, i) => `<button type="button" data-t="${i}" aria-label="Фото ${i + 1}" aria-current="${i === 0}">${pic(m)}</button>`).join("")}</div>` : ""}
+    </div>
+    <div>
+      <h3>${esc(p.n)}</h3>
+      <div class="meta"><span>Код: ${esc(p.sku)}</span><span class="stock">В наявності</span></div>
+      <div class="price"><b>${money(p.pr)}</b>${p.o ? `<s>${money(p.o)}</s><span style="font:600 14px var(--fm);color:var(--ora2)">−${pct(p)}%</span>` : ""}</div>
+      ${p.w.length ? `<div class="whl">Оптові ціни: ${p.w.map(([v, q]) => `<b>${money(v)}</b>/шт. ${esc(q)}`).join("; ")}</div>` : ""}
+      ${sibs.length > 1 ? `<div class="grp"><span>Варіанти моделі</span><div class="opts">${sibs.map(x => `<button type="button" data-sib="${x.id}" aria-current="${x.id === p.id}">${esc(sibLabel(x))}</button>`).join("")}</div></div>` : ""}
+      ${so.fixed ? `<div class="grp"><span>Розмір: ${esc(so.fixed)}</span></div>` : `<div class="grp" role="radiogroup" aria-labelledby="gS"><span id="gS">Розмір</span><div class="opts">${so.list.map(s => `<button type="button" role="radio" aria-checked="${sel.size === s}" data-sz="${s}">${s}</button>`).join("")}<button type="button" role="radio" aria-checked="false" data-sz="?">Не знаю</button></div></div>`}
+      <div class="err" id="pdErr" aria-live="polite" style="margin-top:10px"></div>
+      <div class="acts">
+        <div class="qty"><button type="button" data-q="-1" aria-label="Менше">−</button><output id="pdQ">1</output><button type="button" data-q="1" aria-label="Більше">+</button></div>
+        <button class="btn btn-o" type="button" id="pdAdd">Купити</button>
+        <button class="btn btn-l ink" type="button" id="pd1">Купити в 1 клік</button>
+      </div>
+      <p class="small" style="margin-top:12px">Не підійшов розмір — обміняємо протягом 60 днів, зворотна доставка безкоштовна. <a href="#sizes" data-close>Таблиця розмірів</a></p>
+      ${keys.length ? `<dl class="keys">${keys.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}
+    </div></div>
+    <div class="tabs" role="tablist"><button role="tab" type="button" aria-selected="true" data-tab="d" id="tb-d" aria-controls="tp">Опис</button><button role="tab" type="button" aria-selected="false" data-tab="c" id="tb-c" aria-controls="tp">Характеристики</button><button role="tab" type="button" aria-selected="false" data-tab="x" id="tb-x" aria-controls="tp">Доставка й оплата</button></div>
+    <div class="tpanel" id="tp" role="tabpanel"><p class="small">Завантажуємо опис…</p></div>
+    <p class="small" style="margin-top:20px"><a href="${esc(p.url)}" target="_blank" rel="noopener">Цей товар на be-safe.com.ua</a></p>`;
+  const tp = $("#tp");
+  const showTab = async t => {
+    $$(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
+    if (t === "c") tp.innerHTML = `<table class="chars">${p.ch.map(([n, v]) => `<tr><th scope="row">${esc(n)}</th><td>${esc(v)}</td></tr>`).join("")}</table>`;
+    else if (t === "x") tp.innerHTML = `<div class="desc"><p><b>Доставка:</b> Нова Пошта, кур'єр, пошта, транспортна компанія або самовивіз з Вишневого. Доставку товару оплачує покупець.</p><p><b>Оплата:</b> Пром-оплата, післяплата (комісія Нової Пошти 2% від вартості товару), готівкою, за реквізитами.</p><p><b>Повернення:</b> протягом 60 днів після отримання, зворотня доставка безкоштовна.</p></div>`;
+    else { const ds = await loadDesc(); if (!$$(".tabs [aria-selected=true]")[0] || $$(".tabs [aria-selected=true]")[0].dataset.tab !== "d") return;
+      tp.innerHTML = ds ? `<div class="desc">${ds[p.d]}</div>` : `<p class="small">Опис не завантажився. <button class="linkbtn" type="button" id="dRetry">Спробувати ще раз</button></p>`; }
+  };
+  showTab("d");
+  const tr = $("#gtrack"), body = $("#pdBody");
+  const go = i => { if (!tr) return; i = (i + p.img.length) % p.img.length; tr.scrollTo({left: i * tr.clientWidth, behavior: RM ? "auto" : "smooth"}); };
+  if (tr) tr.addEventListener("scroll", () => { const i = Math.round(tr.scrollLeft / tr.clientWidth); if (i !== sel.gi) { sel.gi = i; $("#gcnt") && ($("#gcnt").textContent = `${i + 1} / ${p.img.length}`); $$("#thumbs button").forEach((b, k) => b.setAttribute("aria-current", k === i)); } }, {passive: true});
+  if (tr) tr.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(sel.gi + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(sel.gi - 1); } });
+  body.onclick = e => {
+    const g = e.target.closest("[data-g]"); if (g) { go(sel.gi + +g.dataset.g); return; }
+    const t = e.target.closest("[data-t]"); if (t) { go(+t.dataset.t); return; }
+    const sb = e.target.closest("[data-sib]"); if (sb) { if (sb.dataset.sib !== p.id) openProduct(sb.dataset.sib, {keep: true}); return; }
+    const sz = e.target.closest("[data-sz]"); if (sz) { $$("[data-sz]", body).forEach(x => x.setAttribute("aria-checked", x === sz)); sel.size = sz.dataset.sz === "?" ? "уточнити з менеджером" : sz.dataset.sz; $("#pdErr").textContent = ""; return; }
+    const q = e.target.closest("[data-q]"); if (q) { sel.q = Math.max(1, Math.min(999, sel.q + +q.dataset.q)); $("#pdQ").textContent = sel.q; return; }
+    const tb = e.target.closest("[data-tab]"); if (tb) { showTab(tb.dataset.tab); return; }
+    if (e.target.closest("#dRetry")) { DESC = null; showTab("d"); return; }
+    if (e.target.closest("#pdAdd") || e.target.closest("#pd1")) {
+      if (!sel.size) { $("#pdErr").textContent = "Оберіть розмір або натисніть «Не знаю», менеджер підкаже"; return; }
+      if (so.list && sel.size !== "уточнити з менеджером") { lastSize = sel.size; store.set("bsafe-size", lastSize); }
+      if (e.target.closest("#pd1")) { $("#pdlg").close(); openQuick(p, sel.size, sel.q); return; }
+      addToCart(p.id, sel.size, sel.q); $("#pdlg").close();
+      toast(`Додано в кошик: ${sel.q} шт.`, {label: "Відкрити кошик", fn: openCart});
+    }
+  };
+  $$(".tabs button").forEach(b => b.addEventListener("keydown", e => { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; const bs = $$(".tabs button"), i = bs.indexOf(b), n = bs[(i + (e.key === "ArrowRight" ? 1 : -1) + bs.length) % bs.length]; n.focus(); showTab(n.dataset.tab); }));
+  try { history.replaceState(null, "", "#p" + p.id); } catch {}
+  if (!$("#pdlg").open) $("#pdlg").showModal(); else $("#pdlg").scrollTop = 0;
+}
+$("#pdlg").addEventListener("close", () => { try { history.replaceState(null, "", location.pathname + location.search); } catch {} });
+function routeHash() { const m = location.hash.match(/^#p(\d+)$/); if (m && BY[m[1]]) openProduct(m[1]); }
+addEventListener("hashchange", routeHash);
+document.addEventListener("click", e => { const a = e.target.closest('a[href^="#p"]'); if (a && /^#p\d+$/.test(a.getAttribute("href"))) { e.preventDefault(); openProduct(a.getAttribute("href").slice(2)); } });
+
+/* ---------- cart ---------- */
+let cart = [];
+function restoreCart() { cart = store.get("bsafe-cart2", []).filter(i => BY[i.id]); saveCart(); }
+const cartTotal = () => cart.reduce((s, i) => s + BY[i.id].pr * i.q, 0), cartCount = () => cart.reduce((s, i) => s + i.q, 0);
+function saveCart() { store.set("bsafe-cart2", cart); const n = cartCount(); $("#cartCnt").textContent = n; $("#cartCnt").dataset.z = n ? "0" : "1"; $("#cartOpen").setAttribute("aria-label", `Кошик, товарів: ${n}`); }
+function addToCart(id, size, q) { const f = cart.find(i => i.id === id && i.size === size); if (f) f.q = Math.min(999, f.q + q); else cart.push({id, size, q}); saveCart(); }
+function renderCart() {
+  if (!cart.length) { $("#cartBody").innerHTML = `<div style="padding:28px 0"><h3 style="margin-bottom:10px">Кошик порожній</h3><p class="small">Оберіть модель у каталозі й додайте свій розмір.</p></div>`; $("#cartFoot").innerHTML = `<a class="btn btn-o" href="#catalog" data-close>Перейти до каталогу</a>`; return; }
+  $("#cartBody").innerHTML = cart.map((i, n) => { const p = BY[i.id]; return `<div class="ci">${pic(p.img[0], "", "cimg")}
+    <div><h4>${esc(p.n)}</h4><div class="mono">розмір ${esc(i.size)} · ${money(p.pr)}</div><div class="qty"><button type="button" data-cq="-1" data-n="${n}" aria-label="Менше">−</button><output>${i.q}</output><button type="button" data-cq="1" data-n="${n}" aria-label="Більше">+</button></div></div>
+    <button class="linkbtn" type="button" data-rm="${n}">Прибрати</button></div>`; }).join("");
+  $("#cartFoot").innerHTML = `<div class="sum"><span>Разом</span><b>${money(cartTotal())}</b></div><p>Доставку товару оплачує покупець. При післяплаті Нова Пошта бере 2% від вартості товару.</p><button class="btn btn-o" type="button" id="toCo">Оформити замовлення</button>`;
+}
+function openCart() { renderCart(); $("#cart").showModal(); }
+$("#cartOpen").addEventListener("click", () => { if (D) openCart(); });
+$("#cart").addEventListener("click", e => {
+  const q = e.target.closest("[data-cq]"); if (q) { const i = cart[+q.dataset.n]; i.q = Math.max(1, Math.min(999, i.q + +q.dataset.cq)); saveCart(); renderCart(); return; }
+  const rm = e.target.closest("[data-rm]"); if (rm) { const [g] = cart.splice(+rm.dataset.rm, 1); saveCart(); renderCart(); toast("Товар прибрано з кошика", {label: "Повернути", fn: () => { cart.push(g); saveCart(); renderCart(); }}); return; }
+  if (e.target.closest("#toCo")) { $("#cart").close(); openCheckout(); }
+});
+
+/* ---------- validation ---------- */
+function check(el) {
+  let ok = true; const v = el.type === "checkbox" ? el.checked : el.value.trim();
+  if (el.type === "checkbox") ok = v;
+  else if (el.required && !v) ok = false;
+  else if (v && el.dataset.phone !== undefined) ok = /^\+?380\d{9}$/.test(v.replace(/[\s()-]/g, ""));
+  else if (v && el.dataset.min) { const n = +v.replace(",", "."); ok = Number.isFinite(n) && n >= +el.dataset.min && n <= +el.dataset.max; }
+  const e = document.getElementById(el.id + "-e"); el.setAttribute("aria-invalid", ok ? "false" : "true"); if (e) e.textContent = ok ? "" : el.dataset.msg || "Заповніть поле";
+  return ok;
+}
+function wire(form) {
+  $$("[required]", form).forEach(el => {
+    el.addEventListener("blur", () => { if (el.type !== "checkbox" && (el.value.trim() || form.dataset.tried)) check(el); });
+    el.addEventListener(el.type === "checkbox" ? "change" : "input", () => { if (el.getAttribute("aria-invalid") === "true") check(el); });
+    if (el.id) el.setAttribute("aria-describedby", el.id + "-e");
+  });
+}
+function validate(form) { form.dataset.tried = "1"; const bad = $$("[required]", form).filter(el => !check(el)); if (bad.length) bad[0].focus(); return !bad.length; }
+
+/* size picker */
+const picker = $("#picker"); wire(picker);
+picker.addEventListener("submit", e => {
+  e.preventDefault(); if (!validate(picker)) return;
+  const h = +$("#pH").value, c = +$("#pC").value, r = sizeFor(h, c); hit(r.table, r.i);
+  lastSize = r.label; store.set("bsafe-size", lastSize);
+  $("#pRes").innerHTML = `<b>${r.label} (УКР ${r.ukr})</b><p>${r.tall ? "Для зросту від 182 см обирайте моделі з позначкою зросту 182 або 188 і розміри з літерою T." : "Для зросту до 180 см обирайте моделі з позначкою зросту 176."} Розмір підставиться в картці товару сам.</p>`;
+});
+
+/* wholesale */
+const optF = $("#optForm"); wire(optF);
+optF.addEventListener("submit", e => {
+  e.preventDefault(); if (!validate(optF)) return;
+  const btn = $("button[type=submit]", optF); btn.disabled = true; btn.textContent = "Готуємо лист…";
+  const d = Object.fromEntries(new FormData(optF));
+  const body = `Компанія: ${d.company}\nКонтакт: ${d.name}\nТелефон: ${d.phone}\nКількість: ${d.qty} шт.\n\n${d.text}`;
+  const href = `mailto:${EMAIL}?subject=${encodeURIComponent("Оптова заявка: " + d.company)}&body=${encodeURIComponent(body)}`;
+  setTimeout(() => {
+    $("#optBox").innerHTML = `<div class="ok" tabindex="-1" id="optOk"><h3>Заявка готова до відправки</h3><p>Відкрийте лист і натисніть «Надіслати». Якщо поштова програма не відкрилась, напишіть на ${EMAIL} або зателефонуйте +380 68 131 31 01.</p><div class="acts"><a class="btn btn-o" href="${href}">Відкрити лист</a><a class="btn btn-l ink" href="tel:${PHONE}">Подзвонити Ігорю</a></div></div>`;
+    $("#optOk").focus();
+  }, 300);
+});
+
+/* checkout */
+function orderText(lines, d) {
+  const ship = d.ship === "np" ? `Нова Пошта: ${d.city}, відділення ${d.branch}` : d.ship === "self" ? "Самовивіз, Вишневе" : "";
+  return `${lines}\n\nОтримувач: ${d.name}, ${d.phone}${ship ? "\n" + ship : ""}${d.pay ? "\nОплата: " + d.pay : ""}${d.msg ? "\nКоментар: " + d.msg : ""}`;
+}
+function doneScreen(host, body) {
+  const href = `mailto:${EMAIL}?subject=${encodeURIComponent("Замовлення з сайту")}&body=${encodeURIComponent(body)}`;
+  host.innerHTML = `<div class="ok"><h3>Замовлення сформовано</h3><p>Воно ще не надіслане: цей сайт поки не з'єднаний з кабінетом Prom. Передайте замовлення менеджеру одним зі способів нижче, він підтвердить наявність і вартість доставки. Пошта: ${EMAIL}, телефон +380 68 131 31 01.</p>
+    <pre style="white-space:pre-wrap;background:var(--con);padding:14px;border-radius:4px;margin:16px 0 0;font:13px/1.5 var(--fm)">${esc(body)}</pre>
+    <div class="acts"><a class="btn btn-o" href="${href}">Надіслати на пошту</a><button class="btn btn-l ink" type="button" id="cpOrder">Скопіювати замовлення</button><a class="btn btn-l ink" href="tel:${PHONE}">Подзвонити</a></div></div>`;
+  $("#cpOrder", host).onclick = () => copyText(body, "Замовлення скопійовано");
+}
+function openCheckout() {
+  if (!cart.length) return;
+  $("#coT").textContent = "Оформлення";
+  $("#coBody").innerHTML = `<form id="coF" novalidate>
+    <div class="fld"><label for="cN">Ім'я та прізвище</label><input class="inp" id="cN" name="name" autocomplete="name" required data-msg="Вкажіть ім'я отримувача"><span class="err" id="cN-e"></span></div>
+    <div class="fld"><label for="cP">Телефон</label><input class="inp" id="cP" name="phone" type="tel" autocomplete="tel" required data-phone placeholder="+380" data-msg="Вкажіть номер у форматі +380XXXXXXXXX"><span class="err" id="cP-e"></span></div>
+    <fieldset class="fset"><legend>Отримання</legend><label class="radio"><input type="radio" name="ship" value="np" checked> Нова Пошта</label><label class="radio"><input type="radio" name="ship" value="self"> Самовивіз, Вишневе, вул. Київська, 1/5</label></fieldset>
+    <div id="npF" style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 200ms var(--ease)"><div style="overflow:hidden"><div class="two">
+      <div class="fld"><label for="cC">Місто</label><input class="inp" id="cC" name="city" autocomplete="address-level2" required data-msg="Вкажіть місто"><span class="err" id="cC-e"></span></div>
+      <div class="fld"><label for="cB">Номер відділення</label><input class="inp" id="cB" name="branch" inputmode="numeric" required data-min="1" data-max="99999" data-msg="Вкажіть номер відділення"><span class="err" id="cB-e"></span></div></div></div></div>
+    <fieldset class="fset"><legend>Оплата</legend><label class="radio"><input type="radio" name="pay" value="Післяплата" checked> Післяплата, +2% комісії Нової Пошти</label><label class="radio"><input type="radio" name="pay" value="Пром-оплата"> Пром-оплата</label><label class="radio"><input type="radio" name="pay" value="Готівкою"> Готівкою</label><label class="radio"><input type="radio" name="pay" value="За реквізитами"> За реквізитами</label></fieldset>
+    <div class="fld"><label for="cM">Коментар, необов'язково</label><textarea class="inp" id="cM" name="msg" style="min-height:70px"></textarea></div>
+    <label class="consent"><input type="checkbox" id="cOk" required data-msg="Потрібна ваша згода"><span>Погоджуюсь з <button class="linkbtn" type="button" data-doc="terms">умовами продажу</button> і <button class="linkbtn" type="button" data-doc="privacy">політикою конфіденційності</button>.</span></label>
+    <span class="err" id="cOk-e" style="display:block;margin-bottom:12px"></span>
+    <div class="sum" style="margin-bottom:16px"><span>До сплати за товар</span><b>${money(cartTotal())}</b></div>
+    <button class="btn btn-o" type="submit" style="width:100%">Підтвердити замовлення</button></form>`;
+  const f = $("#coF"); wire(f);
+  f.addEventListener("change", e => { if (e.target.name !== "ship") return; const np = e.target.value === "np"; $("#npF").style.gridTemplateRows = np ? "1fr" : "0fr"; $$("#npF input").forEach(i => { i.required = np; if (!np) { i.setAttribute("aria-invalid", "false"); $("#" + i.id + "-e").textContent = ""; } }); });
+  f.addEventListener("submit", e => {
+    e.preventDefault(); if (!validate(f)) return;
+    const btn = $("button[type=submit]", f); btn.disabled = true; btn.textContent = "Формуємо замовлення…";
+    const d = Object.fromEntries(new FormData(f));
+    const lines = cart.map(i => { const p = BY[i.id]; return `${p.n} (код ${p.sku}), розмір ${i.size}, ${i.q} шт. × ${money(p.pr)}`; }).join("\n") + `\nРазом: ${money(cartTotal())}`;
+    setTimeout(() => doneScreen($("#coBody"), orderText(lines, d)), 350);
+  });
+  $("#co").showModal();
+}
+function openQuick(p, size, q) {
+  $("#coT").textContent = "Купити в 1 клік";
+  $("#coBody").innerHTML = `<p class="small" style="margin-bottom:16px">${esc(p.n)}, розмір ${esc(size)}, ${q} шт. Залиште ім'я й телефон, менеджер передзвонить і уточнить доставку.</p>
+    <form id="qF" novalidate><div class="fld"><label for="qN">Ім'я</label><input class="inp" id="qN" name="name" autocomplete="name" required data-msg="Як до вас звертатися?"><span class="err" id="qN-e"></span></div>
+    <div class="fld"><label for="qP">Телефон</label><input class="inp" id="qP" name="phone" type="tel" autocomplete="tel" required data-phone placeholder="+380" data-msg="Вкажіть номер у форматі +380XXXXXXXXX"><span class="err" id="qP-e"></span></div>
+    <label class="consent"><input type="checkbox" id="qOk" required data-msg="Потрібна ваша згода"><span>Погоджуюсь з <button class="linkbtn" type="button" data-doc="privacy">політикою конфіденційності</button>.</span></label><span class="err" id="qOk-e" style="display:block;margin-bottom:12px"></span>
+    <button class="btn btn-o" type="submit" style="width:100%">Замовити</button></form>`;
+  const f = $("#qF"); wire(f);
+  f.addEventListener("submit", e => { e.preventDefault(); if (!validate(f)) return; $("button[type=submit]", f).disabled = true; const d = Object.fromEntries(new FormData(f));
+    setTimeout(() => doneScreen($("#coBody"), orderText(`Купити в 1 клік: ${p.n} (код ${p.sku}), розмір ${size}, ${q} шт. × ${money(p.pr)}\nРазом: ${money(p.pr * q)}`, d)), 300); });
+  $("#co").showModal();
+}
+
+/* ---------- docs ---------- */
+const DOCS = {
+  privacy: ["Політика конфіденційності", `<p>Ця політика пояснює, які дані збирає сайт BSAFE і що з ними відбувається. Обробка відповідає Закону України «Про захист персональних даних».</p>
+    <h3>Які дані</h3><ul><li>Ім'я, телефон, місто й відділення — щоб оформити й доставити замовлення.</li><li>Назва компанії та опис потреби — для оптової заявки.</li><li>Вміст кошика й обраний розмір — зберігаються лише у вашому браузері.</li><li>Повідомлення в чаті помічника. Якщо помічник працює в режимі ШІ, ваше повідомлення й дані каталогу передаються моделі Claude (Anthropic), щоб сформувати відповідь. Не пишіть у чат паролі чи дані карток.</li></ul>
+    <h3>Кому передаємо</h3><p>Перевізнику (Нова Пошта, пошта або транспортна компанія) і платформі Prom.ua, через яку проходить оплата. Дані не продаємо й не використовуємо для реклами.</p>
+    <h3>Ваші права</h3><p>Ви можете попросити показати, виправити або видалити ваші дані: напишіть на <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`],
+  terms: ["Умови продажу", `<p>Продавець — BSAFE, Київська область, м. Вишневе, вулиця Київська, 1/5. Телефон +380 68 131 31 01, пошта ${EMAIL}.</p>
+    <h3>Ціни</h3><p>Ціни вказані в гривнях. Після оформлення менеджер підтверджує наявність і суму.</p>
+    <h3>Доставка й оплата</h3><p>Доставку товару оплачує покупець. Способи оплати: Пром-оплата, післяплата (комісія Нової Пошти 2% від вартості товару), готівкою, оплата за реквізитами.</p>
+    <h3>Гарантія</h3><p>Гарантійний термін 24 місяці з моменту отримання товару.</p><h3>Повернення</h3><p>Див. розділ «Повернення та обмін».</p>`],
+  returns: ["Повернення та обмін", `<p>Компанія здійснює повернення і обмін товарів належної якості згідно Закону «Про захист прав споживачів».</p>
+    <h3>Строки повернення і обміну</h3><p>Повернення та обмін товарів можливий протягом 60 днів після отримання товару покупцем. Зворотня доставка товарів здійснюється безкоштовно.</p>
+    <h3>Умови повернення для товарів належної якості</h3><p>Якщо розмір Вам не підходить, ми зробимо обмін на потрібний, просто вкажіть необхідний розмір та відправляйте посилку назад. Уточнюйте за номером +380681313101.</p>
+    <p>Відповідно до закону «Про захист прав споживачів», компанія може відмовити споживачеві в обміні та поверненні товарів належної якості, якщо вони відносяться до категорій, зазначених у чинному Переліку непродовольчих товарів належної якості, що не підлягають поверненню та обміну.</p>`],
+  cookies: ["Дані в браузері", `<p>Сайт не встановлює рекламних чи аналітичних cookie.</p><p>У сховищі браузера зберігаються лише кошик, останній обраний розмір і ваша відповідь на це повідомлення, щоб кошик не зникав після перезавантаження.</p><p><button class="btn btn-s btn-l ink" type="button" id="wipe">Очистити дані сайту</button></p>`]
+};
+document.addEventListener("click", e => { const d = e.target.closest("[data-doc]"); if (!d) return; const [t, h] = DOCS[d.dataset.doc]; $("#docT").textContent = t; $("#docBody").innerHTML = h; if (!$("#doc").open) $("#doc").showModal(); });
+$("#doc").addEventListener("click", e => { if (e.target.id !== "wipe") return; try { ["bsafe-cart2", "bsafe-size", "bsafe-ck"].forEach(k => localStorage.removeItem(k)); } catch {} cart = []; lastSize = null; saveCart(); toast("Дані сайту очищено"); });
+
+/* ---------- copy, hours, menu, notice ---------- */
+async function copyText(txt, msg) { try { await navigator.clipboard.writeText(txt); toast(msg || "Скопійовано: " + txt); } catch { toast("Не вдалося скопіювати", {label: "Спробувати ще", fn: () => copyText(txt, msg)}); } }
+$$("[data-copy]").forEach(b => b.addEventListener("click", () => copyText(b.dataset.copy)));
+function kyivNow() { const parts = new Intl.DateTimeFormat("en-GB", {timeZone: "Europe/Kyiv", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}).formatToParts(new Date()); const g = t => parts.find(p => p.type === t)?.value; return {d: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(g("weekday")), m: +g("hour") * 60 + +g("minute")}; }
+function hoursText() { const {d, m} = kyivNow(), work = d >= 0 && d <= 4;
+  if (work && m >= 540 && m < 1020) return "Зараз працюємо, до 17:00"; if (work && m < 540) return "Відкриємось сьогодні о 9:00";
+  if ((d >= 0 && d <= 3) || d === 6) return "Відкриємось завтра о 9:00"; return "Відкриємось у понеділок о 9:00"; }
+const renderStatus = () => { $("#status").innerHTML = `${hoursText()}<small>Пн–Пт 09:00–17:00, субота й неділя вихідні</small>`; }; renderStatus(); setInterval(renderStatus, 60000);
+const mb = $("#menuBtn"), mn = $("#mnav");
+mb.addEventListener("click", () => { const o = !mn.classList.contains("open"); mn.classList.toggle("open", o); mb.setAttribute("aria-expanded", o); });
+mn.addEventListener("click", e => { if (e.target.closest("a")) { mn.classList.remove("open"); mb.setAttribute("aria-expanded", "false"); } });
+if (!store.get("bsafe-ck", false)) { $("#cks").hidden = false; document.body.classList.add("ck-on"); }
+$("#cksOk").addEventListener("click", () => { store.set("bsafe-ck", true); $("#cks").hidden = true; document.body.classList.remove("ck-on"); });
+
+/* =========================================================
+   ПОМІЧНИК: режим ШІ (Claude, де доступний) + локальний режим
+   ========================================================= */
+const chat = $("#chat"), chatL = $("#chatL"), msgs = $("#msgs"), qr = $("#qr"), cin = $("#cin"), cinI = $("#cinI");
+let AI = null, aiTried = false, greeted = false, busy = false, HIST = [];
+const QR = ["Тепла куртка до 3000 грн", "Підібрати розмір", "Костюм для зварника", "Що є зі знижкою?", "Доставка й оплата", "Опт для бригади"];
+qr.innerHTML = QR.map(c => `<button type="button">${c}</button>`).join("");
+(async () => { try { if (window.claude?.use) { AI = await window.claude.use("sample"); if (AI) $("#chatMode").textContent = "Працює на ШІ Claude, знає весь каталог"; } } catch { AI = null; } })();
+function openChat() {
+  chat.hidden = false; chatL.setAttribute("aria-expanded", "true"); chatL.style.visibility = "hidden";
+  if (!greeted) { greeted = true; addBot(`<p>Вітаю! Я знаю всі ${ITEMS.length || 277} товарів BSAFE. Напишіть своїми словами, для якої роботи й погоди потрібен одяг, бюджет, зріст і обхват грудей, і я підберу модель та розмір. Відповідаю й російською.</p>`); }
+  setTimeout(() => cinI.focus(), 60);
+}
+function closeChat() { chat.hidden = true; chatL.setAttribute("aria-expanded", "false"); chatL.style.visibility = ""; chatL.focus(); }
+chatL.addEventListener("click", openChat); $("#chatX").addEventListener("click", closeChat);
+chat.addEventListener("keydown", e => { if (e.key === "Escape") closeChat(); });
+function add(cls, html) { const d = document.createElement("div"); d.className = "m " + cls; d.innerHTML = html; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; }
+const addBot = h => add("bot", h);
+function cardHTML(p) { return `<div class="mp">${pic(p.img[0], "", "mimg")}<span>${esc(p.n)}<b>${money(p.pr)}${p.o ? ` <s style="font:400 12.5px var(--fb);color:var(--mut)">${money(p.o)}</s>` : ""}</b></span><button class="btn btn-l ink" type="button" data-open="${p.id}">Відкрити</button></div>`; }
+const mdLite = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").split(/\n{2,}/).map(par => `<p>${par.replace(/\n/g, "<br>")}</p>`).join("");
+msgs.addEventListener("click", e => {
+  const o = e.target.closest("[data-open]"); if (o) { openProduct(o.dataset.open); return; }
+  const f = e.target.closest("[data-applyf]"); if (f) { applyChatFilter(JSON.parse(f.dataset.applyf)); if (innerWidth < 520) closeChat(); $("#catalog").scrollIntoView({behavior: RM ? "auto" : "smooth"}); return; }
+  if (e.target.closest("[data-go]") && innerWidth < 520) closeChat();
+});
+cinI.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); cin.requestSubmit(); } });
+cinI.addEventListener("input", () => { cinI.style.height = "auto"; cinI.style.height = Math.min(120, cinI.scrollHeight) + "px"; });
+cin.addEventListener("submit", e => { e.preventDefault(); const v = cinI.value.trim(); if (!v || busy) return; cinI.value = ""; cinI.style.height = ""; ask(v); });
+qr.addEventListener("click", e => { const b = e.target.closest("button"); if (b && !busy) ask(b.textContent); });
+
+/* ---- спільні інструменти (і для ШІ, і для локального режиму) ---- */
+const SYN = [
+  [/зим|мороз|холод|тепл|утепл|морозн|зимн/, {s: ["Зима"], warm: true}], [/л[іе]т|спек|жар|літн|летн/, {s: ["Літо"]}], [/весн|осін|осен|демісез|демисез/, {s: ["Весна/Осінь"]}],
+  [/куртк|kurtk|jacket|парк/, {kind: "куртк"}], [/штан|брюк/, {kind: "штан"}], [/нап[іи]вкомб|полукомб|комб[іи]нез/, {kind: "напівкомбінезон"}], [/костюм|комплект/, {kind: "костюм"}],
+  [/жилет|безрукав/, {kind: "жилет"}], [/фл[іи]с|кофт|флис/, {kind: "фліс|кофта"}], [/шорт/, {kind: "шорти"}], [/футбол/, {kind: "футболка"}], [/кепк|бейсбол/, {kind: "кепка|бейсболка"}], [/шапк/, {kind: "шапка"}],
+  [/антистат|статик|carbon|карбон|нафт|газ|заправ|аз[сc]/, {feat: "антистат"}], [/сигнал|дорож|світловідб|светоотраж|hi-?vis/, {feat: "сигнальн|світловідб"}], [/водовідшт|водоотталк|дощ|дожд|вод[оа]непрон/, {feat: "водовідштовх|водонепроник"}],
+  [/син[іи]й|синий|blue|блакит/, {col: "Синій"}], [/сір|сер[ыо]й|grey|gray/, {col: "Сірий"}], [/червон|красн|red/, {col: "Червоний"}], [/зелен|green/, {col: "Зелений"}], [/чорн|черн|black/, {col: "Чорний"}], [/салат|лайм|lime/, {col: "Салатовий"}],
+  [/steel ?uz|стіл ?уз|стил ?уз/, {brand: "steeluz"}], [/aurum|аурум/, {brand: "aurum"}], [/знижк|скидк|акці|акци|розпрод|распрод|sale/, {sale: true}]
+];
+function parseQuery(text) {
+  const s = norm(text), q = {};
+  for (const [re, v] of SYN) if (re.test(s)) for (const [k, x] of Object.entries(v)) { if (Array.isArray(x)) q[k] = [...new Set([...(q[k] || []), ...x])]; else q[k] = q[k] && typeof x === "string" && k !== "sale" ? q[k] + "|" + x : x; }
+  const mx = s.match(/(?:до|дешевше|дешевле|не дорожче|не дороже|max|максимум|бюджет)\s*(\d[\d\s]{2,6})/); if (mx) q.max = +mx[1].replace(/\s/g, "");
+  const mn = s.match(/(?:від|от|дорожче|дороже|min)\s*(\d[\d\s]{2,6})/); if (mn) q.min = +mn[1].replace(/\s/g, "");
+  const hm = s.match(/(?:зріст|рост|ріст)\D{0,3}(1[5-9]\d|20\d)/) || s.match(/\b(1[6-9]\d)\s*(?:см|cm)\b/); if (hm) q.height = +hm[1];
+  const cm = s.match(/(?:груд|грудь|обхват)\D{0,12}(\d{2,3})/); if (cm) q.chest = +cm[1];
+  return q;
+}
+function search(q, limit = 8) {
+  let list = ITEMS.filter(p => {
+    const hay = norm(p.n + " " + p.f + " " + p.ins + " " + (CATN[p.c] || "") + " " + p.ch.map(c => c[1]).join(" "));
+    if (q.kind && !new RegExp(q.kind).test(norm(p.n))) return false;
+    if (q.s && !(q.s.includes(p.s) || (q.warm && (p.ins || /утепл|зимов/.test(norm(p.n)))))) return false;
+    if (q.feat && !q.feat.split("|").some(f => new RegExp(f).test(hay))) return false;
+    if (q.col && !q.col.split("|").includes(p.col)) return false;
+    if (q.brand && !norm(p.n).includes(q.brand)) return false;
+    if (q.sale && !p.o) return false;
+    if (q.max && p.pr > q.max) return false;
+    if (q.min && p.pr < q.min) return false;
+    if (q.height) { const g = q.height <= 180 ? "176" : q.height <= 184 ? "182" : "188"; if (p.h && p.h !== g) return false; }
+    if (q.text) { const ws = norm(q.text).split(/\s+/).filter(w => w.length > 2); if (ws.length && !ws.every(w => hay.includes(w.slice(0, Math.max(4, w.length - 2))))) return false; }
+    return true;
+  });
+  // одна позиція на модель (варіанти зросту/розміру)
+  const seen = new Set(); list = list.filter(p => (seen.has(p.g) ? false : (seen.add(p.g), true)));
+  if (q.sort === "asc" || q.max) list.sort((a, b) => a.pr - b.pr);
+  return {total: list.length, items: list.slice(0, limit)};
+}
+function applyChatFilter(q) {
+  resetF();
+  if (q.s) q.s.forEach(v => F.s.add(v)); if (q.col) q.col.split("|").forEach(v => F.col.add(v)); if (q.sale) F.sale = true;
+  if (q.max) F.max = String(q.max); if (q.min) F.min = String(q.min);
+  if (q.height) F.h.add(q.height <= 180 ? "176" : q.height <= 184 ? "182" : "188");
+  const kindMap = {"куртк": q.warm ? "g92582827" : "", "штан": "", "напівкомбінезон": "g14614883", "костюм": q.warm ? "g92582989" : "g14672403", "жилет": "g100363196", "шорти": "g152415756"};
+  if (q.kind && kindMap[q.kind]) F.cat = kindMap[q.kind]; else if (q.kind) { F.q = q.kind.split("|")[0]; $("#q").value = F.q; }
+  syncFilters(); render();
+}
+const brief = p => ({id: p.id, name: p.n, price: p.pr, old_price: p.o || null, category: CATN[p.c], season: p.s, height: p.h || null, color: p.col, insulation: p.ins || null, temperature: p.t || null, composition: p.cm, features: p.f || null, sku: p.sku});
+const STORE_FACTS = `Магазин BSAFE (be-safe.com.ua), виробник спецодягу брендів SteelUZ, AURUM, UZGROUP. Склад і самовивіз: Вишневе, вул. Київська, 1/5. Графік: пн–пт 09:00–17:00, сб і нд вихідні. Менеджер Ігор: +380 68 131 31 01, +380 50 280 67 03, be.safe.opt@gmail.com.
+Доставка: Нова Пошта, кур'єр, пошта, транспортна компанія, самовивіз. Доставку оплачує покупець. Післяплата: комісія Нової Пошти 2% від вартості товару.
+Оплата: Пром-оплата, післяплата, готівкою, за реквізитами. Гарантія 24 місяці з моменту отримання.
+Повернення й обмін: 60 днів після отримання, зворотня доставка безкоштовна; якщо розмір не підійшов — обмін на потрібний.
+Оптові ціни є в частини товарів від 2 шт. (див. get_product). Опт для підприємств — форма «Опт» на сайті або дзвінок Ігорю.
+Розмірні сітки SteelUZ: зріст 170–180 — S(УКР 44–46, груди 86–94), M(48–50, 94–102), L(52–54, 102–110), XL(56–58, 110–118), 2XL(60–62, 118–126); зріст 182–190 — ST, MT, LT, XLT, 2XLT з тими ж обхватами, 3XLT (65–75, груди 135–150, зріст 185–195). AURUM ANTISTAT BLUE має ще XS (40–42, груди 82–90). Моделі продаються окремими позиціями за зростом: 176 (170–180), 182, 188 (182–190).`;
+const TOOLS = [
+  {name: "search_catalog", description: "Пошук у каталозі BSAFE. Повертає до 10 моделей (одна позиція на модель) і загальну кількість. Усі параметри необов'язкові.",
+   inputSchema: {type: "object", properties: {
+     text: {type: "string", description: "Слова з назви чи опису, наприклад 'антистатичний', 'EVEREST', '4S', 'зварник'"},
+     kind: {type: "string", enum: ["куртк", "штан", "напівкомбінезон", "костюм", "жилет", "фліс|кофта", "шорти", "футболка", "кепка|бейсболка", "шапка"]},
+     season: {type: "string", enum: ["Зима", "Весна/Осінь", "Літо", "Всесезонний"]}, warm: {type: "boolean", description: "лише утеплені"},
+     color: {type: "string", enum: ["Сірий", "Синій", "Червоний", "Зелений", "Чорний", "Салатовий", "Світло-сірий", "Темно-сірий", "Блакитний", "Хакі", "Помаранчевий", "Бежевий"]},
+     brand: {type: "string", enum: ["steeluz", "aurum"]}, max_price: {type: "number"}, min_price: {type: "number"}, on_sale: {type: "boolean"}, height_cm: {type: "number"},
+     feature: {type: "string", description: "regex по особливостях: 'антистат', 'сигнальн|світловідб', 'водовідштовх|водонепроник', 'масловодо'"}}},
+   execute: a => { const r = search({text: a.text, kind: a.kind, s: a.season ? [a.season] : (a.warm ? ["Зима"] : undefined), warm: a.warm, col: a.color, brand: a.brand, max: a.max_price, min: a.min_price, sale: a.on_sale, height: a.height_cm, feat: a.feature}, 10); TURN.found.push(...r.items.map(p => p.id)); return {total_models: r.total, items: r.items.map(brief)}; }},
+  {name: "get_product", description: "Повна інформація про товар за id: характеристики, опис від виробника, оптові ціни, інші варіанти зросту цієї моделі, доступні розміри.",
+   inputSchema: {type: "object", properties: {id: {type: "string"}}, required: ["id"]},
+   execute: async a => { const p = BY[a.id]; if (!p) throw new Error("Немає такого id"); const ds = await loadDesc(); const so = sizeOptions(p);
+     return {...brief(p), wholesale: p.w.map(([v, q]) => `${v} грн/шт ${q}`), characteristics: Object.fromEntries(p.ch), description: ds ? ds[p.d].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 2400) : "",
+       variants: (GROUPS[p.g] || []).map(x => ({id: x.id, height: x.h || null, name: x.n, price: x.pr})), sizes: so.fixed ? [so.fixed] : so.list}; }},
+  {name: "size_for", description: "Розмір за таблицею виробника SteelUZ за зростом і обхватом грудей у см.",
+   inputSchema: {type: "object", properties: {height_cm: {type: "number"}, chest_cm: {type: "number"}}, required: ["height_cm", "chest_cm"]},
+   execute: a => { const r = sizeFor(a.height_cm, a.chest_cm); return {size: r.label, ukr: r.ukr, product_height_group: r.tall ? "182 або 188" : "176"}; }},
+  {name: "add_to_cart", description: "Додати товар у кошик покупця. Викликай лише якщо покупець прямо попросив додати.",
+   inputSchema: {type: "object", properties: {id: {type: "string"}, size: {type: "string"}, qty: {type: "number"}}, required: ["id", "size"]},
+   execute: a => { if (!BY[a.id]) throw new Error("Немає такого id"); addToCart(a.id, a.size || "уточнити з менеджером", Math.max(1, Math.min(999, a.qty || 1))); return {ok: true, cart_items: cartCount()}; }}
+];
+const SYS = `Ти — помічник інтернет-магазину спецодягу BSAFE. Розмовляєш з покупцем на сайті.
+Правила:
+- Відповідай мовою покупця (українською або російською), коротко й по-людськи, 1–4 речення плюс товари.
+- Про товари говори лише те, що повернули інструменти. Ніколи не вигадуй моделі, ціни, характеристики, наявність чи терміни доставки.
+- Щоб порадити товар, спочатку виклич search_catalog (за потреби get_product). Рекомендуючи товари, допиши в кінці відповіді рядок PRODUCTS: і id через кому (до 4), без інших пояснень у цьому рядку.
+- Якщо бракує даних для вибору (робота, сезон, бюджет, зріст, обхват грудей), постав одне уточнювальне питання.
+- Розмір рахуй через size_for. Ціни пиши в гривнях.
+- Якщо питання поза каталогом і правилами магазину або потрібне рішення людини (знижка, терміни, рахунок, наявність кольору), запропонуй подзвонити менеджеру Ігорю.
+- Не обіцяй того, чого немає в правилах. Не проси дані картки.
+Правила магазину:
+${STORE_FACTS}`;
+let TURN = {found: []};
+async function askAI(text) {
+  TURN = {found: []};
+  HIST.push({role: "user", content: text}); HIST = HIST.slice(-14);
+  if (HIST[0].role !== "user") HIST.shift();
+  const bubble = add("bot wait", "<p>Шукаю в каталозі…</p>");
+  const ctrl = new AbortController();
+  try {
+    const res = await AI([{role: "user", content: SYS + "\n\n---\nРозмова починається нижче."}, {role: "assistant", content: "Зрозумів. Чекаю на питання покупця."}, ...HIST], {
+      tools: TOOLS, cache: false, signal: ctrl.signal, modelTier: "default",
+      onText: ({text: t}) => { const vis = t.split(/\n?PRODUCTS:/)[0].trim(); if (vis) { bubble.classList.remove("wait"); bubble.innerHTML = mdLite(vis); msgs.scrollTop = msgs.scrollHeight; } }
+    });
+    const full = res.text || "", m = full.match(/PRODUCTS:\s*([\d,\s]+)/), vis = full.split(/\n?PRODUCTS:/)[0].trim();
+    const ids = m ? m[1].split(/[,\s]+/).filter(id => BY[id]).slice(0, 4) : [];
+    bubble.classList.remove("wait");
+    bubble.innerHTML = mdLite(vis || "Готово.") + ids.map(id => cardHTML(BY[id])).join("") + (cartCount() && /кошик|корзин/i.test(vis) ? `<div class="acts"><button class="btn btn-l ink" type="button" onclick="document.getElementById('cartOpen').click()">Відкрити кошик</button></div>` : "");
+    HIST.push({role: "assistant", content: full});
+    msgs.scrollTop = msgs.scrollHeight;
+    return true;
+  } catch (e) {
+    bubble.remove(); HIST.pop();
+    if (e?.code === "not_granted") { AI = null; $("#chatMode").textContent = "Знає весь каталог, підбирає модель і розмір"; }
+    else if (e?.code === "rate_limited") addBot("<p>Зараз забагато запитів до ШІ, тому відповім у простому режимі.</p>");
+    return false;
+  }
+}
+
+/* ---- локальний режим: розуміє фільтри, пам'ятає контекст розмови ---- */
+let CTX = {q: {}, last: [], size: null, h: null};
+function localReply(raw) {
+  const s = norm(raw), q = parseQuery(raw), out = [];
+  const nums = (s.match(/\d{2,3}/g) || []).map(Number);
+  // розмір
+  if (CTX.await === "h" || CTX.await === "c" || /розм|размер|подоб|підібр|підійд|подойд|мало|велик|жме|тисн/.test(s) || q.chest) {
+    let h = q.height || CTX.h, c = q.chest || null;
+    if (!q.height || !q.chest) nums.forEach(n => { if (n >= 150 && n <= 210 && !q.height && (CTX.await === "h" || !h)) h = n; else if (n >= 70 && n < 150 && !c) c = n; });
+    if (h) CTX.h = h;
+    if (h && c) { CTX.await = null; const r = sizeFor(h, c); lastSize = r.label; store.set("bsafe-size", lastSize); CTX.size = r.label;
+      return [`<p>За таблицею SteelUZ вам підійде <b>${r.label}</b> (УКР ${r.ukr}). Обирайте моделі зі зростом <b>${r.tall ? "182 або 188" : "176"}</b>. Розмір я підставив у картки товарів.</p><p>Якщо мірки на межі двох розмірів, для утепленого одягу беріть більший. Не підійде — обміняємо протягом 60 днів.</p><div class="acts"><a class="btn btn-l ink" href="#sizes" data-go>Таблиця розмірів</a></div>`]; }
+    if (h && !c) { CTX.await = "c"; return [`<p>Зріст ${h} см, записав. Тепер обхват грудей у сантиметрах, по найширшому місцю під пахвами.</p>`]; }
+    if (!Object.keys(q).filter(k => k !== "chest").length) { CTX.await = "h"; return [`<p>Підберу розмір за таблицею виробника. Напишіть зріст і обхват грудей, наприклад «зріст 182, груди 104».</p>`]; }
+  }
+  if (/^(привіт|привет|добр|здра|вітаю|hello|hi)(?=[\s!,.]|$)/.test(s)) return [`<p>Вітаю! Напишіть, що шукаєте: наприклад «тепла куртка сіра до 3000», «антистатичний костюм» або «що є зі знижкою».</p>`];
+  if (/дяку|спасиб|thank/.test(s)) return [`<p>Будь ласка! Якщо щось ще потрібно, пишіть.</p>`];
+  if (/опт|компан|підприєм|предприят|бригад|рахун|сч[её]т|пдв|ндс|парті/.test(s)) return [`<p>Для підприємств виставляємо рахунок для оплати за реквізитами. У частини моделей є оптові ціни від 2 штук, вони вказані в картці товару. Для великої партії залиште заявку або подзвоніть Ігорю: +380 68 131 31 01.</p><div class="acts"><a class="btn btn-o" href="#opt" data-go>Заявка на опт</a><a class="btn btn-l ink" href="tel:${PHONE}">Подзвонити</a></div>`];
+  if (/поверн|возвр|обмін|обмен/.test(s)) return [`<p>Повернення та обмін — протягом 60 днів після отримання, зворотня доставка безкоштовна. Якщо розмір не підійшов, вкажіть потрібний і відправте посилку назад. Уточнюйте за номером +380 68 131 31 01.</p>`];
+  if (/гарант/.test(s)) return [`<p>Гарантійний термін — 24 місяці з моменту отримання товару.</p>`];
+  if (/достав|нова пошт|новой почт|відправ|отправ|самовив|самовыв|кур'?єр|курьер/.test(s) && !q.kind) return [`<p>Доставка: Нова Пошта, кур'єр, пошта або транспортна компанія, також самовивіз з Вишневого (вул. Київська, 1/5, пн–пт 9:00–17:00). Доставку товару оплачує покупець.</p>`];
+  if (/оплат|післяплат|наложен|реквізит|реквизит|готів|налич/.test(s)) return [`<p>Оплата: Пром-оплата, післяплата (комісія Нової Пошти 2% від вартості товару), готівкою або за реквізитами.</p>`];
+  if (/графік|график|працюєт|работает|години|відчин|открыт|вихідн|выходн/.test(s)) return [`<p>Працюємо пн–пт 09:00–17:00, субота й неділя вихідні. ${hoursText()}.</p>`];
+  if (/контакт|телефон|номер|адрес|де ви|где вы|менеджер|людин|человек|оператор|ігор|игор/.test(s)) return [`<p>Менеджер Ігор: <a href="tel:${PHONE}">+380 68 131 31 01</a>, <a href="tel:${PHONE2}">+380 50 280 67 03</a>, пошта ${EMAIL}. Склад: Вишневе, вул. Київська, 1/5. ${hoursText()}.</p>`];
+  // уточнення до попереднього пошуку
+  const follow = /^(а |а ще|ещ[её]|ще|покажи ще|покажи еще|дешевш|дешевл|дорожч|дорож|інш|друг|теплі|тепле|синій|синий|сірий|серый)/.test(s) || (Object.keys(q).length && Object.keys(q).length <= 2 && CTX.last.length && !q.kind);
+  let Q = follow ? {...CTX.q, ...q} : q;
+  if (/дешевш|дешевл/.test(s) && CTX.last.length) Q.max = Math.min(...CTX.last.map(id => BY[id].pr)) - 1;
+  if (/покажи ще|покажи еще|ще варіант|еще вариант|інші|другие/.test(s) && CTX.last.length) Q.skip = (CTX.q.skip || 0) + 4;
+  // розпізнані вимоги вільним текстом (зварник, склад, зварювання)
+  if (/зварю|зварн|сварщ|сварк/.test(s)) Q.text = "бавовна";
+  if (!Object.keys(Q).filter(k => k !== "skip").length) {
+    const words = s.split(/[^a-zа-яіїєґ0-9']+/).filter(w => w.length > 3);
+    if (words.length) Q = {text: words.slice(0, 3).join(" ")};
+  }
+  if (Object.keys(Q).length) {
+    let r = search(Q, 20); let relaxed = "";
+    if (!r.total && Q.text) { const {text, ...rest} = Q; r = search(rest, 20); relaxed = Object.keys(rest).length ? " (без урахування слова «" + esc(text) + "»)" : ""; if (!Object.keys(rest).length) r = {total: 0, items: []}; }
+    let noMax = false;
+    if (!r.total && Q.max) { r = search({...Q, max: undefined}, 20); noMax = true; relaxed = r.total ? `. Дешевше ${Q.max + (/дешевш|дешевл/.test(s) ? 1 : 0)} грн таких немає, ось найдешевші` : ""; r.items.sort((a, b) => a.pr - b.pr); }
+    const skip = Q.skip || 0, pick = r.items.slice(skip, skip + 4);
+    if (skip && !pick.length && r.total) return [`<p>Це всі варіанти за вашим запитом. Можу пошукати інакше: змініть сезон, колір чи бюджет.</p>`];
+    CTX.q = {...Q, skip}; if (noMax) delete CTX.q.max; CTX.last = pick.map(p => p.id);
+    if (!pick.length) return [`<p>Такого не знайшов. Спробуйте сформулювати інакше або подзвоніть Ігорю, він підбере модель: +380 68 131 31 01.</p>`];
+    const KN = {"куртк": "куртки", "штан": "штани", "напівкомбінезон": "напівкомбінезони", "костюм": "костюми", "жилет": "жилети", "фліс|кофта": "фліс", "шорти": "шорти", "футболка": "футболки", "кепка|бейсболка": "кепки", "шапка": "шапки"};
+    const desc = [Q.kind && (KN[Q.kind] || Q.kind.split("|")[0]), Q.feat && Q.feat.split("|")[0].replace("антистат", "антистатичні").replace("сигнальн", "сигнальні").replace("водовідштовх", "водовідштовхувальні"), Q.s && Q.s.join(", ").toLowerCase(), Q.col && Q.col.toLowerCase().replace(/\|/g, " або "), Q.max && !noMax && `до ${Q.max} грн`, Q.sale && "зі знижкою", Q.height && `зріст ${Q.height}`].filter(Boolean).join(", ");
+    const applyQ = {...Q}; delete applyQ.skip; delete applyQ.text;
+    return [`<p>Знайшов ${r.total} ${plural(r.total, "модель", "моделі", "моделей")}${desc ? ` (${esc(desc)})` : ""}${relaxed}. ${skip ? "Ще варіанти:" : "Ось кілька:"}</p>${pick.map(cardHTML).join("")}<div class="acts">${r.total > skip + 4 ? `<button class="btn btn-l ink" type="button" data-more>Покажи ще</button>` : ""}${Object.keys(applyQ).length ? `<button class="btn btn-l ink" type="button" data-applyf='${esc(JSON.stringify(applyQ))}'>Показати всі в каталозі</button>` : ""}</div>${CTX.size ? "" : `<p style="margin-top:8px" class="small">Підказати розмір? Напишіть зріст і обхват грудей.</p>`}`];
+  }
+  return [`<p>Не впевнений, що зрозумів. Напишіть, для якої роботи й сезону потрібен одяг, або подзвоніть менеджеру Ігорю: +380 68 131 31 01.</p><div class="acts"><a class="btn btn-o" href="tel:${PHONE}">Подзвонити</a></div>`];
+}
+msgs.addEventListener("click", e => { if (e.target.closest("[data-more]") && !busy) ask("покажи ще"); });
+async function ask(text) {
+  if (!D) { addBot("<p>Каталог ще завантажується, спробуйте за секунду.</p>"); return; }
+  busy = true; add("me", esc(text));
+  let done = false;
+  if (AI) done = await askAI(text);
+  if (!done) {
+    const w = add("bot wait", "<p>Шукаю…</p>");
+    await new Promise(r => setTimeout(r, RM ? 50 : 350));
+    w.remove(); localReply(text).forEach(addBot);
+  }
+  busy = false;
+}
+
+load();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Варка — свежеобжаренный кофе</title>
+<meta name="claude:search" content="Концепт интернет-магазина свежеобжаренного кофе: каталог сортов с выбором веса и помола, корзина, оформление заказа с доставкой Новой Почтой, советы по завариванию. Тёмный эспрессо и белый с бирюзовыми акцентами, узкий плакатный шрифт как на кофейных пачках.">
+<meta name="description" content="Обжариваем кофе небольшими партиями по вторникам и пятницам и отправляем в день обжарки по всей Украине.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: обжарщик рассказывает о своём кофе прямо и конкретно
+   IDEA: магазин как пачка кофе — плотные плакатные заголовки, наклеечные характеристики
+   PICTURE: фото ростера на первом экране, фото пачек в каталоге
+   COLOUR and TYPE: эспрессо #24150e + белый, акцент бирюза #0f7f86 (напротив коричневого на круге); Oswald + Golos Text
+   LAYOUT: тёмный первый экран, светлый каталог, корзина выезжает справа */
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+*{margin:0;padding:0}
+:root{--esp:#24150e;--esp-2:#3a2519;--white:#ffffff;--grey:#f2f2f0;--ink:#24150e;--mute:#6a5a50;--line:#e2dedb;--teal:#0f7f86;--teal-l:#62d2cf;--fh:"Oswald","Arial Narrow",sans-serif;--fb:"Golos Text",system-ui,sans-serif}
+html{color-scheme:light;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{font:17px/1.55 var(--fb);color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+h1,h2,h3{font-family:var(--fh);font-weight:600;line-height:1.05;letter-spacing:-.005em;text-wrap:balance}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--teal);color:#fff;font-weight:600;font-size:16px;text-decoration:none;border-radius:4px;transition:background .2s}
+.btn:hover{background:#0b666c}
+.btn.light{background:#fff;color:var(--esp)}
+.btn.light:hover{background:var(--teal-l)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.photo{position:relative;overflow:hidden;background:repeating-linear-gradient(135deg,#e9e5e2 0 14px,#efece9 14px 28px)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo::after{content:attr(data-cap);position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute)}
+.photo svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.photo:has(img,svg)::after{content:none}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<style>
+.hdr{position:sticky;top:0;z-index:30;background:var(--esp);color:#fff}
+.hdr .wrap{display:flex;align-items:center;gap:24px;min-height:64px}
+.logo{font-family:var(--fh);font-weight:700;font-size:26px;letter-spacing:.06em;text-decoration:none;text-transform:uppercase}
+.hnav{display:none;gap:28px;margin-left:auto;font-size:15px}
+.hnav a{text-decoration:none;opacity:.85}.hnav a:hover{opacity:1}
+.cartbtn{margin-left:auto;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:4px;color:#fff;font-size:15px}
+.cartbtn:hover{border-color:#fff}
+.cartbtn b{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--teal-l);color:var(--esp);font-size:13px;font-variant-numeric:tabular-nums}
+@media (min-width:860px){.hnav{display:flex}.cartbtn{margin-left:8px}}
+</style>
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top">Варка</a>
+    <nav class="hnav" aria-label="Разделы">
+      <a href="#coffee">Кофе</a><a href="#brew">Как заваривать</a><a href="#delivery">Доставка и оплата</a>
+    </nav>
+    <button class="cartbtn" id="openCart" type="button" aria-haspopup="dialog">Корзина <b id="cartCount" aria-label="товаров в корзине">0</b></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<style>
+.hero{background:var(--esp);color:#fff;padding-block:clamp(32px,5vw,72px)}
+.hero .wrap{display:grid;gap:32px}
+.hero h1{font-size:clamp(38px,5.4vw,76px);text-transform:uppercase;overflow-wrap:anywhere}
+.hero p{margin-top:20px;max-width:46ch;font-size:clamp(17px,1.6vw,20px);color:rgba(255,255,255,.82)}
+.next{margin-top:28px;padding:16px 0;border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2);font-size:16px}
+.next strong{color:var(--teal-l);font-weight:600}
+.hero .act{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.hero .act a.tl{color:#fff;font-size:16px}
+.hero .photo{aspect-ratio:4/3;border-radius:4px;background:repeating-linear-gradient(135deg,#3a2519 0 14px,#33201a 14px 28px)}
+.hero .photo::after{color:rgba(255,255,255,.55)}
+@media (min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:56px}.hero .photo{aspect-ratio:5/6}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Кофе, обжаренный на этой неделе</h1>
+      <p>Обжариваем небольшими партиями по вторникам и пятницам и отправляем Новой Почтой в день обжарки. Пачка приезжает, пока кофе ещё набирает вкус, а не теряет его.</p>
+      <p class="next" id="nextRoast">Обжариваем по вторникам и пятницам.</p>
+      <div class="act"><a class="btn light" href="#coffee">Выбрать кофе</a><a class="tl" href="#brew">Как заваривать</a></div>
+    </div>
+    <div class="photo" data-art="hero"></div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<style>
+.cat{padding-block:clamp(48px,7vw,96px)}
+.cat-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px}
+.cat h2,.brew h2,.dlv h2{font-size:clamp(34px,4.6vw,56px);text-transform:uppercase}
+.cat-top p{max-width:44ch;color:var(--mute)}
+.grid{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:48px 28px}
+.prod .photo{aspect-ratio:4/5;border-radius:4px}
+.prod h3{margin-top:18px;font-size:26px}
+.tags{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:14px;color:var(--mute)}
+.tags b{font-weight:600;color:var(--ink)}
+.notes{margin-top:10px;font-size:16px}
+.opts{margin-top:16px;display:grid;gap:10px}
+.seg{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg label{flex:1;position:relative}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:15px;cursor:pointer}
+.seg input:checked+span{background:var(--esp);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--teal);outline-offset:-3px}
+.opts select{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:#fff;font-size:16px}
+.buy{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.price{font-family:var(--fh);font-size:28px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.added{font-size:14px;color:var(--teal);min-height:20px;margin-top:6px}
+</style>
+<section class="cat" id="coffee">
+  <div class="wrap">
+    <div class="cat-top">
+      <h2>Кофе в наличии</h2>
+      <p>Каждый сорт обжариваем под конкретный способ заваривания. Помелем под вашу кофеварку или пришлём зерном.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- BREW -->
+<style>
+.brew{background:var(--grey);padding-block:clamp(48px,7vw,96px)}
+.brew .wrap{display:grid;gap:40px}
+.brew .photo{aspect-ratio:4/3;border-radius:4px}
+.methods{margin-top:28px}
+.methods details{border-top:1px solid #d8d3cf}
+.methods details:last-child{border-bottom:1px solid #d8d3cf}
+.methods summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;cursor:pointer;font-family:var(--fh);font-size:24px;font-weight:500}
+.methods summary::-webkit-details-marker{display:none}
+.methods summary span{font-family:var(--fb);font-size:15px;color:var(--mute);font-weight:400;white-space:nowrap}
+.methods details[open] summary span{color:var(--teal)}
+.methods p{padding-bottom:20px;max-width:56ch}
+.recipe{display:flex;flex-wrap:wrap;gap:6px 24px;padding-bottom:12px;font-size:15px;color:var(--mute)}
+.recipe b{color:var(--ink);font-weight:600}
+@media (min-width:900px){.brew .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}.brew .photo{aspect-ratio:4/5;position:sticky;top:96px}}
+</style>
+<section class="brew" id="brew">
+  <div class="wrap">
+    <div>
+      <h2>Как заваривать</h2>
+      <p style="margin-top:16px;max-width:50ch;color:var(--mute)">Три способа, которыми пьёт кофе большинство наших покупателей. Пропорции стартовые: дальше подстраивайте под свой вкус.</p>
+      <div class="methods">
+        <details open><summary>Воронка <span>3 минуты</span></summary>
+          <div class="recipe"><span>Кофе <b>15 г</b></span><span>Вода <b>250 мл, 92–94 °C</b></span><span>Помол <b>средний</b></span></div>
+          <p>Пролейте фильтр горячей водой, засыпьте кофе и залейте 40 мл воды. Подождите 30 секунд, пока кофе раскроется, затем доливайте остальное тонкой струёй по кругу.</p></details>
+        <details><summary>Френч-пресс <span>4 минуты</span></summary>
+          <div class="recipe"><span>Кофе <b>30 г</b></span><span>Вода <b>500 мл, 94 °C</b></span><span>Помол <b>крупный</b></span></div>
+          <p>Залейте кофе всей водой, перемешайте и накройте крышкой, не опуская поршень. Через 4 минуты снимите корку ложкой и медленно опустите поршень.</p></details>
+        <details><summary>Турка <span>2–3 минуты</span></summary>
+          <div class="recipe"><span>Кофе <b>8 г</b></span><span>Вода <b>100 мл, холодная</b></span><span>Помол <b>очень мелкий</b></span></div>
+          <p>Смешайте кофе с холодной водой и грейте на медленном огне. Снимите турку, как только пенка начнёт подниматься, и не давайте кофе закипеть.</p></details>
+      </div>
+    </div>
+    <div class="photo" data-art="brew"></div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<style>
+.dlv{padding-block:clamp(48px,7vw,96px)}
+.dlv-rows{margin-top:32px}
+.dlv-rows div{display:grid;gap:6px;padding-block:20px;border-top:1px solid var(--line)}
+.dlv-rows div:last-child{border-bottom:1px solid var(--line)}
+.dlv-rows h3{font-family:var(--fb);font-size:18px;font-weight:600}
+.dlv-rows p{color:var(--mute);max-width:62ch}
+@media (min-width:860px){.dlv-rows div{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}}
+</style>
+<section class="dlv" id="delivery">
+  <div class="wrap">
+    <h2>Доставка и оплата</h2>
+    <div class="dlv-rows">
+      <div><h3>Новой Почтой по Украине</h3><p>Отправляем в день обжарки, обычно посылка доходит за 1–2 дня. При заказе от 1000 грн доставку оплачиваем мы, при меньшей сумме — по тарифам Новой Почты.</p></div>
+      <div><h3>Оплата</h3><p>Картой на сайте или наложенным платежом при получении. Наложенный платёж Новая Почта отдельно берёт с получателя по своему тарифу.</p></div>
+      <div><h3>Если что-то пошло не так</h3><p>Если пачка пришла повреждённой или вы получили не тот сорт, напишите нам в течение 14 дней — заменим или вернём деньги. Подробности — в <button class="tl-btn" data-doc="refund" type="button">условиях возврата</button>.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<style>
+.ftr{background:var(--esp);color:rgba(255,255,255,.75);font-size:15px;padding-block:48px 32px}
+.ftr .wrap{display:grid;gap:28px}
+.ftr .logo{color:#fff}
+.ftr-links{display:flex;flex-wrap:wrap;gap:12px 28px}
+.tl-btn{color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:inherit;min-height:0;padding:0}
+.ftr .tl-btn,.ftr a{color:#fff}
+.concept{padding-top:24px;border-top:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.6)}
+.concept a{color:var(--teal-l)}
+@media (min-width:860px){.ftr .wrap{grid-template-columns:1fr 1fr}.concept{grid-column:1/-1}}
+</style>
+<footer class="ftr">
+  <div class="wrap">
+    <div><a class="logo" href="#top">Варка</a><p style="margin-top:12px;max-width:40ch">Небольшая обжарочная. Отвечаем на вопросы о кофе и заказах по будням с 10:00 до 18:00.</p></div>
+    <div class="ftr-links">
+      <button class="tl-btn" data-doc="privacy" type="button">Политика конфиденциальности</button>
+      <button class="tl-btn" data-doc="refund" type="button">Условия возврата</button>
+      <button class="tl-btn" data-doc="terms" type="button">Условия продажи</button>
+    </div>
+    <p class="concept">Это концепт-проект для портфолио <a href="https://preispodev.xyz/" id="authorLink">Арсена Васюты</a>. Магазин «Варка» вымышленный: заказы и оплата не работают, данные из форм никуда не отправляются.</p>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<style>
+dialog{border:0;padding:0;color:var(--ink);background:#fff}
+dialog::backdrop{background:rgba(20,12,8,.55)}
+.drawer{margin:0 0 0 auto;width:min(440px,100vw);max-width:100vw;height:100dvh;max-height:100dvh}
+.drawer-in{display:flex;flex-direction:column;height:100%}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:28px;text-transform:uppercase}
+.x{min-width:44px;min-height:44px;font-size:26px;line-height:1}
+.items{flex:1;overflow:auto;padding:4px 20px}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding-block:16px;border-bottom:1px solid var(--line)}
+.it .photo{width:64px;height:80px;border-radius:3px}
+.it .photo::after{content:none}
+.it h3{font-family:var(--fb);font-size:16px;font-weight:600;line-height:1.3}
+.it p{font-size:14px;color:var(--mute)}
+.qty{display:flex;align-items:center;gap:4px;margin-top:8px}
+.qty button{min-width:36px;min-height:36px;border:1px solid var(--line);border-radius:3px;font-size:18px}
+.qty span{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
+.rm{font-size:13px;color:var(--mute);text-decoration:underline;margin-top:8px;min-height:32px}
+.it .sum{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.empty{padding:40px 0;color:var(--mute)}
+.df{padding:16px 20px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.ship{font-size:14px;color:var(--mute)}
+.df .btn{width:100%}
+.df .btn[disabled]{opacity:.45;cursor:not-allowed}
+/* checkout */
+.co{padding:4px 20px 20px;overflow:auto;flex:1}
+.fld{display:grid;gap:6px;margin-top:14px}
+.fld label,.fld legend{font-size:14px;font-weight:600}
+.fld input[type=text],.fld input[type=tel],.fld select{min-height:48px;padding:0 12px;border:1px solid #cfc9c5;border-radius:4px;font-size:16px;background:#fff;width:100%}
+.co.tried .fld input:invalid{border-color:#b3261e}
+fieldset.fld{border:0}
+.radio{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}
+.radio input,.chk input{width:20px;height:20px;accent-color:var(--teal);flex:none}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:14px;line-height:1.45}
+.chk .tl-btn{color:var(--teal)}
+.hint{font-size:13px;color:var(--mute)}
+.done{padding:32px 20px}
+.done h3{font-size:30px;text-transform:uppercase}
+.done p{margin-top:12px;color:var(--mute)}
+/* docs */
+.doc{width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 48px);margin:auto;border-radius:6px}
+.doc-in{padding:24px clamp(20px,4vw,40px) 32px;overflow:auto}
+.doc h2{font-size:32px;text-transform:uppercase;margin-bottom:12px}
+.doc h3{font-family:var(--fb);font-size:17px;font-weight:600;margin-top:20px}
+.doc p,.doc li{margin-top:8px;color:#3d2f27}
+.doc ul{padding-left:20px}
+.doc .x{position:sticky;top:0;float:right;background:#fff}
+</style>
+<dialog class="drawer" id="cart" aria-labelledby="cartTitle">
+  <div class="drawer-in">
+    <div class="dh"><h2 id="cartTitle">Корзина</h2><button class="x" type="button" data-close aria-label="Закрыть корзину">×</button></div>
+    <div id="cartView" class="drawer-in" style="min-height:0">
+      <div class="items" id="items"></div>
+      <div class="df">
+        <div class="tot"><span>Итого</span><span id="total">0 грн</span></div>
+        <p class="ship" id="shipNote"></p>
+        <button class="btn" id="toCheckout" type="button">Оформить заказ</button>
+      </div>
+    </div>
+    <form class="co" id="checkout" hidden novalidate>
+      <button type="button" class="rm" id="backToCart">← Вернуться в корзину</button>
+      <div class="fld"><label for="f-name">Имя и фамилия получателя</label><input type="text" id="f-name" name="name" autocomplete="name" required placeholder=" "></div>
+      <div class="fld"><label for="f-tel">Телефон</label><input type="tel" id="f-tel" name="tel" autocomplete="tel" inputmode="tel" required pattern="[+0-9()\s\-]{10,}" placeholder="+380 __ ___ __ __"></div>
+      <div class="fld"><label for="f-city">Город</label><input type="text" id="f-city" name="city" autocomplete="address-level2" required placeholder=" "></div>
+      <div class="fld"><label for="f-np">Отделение или почтомат Новой Почты</label><input type="text" id="f-np" name="np" required placeholder="Например: отделение № 5"></div>
+      <fieldset class="fld"><legend>Оплата</legend>
+        <label class="radio"><input type="radio" name="pay" value="card" checked> Картой на сайте</label>
+        <label class="radio"><input type="radio" name="pay" value="cod"> Наложенный платёж</label>
+      </fieldset>
+      <label class="chk"><input type="checkbox" id="f-ok" required> <span>Я согласен на обработку данных для доставки заказа по <button type="button" class="tl-btn" data-doc="privacy">политике конфиденциальности</button> и принимаю <button type="button" class="tl-btn" data-doc="terms">условия продажи</button>.</span></label>
+      <p class="hint" id="coErr" role="alert" style="margin-top:12px;color:#b3261e"></p>
+      <div class="df" style="padding:16px 0 0;border:0">
+        <div class="tot"><span>К оплате</span><span id="total2">0 грн</span></div>
+        <button class="btn" type="submit">Подтвердить заказ</button>
+      </div>
+    </form>
+    <div class="done" id="done" hidden>
+      <h3>Спасибо!</h3>
+      <p>Это демонстрационный магазин, поэтому заказ никуда не отправлен и деньги не списаны. В настоящем магазине здесь пришло бы подтверждение с номером заказа.</p>
+      <button class="btn" type="button" data-close style="margin-top:24px">Закрыть</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="doc" id="doc" aria-labelledby="docTitle"><div class="doc-in" id="docBody"></div></dialog>
+
+<script>
+/* ===== Иллюстрации «Варки»: рисуются кодом, без внешних файлов ===== */
+const ART = (() => {
+  const rng = seed => () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  let uid = 0;
+  const id = p => `${p}${++uid}`;
+
+  // кучка зёрен внутри эллипса
+  function beans(n, cx, cy, rx, ry, seed, k = 1, g) {
+    const r = rng(seed), list = [];
+    for (let i = 0; i < n; i++) {
+      const a = r() * Math.PI * 2, d = Math.sqrt(r());
+      list.push([cx + Math.cos(a) * rx * d, cy + Math.sin(a) * ry * d, r() * 180, k * (0.85 + r() * 0.3), r()]);
+    }
+    list.sort((a, b) => a[1] - b[1]);
+    return list.map(([x, y, rot, s, t]) =>
+      `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)}) scale(${s.toFixed(2)})">` +
+      `<ellipse rx="15" ry="10.5" fill="url(#${g})" ${t > .7 ? 'opacity=".9"' : ''}/>` +
+      `<path d="M-12 1C-4-4 4 6 12-1" stroke="#170b05" stroke-width="2.2" fill="none" stroke-linecap="round"/>` +
+      `<ellipse cx="-4" cy="-5" rx="6" ry="2" fill="#fff" opacity=".12"/></g>`).join('');
+  }
+  const beanGrad = g => `<radialGradient id="${g}" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#9a6038"/><stop offset=".55" stop-color="#5a2f17"/><stop offset="1" stop-color="#2a1309"/></radialGradient>`;
+
+  function hero() {
+    const B = id('b'), S = id('s'), D = id('d'), W = id('w'), T = id('t'), BG = id('g');
+    let rivets = '';
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; rivets += `<circle cx="${(500 + Math.cos(a) * 190).toFixed(1)}" cy="${(500 + Math.sin(a) * 190).toFixed(1)}" r="6" fill="#c9c6c0"/><circle cx="${(499 + Math.cos(a) * 190).toFixed(1)}" cy="${(498 + Math.sin(a) * 190).toFixed(1)}" r="2.5" fill="#fff" opacity=".5"/>`; }
+    let stream = '';
+    const r = rng(7);
+    for (let i = 0; i < 16; i++) { const t = i / 15; stream += beans(1, 560 + t * 40 + r() * 20, 790 + t * 120, 6, 4, 100 + i, 0.9, B); }
+    return `<svg viewBox="0 0 1000 1100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ростер высыпает свежеобжаренные зёрна в охлаждающий лоток">
+<defs>${beanGrad(B)}
+<linearGradient id="${BG}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b261b"/><stop offset=".72" stop-color="#2c1b13"/><stop offset=".72" stop-color="#1c110c"/><stop offset="1" stop-color="#150d09"/></linearGradient>
+<linearGradient id="${S}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9d6d0"/><stop offset=".45" stop-color="#8d8a85"/><stop offset="1" stop-color="#55524e"/></linearGradient>
+<linearGradient id="${D}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d1a18"/><stop offset=".5" stop-color="#3a3532"/><stop offset="1" stop-color="#1a1715"/></linearGradient>
+<radialGradient id="${W}" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#3a1d0e"/><stop offset="1" stop-color="#150a05"/></radialGradient>
+<linearGradient id="${T}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9b6b0"/><stop offset="1" stop-color="#6d6a65"/></linearGradient>
+<clipPath id="${W}c"><circle cx="500" cy="500" r="148"/></clipPath>
+<clipPath id="${T}c"><ellipse cx="520" cy="960" rx="372" ry="88"/></clipPath>
+</defs>
+<rect width="1000" height="1100" fill="url(#${BG})"/>
+<rect x="700" y="40" width="56" height="260" fill="url(#${D})"/><rect x="690" y="30" width="76" height="22" rx="4" fill="#2b2725"/>
+<path d="M410 110h180l-40 140h-100z" fill="url(#${S})"/><rect x="400" y="96" width="200" height="22" rx="6" fill="#a7a49f"/>
+<rect x="230" y="240" width="540" height="560" rx="36" fill="url(#${D})"/>
+<rect x="230" y="240" width="540" height="18" rx="9" fill="#fff" opacity=".06"/>
+<circle cx="500" cy="500" r="212" fill="url(#${S})"/><circle cx="500" cy="500" r="172" fill="#1b1512"/>
+<circle cx="500" cy="500" r="150" fill="url(#${W})"/>
+<g clip-path="url(#${W}c)">${beans(170, 500, 560, 170, 110, 11, 1.25, B)}</g>
+<path d="M392 420a150 150 0 0 1 120-68" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".18"/>
+${rivets}
+<rect x="690" y="330" width="56" height="120" rx="8" fill="#141110"/><circle cx="718" cy="370" r="14" fill="#c9c6c0"/><circle cx="718" cy="420" r="9" fill="#0f7f86"/>
+<path d="M520 760l120 30-10 34-120-30z" fill="url(#${S})"/>
+<rect x="250" y="800" width="30" height="150" fill="#2a2522"/><rect x="720" y="800" width="30" height="150" fill="#2a2522"/>
+${stream}
+<ellipse cx="520" cy="968" rx="400" ry="108" fill="#0c0705" opacity=".55"/>
+<ellipse cx="520" cy="955" rx="396" ry="102" fill="url(#${T})"/>
+<ellipse cx="520" cy="960" rx="372" ry="88" fill="#1a0d06"/>
+<g clip-path="url(#${T}c)">${beans(420, 520, 965, 380, 92, 23, 1.05, B)}</g>
+<path d="M520 960L860 925" stroke="#c9c6c0" stroke-width="10" stroke-linecap="round"/><circle cx="520" cy="960" r="16" fill="#c9c6c0"/>
+</svg>`;
+  }
+
+  function bag(name1, name2, roast, band, seed) {
+    const K = id('k'), F = id('f');
+    return `<svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Крафтовая пачка кофе ${name1} ${name2} с этикеткой Варки">
+<defs><linearGradient id="${K}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9804f"/><stop offset=".18" stop-color="#c9a272"/><stop offset=".5" stop-color="#d6b384"/><stop offset=".82" stop-color="#c39b6a"/><stop offset="1" stop-color="#9c7444"/></linearGradient>
+<linearGradient id="${F}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efeeeb"/><stop offset=".78" stop-color="#e6e4e0"/><stop offset=".78" stop-color="#d9d5cf"/><stop offset="1" stop-color="#cfcac3"/></linearGradient></defs>
+<rect width="800" height="1000" fill="url(#${F})"/>
+<ellipse cx="410" cy="905" rx="270" ry="26" fill="#000" opacity=".16"/>
+<path d="M215 230H585L622 898Q400 922 178 898Z" fill="url(#${K})"/>
+<path d="M215 230L178 898L232 902L250 230Z" fill="#000" opacity=".1"/><path d="M585 230L622 898L568 902L550 230Z" fill="#000" opacity=".08"/>
+<path d="M300 520l-6 360M505 600l8 290M360 260l-4 120" stroke="#000" stroke-width="2" opacity=".06"/>
+<path d="M205 195${Array.from({ length: 20 }, (_, i) => `L${215 + i * 19} ${i % 2 ? 188 : 200}`).join('')}L595 195V242H205Z" fill="#b8915f"/>
+<rect x="205" y="232" width="390" height="10" fill="#000" opacity=".08"/>
+<circle cx="400" cy="320" r="17" fill="#8f6b40"/><circle cx="400" cy="320" r="9" fill="#6f5130"/>
+<rect x="262" y="410" width="276" height="350" fill="#fbfaf8"/><rect x="262" y="410" width="276" height="74" fill="${band}"/>
+<text x="400" y="460" text-anchor="middle" font-family="Oswald,'Arial Narrow',sans-serif" font-weight="700" font-size="30" letter-spacing="6" fill="#fff">ВАРКА</text>
+<text x="400" y="545" text-anchor="middle" font-family="Oswald,'Arial Narrow',sans-serif" font-weight="600" font-size="38" fill="#24150e">${name1}</text>
+<text x="400" y="592" text-anchor="middle" font-family="Oswald,'Arial Narrow',sans-serif" font-weight="600" font-size="38" fill="#24150e">${name2}</text>
+<line x1="300" y1="625" x2="500" y2="625" stroke="#24150e" stroke-width="2" opacity=".25"/>
+<text x="400" y="665" text-anchor="middle" font-family="'Golos Text',sans-serif" font-size="20" fill="#6a5a50">обжарка: ${roast}</text>
+<text x="400" y="725" text-anchor="middle" font-family="Oswald,'Arial Narrow',sans-serif" font-weight="500" font-size="26" fill="#24150e">250 г</text>
+<g opacity=".9">${beans(9, 650, 880, 60, 14, seed, 1.4, id('b').replace(/.*/, '') || '')}</g>
+</svg>`.replace(/url\(#\)/g, `url(#${K}b)`).replace('</defs>', `${beanGrad(K + 'b')}</defs>`);
+  }
+
+  function brew() {
+    const G = id('g'), C = id('c'), Wt = id('w');
+    return `<svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Кофе заваривают в воронке: из чайника льётся вода, кофе капает в стеклянный сервер">
+<defs><linearGradient id="${G}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ebe9e5"/><stop offset=".8" stop-color="#e2dfda"/><stop offset=".8" stop-color="#b98d63"/><stop offset="1" stop-color="#9c7350"/></linearGradient>
+<linearGradient id="${C}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b3a1c"/><stop offset="1" stop-color="#2a140a"/></linearGradient>
+<linearGradient id="${Wt}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f3f1ee"/><stop offset="1" stop-color="#d9d5cf"/></linearGradient></defs>
+<rect width="800" height="1000" fill="url(#${G})"/>
+<ellipse cx="400" cy="808" rx="170" ry="16" fill="#000" opacity=".18"/>
+<path d="M265 600Q250 610 250 650V770Q250 805 285 805H515Q550 805 550 770V650Q550 610 535 600Z" fill="#fff" opacity=".35" stroke="#9a948c" stroke-width="3"/>
+<path d="M253 700H547V770Q547 802 515 802H285Q253 802 253 770Z" fill="url(#${C})"/>
+<ellipse cx="400" cy="700" rx="147" ry="10" fill="#8a5330"/>
+<rect x="300" y="575" width="200" height="38" rx="6" fill="#8a5a35"/><rect x="300" y="575" width="200" height="8" rx="4" fill="#fff" opacity=".2"/>
+<path d="M556 650q46 0 46 50t-46 50" stroke="#9a948c" stroke-width="10" fill="none" opacity=".7"/>
+<line x1="400" y1="560" x2="400" y2="696" stroke="#4a2613" stroke-width="4"/>
+<path d="M245 410H555L445 560H355Z" fill="url(#${Wt})"/><ellipse cx="400" cy="410" rx="155" ry="22" fill="#fff"/><ellipse cx="400" cy="413" rx="136" ry="15" fill="#5a3018"/>
+<ellipse cx="400" cy="413" rx="60" ry="6" fill="#c99a6a" opacity=".7"/>
+<path d="M245 410H555L547 422H253Z" fill="#000" opacity=".06"/>
+<path d="M800 120Q690 90 640 170L610 240Q590 280 545 300Q470 330 430 385" stroke="#1f1f1f" stroke-width="18" fill="none" stroke-linecap="round"/>
+<circle cx="820" cy="180" r="150" fill="#262626"/><path d="M690 120Q720 60 800 50" stroke="#fff" stroke-width="8" opacity=".15" fill="none" stroke-linecap="round"/>
+<path d="M428 390Q414 400 405 412" stroke="#e9f3f6" stroke-width="5" fill="none" stroke-linecap="round" opacity=".95"/>
+</svg>`;
+  }
+
+  return {
+    hero,
+    brew,
+    eth: () => bag('Эфиопия', 'Иргачеффе', 'светлая', '#0f7f86', 31),
+    col: () => bag('Колумбия', 'Уила', 'средняя', '#9a4a24', 32),
+    bra: () => bag('Бразилия', 'Можиана', 'средне-тёмная', '#24150e', 33),
+    mix: () => bag('Смесь', '«Будни»', 'тёмная', '#b8862b', 34)
+  };
+})();
+
+</script>
+<script>
+{
+document.querySelectorAll("[data-art]").forEach(el => el.innerHTML = ART[el.dataset.art]());
+const AUTHOR_URL = "https://preispodev.xyz/"; // ссылка на портфолио
+const PRODUCTS = [
+  { id: "eth", name: "Эфиопия Иргачеффе", roast: "светлая", origin: "Эфиопия, мытая обработка", notes: "Жасмин, лимон, бергамот. Лёгкое и яркое тело.", best: "воронка, аэропресс", p: 420, img: "img/varka-p1.jpg", cap: "Фото: пачка кофе" },
+  { id: "col", name: "Колумбия Уила", roast: "средняя", origin: "Колумбия, мытая обработка", notes: "Карамель, красное яблоко, какао. Сбалансированное и сладкое.", best: "воронка, эспрессо", p: 380, img: "img/varka-p2.jpg", cap: "Фото: пачка кофе" },
+  { id: "bra", name: "Бразилия Можиана", roast: "средне-тёмная", origin: "Бразилия, натуральная обработка", notes: "Фундук, молочный шоколад. Плотное, почти без кислотности.", best: "эспрессо, турка", p: 320, img: "img/varka-p3.jpg", cap: "Фото: пачка кофе" },
+  { id: "mix", name: "Смесь «Будни»", roast: "тёмная", origin: "Бразилия 70%, Индия 30%", notes: "Горький шоколад, жжёный сахар. Хорошо дружит с молоком.", best: "эспрессо, капучино", p: 290, img: "img/varka-beans.jpg", cap: "Фото: зёрна крупным планом" }
+];
+const GRINDS = ["Зерно", "Под турку", "Под эспрессо", "Под воронку", "Под френч-пресс"];
+const FREE_FROM = 1000;
+const price = (p, w) => w === "1000" ? Math.round(p * 3.6 / 10) * 10 : p;
+const grn = n => n.toLocaleString("ru-RU") + " грн";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = s => document.querySelector(s);
+
+document.getElementById("authorLink").href = AUTHOR_URL;
+
+/* next roast day: Tue (2) and Fri (5) */
+(function () {
+  const d = new Date(), days = ["воскресенье","понедельник","вторник","среду","четверг","пятницу","субботу"];
+  const months = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+  let next = new Date(d);
+  const isRoast = x => x.getDay() === 2 || x.getDay() === 5;
+  let label;
+  if (isRoast(d) && d.getHours() < 12) label = "сегодня, заказы до 12:00 уходят с этой партией";
+  else {
+    do next.setDate(next.getDate() + 1); while (!isRoast(next));
+    label = `в ${days[next.getDay()]}, ${next.getDate()} ${months[next.getMonth()]}`;
+  }
+  $("#nextRoast").innerHTML = `Ближайшая обжарка — <strong>${label}</strong>.`;
+})();
+
+/* catalog */
+$("#grid").innerHTML = PRODUCTS.map(p => `
+  <article class="prod" data-id="${p.id}">
+    <div class="photo">${ART[p.id]()}</div>
+    <h3>${esc(p.name)}</h3>
+    <p class="tags"><span>Обжарка: <b>${esc(p.roast)}</b></span><span>${esc(p.origin)}</span></p>
+    <p class="notes">${esc(p.notes)}</p>
+    <p class="tags" style="margin-top:6px"><span>Лучше всего: ${esc(p.best)}</span></p>
+    <div class="opts">
+      <div class="seg" role="radiogroup" aria-label="Вес">
+        <label><input type="radio" name="w-${p.id}" value="250" checked><span>250 г</span></label>
+        <label><input type="radio" name="w-${p.id}" value="1000"><span>1 кг</span></label>
+      </div>
+      <label class="sr" for="g-${p.id}">Помол</label>
+      <select id="g-${p.id}">${GRINDS.map(g => `<option>${g}</option>`).join("")}</select>
+    </div>
+    <div class="buy"><span class="price" data-price>${grn(p.p)}</span><button class="btn" type="button" data-add>В корзину</button></div>
+    <p class="added" aria-live="polite"></p>
+  </article>`).join("");
+
+/* cart state */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem("varka-cart") || "[]"); } catch (e) {}
+const save = () => { try { localStorage.setItem("varka-cart", JSON.stringify(cart)); } catch (e) {} };
+const lineTotal = l => price(PRODUCTS.find(p => p.id === l.id).p, l.w) * l.q;
+const sum = () => cart.reduce((s, l) => s + lineTotal(l), 0);
+
+function render() {
+  $("#cartCount").textContent = cart.reduce((s, l) => s + l.q, 0);
+  const t = sum();
+  $("#total").textContent = $("#total2").textContent = grn(t);
+  $("#shipNote").textContent = !cart.length ? "" : t >= FREE_FROM ? "Доставка бесплатная." : `До бесплатной доставки осталось ${grn(FREE_FROM - t)}.`;
+  $("#toCheckout").disabled = !cart.length;
+  $("#items").innerHTML = cart.length ? cart.map((l, i) => {
+    const p = PRODUCTS.find(x => x.id === l.id);
+    return `<div class="it">
+      <div class="photo" aria-hidden="true">${ART[p.id]()}</div>
+      <div><h3>${esc(p.name)}</h3><p>${l.w === "1000" ? "1 кг" : "250 г"}, ${esc(l.g.toLowerCase())}</p>
+        <div class="qty"><button type="button" data-dec="${i}" aria-label="Меньше">−</button><span>${l.q}</span><button type="button" data-inc="${i}" aria-label="Больше">+</button></div>
+        <button class="rm" type="button" data-rm="${i}">Удалить</button></div>
+      <span class="sum">${grn(lineTotal(l))}</span></div>`;
+  }).join("") : `<p class="empty">Корзина пока пустая. Выберите кофе в каталоге.</p>`;
+}
+
+document.getElementById("grid").addEventListener("change", e => {
+  const a = e.target.closest(".prod"); if (!a) return;
+  const p = PRODUCTS.find(x => x.id === a.dataset.id);
+  a.querySelector("[data-price]").textContent = grn(price(p.p, a.querySelector("input:checked").value));
+});
+document.getElementById("grid").addEventListener("click", e => {
+  const b = e.target.closest("[data-add]"); if (!b) return;
+  const a = b.closest(".prod"), id = a.dataset.id, w = a.querySelector("input:checked").value, g = a.querySelector("select").value;
+  const ex = cart.find(l => l.id === id && l.w === w && l.g === g);
+  ex ? ex.q++ : cart.push({ id, w, g, q: 1 });
+  save(); render();
+  const msg = a.querySelector(".added"); msg.textContent = "Добавлено в корзину";
+  setTimeout(() => msg.textContent = "", 2200);
+});
+$("#items").addEventListener("click", e => {
+  const t = e.target;
+  if (t.dataset.inc) cart[t.dataset.inc].q++;
+  else if (t.dataset.dec) { const l = cart[t.dataset.dec]; l.q > 1 ? l.q-- : cart.splice(t.dataset.dec, 1); }
+  else if (t.dataset.rm) cart.splice(t.dataset.rm, 1);
+  else return;
+  save(); render();
+});
+
+/* dialogs */
+const cartDlg = $("#cart"), docDlg = $("#doc");
+function showView(v) { $("#cartView").hidden = v !== "cart"; $("#checkout").hidden = v !== "co"; $("#done").hidden = v !== "done"; }
+$("#openCart").addEventListener("click", () => { showView("cart"); cartDlg.showModal(); });
+$("#toCheckout").addEventListener("click", () => { showView("co"); $("#f-name").focus(); });
+$("#backToCart").addEventListener("click", () => showView("cart"));
+document.addEventListener("click", e => { if (e.target.closest("[data-close]")) e.target.closest("dialog").close(); });
+[cartDlg, docDlg].forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
+$("#checkout").addEventListener("submit", e => {
+  e.preventDefault();
+  e.target.classList.add("tried");
+  const f = e.target, bad = [...f.querySelectorAll("input[required]")].find(i => !i.checkValidity());
+  if (bad) { $("#coErr").textContent = bad.type === "checkbox" ? "Нужно согласие на обработку данных." : "Проверьте поле: " + f.querySelector(`label[for="${bad.id}"]`).textContent.toLowerCase() + "."; bad.focus(); return; }
+  $("#coErr").textContent = ""; showView("done");
+});
+
+const DOCS = {
+  privacy: `<h2 id="docTitle">Политика конфиденциальности</h2>
+    <p>Мы собираем только то, что нужно, чтобы доставить заказ.</p>
+    <h3>Какие данные мы получаем</h3><ul><li>Имя и фамилию получателя, телефон, город и отделение Новой Почты — из формы заказа.</li><li>Содержимое корзины — оно хранится только в вашем браузере, чтобы корзина не пропадала при обновлении страницы.</li></ul>
+    <h3>Зачем</h3><p>Чтобы оформить и отправить заказ и связаться с вами, если с ним что-то не так. Рекламных рассылок без вашего отдельного согласия мы не делаем.</p>
+    <h3>Кому передаём</h3><p>Только службе доставки и платёжному сервису — в объёме, нужном для доставки и оплаты.</p>
+    <h3>Cookies и аналитика</h3><p>Сайт не использует рекламные и аналитические cookies. Если мы их подключим, сначала спросим ваше согласие.</p>
+    <h3>Как удалить данные</h3><p>Напишите нам, и мы удалим ваши данные, кроме тех, которые обязаны хранить по закону (например, сведения о совершённой покупке).</p>`,
+  refund: `<h2 id="docTitle">Условия возврата</h2>
+    <p>Кофе — пищевой продукт, поэтому пачки надлежащего качества обмену и возврату не подлежат.</p>
+    <h3>Когда мы заменим кофе или вернём деньги</h3><ul><li>Пачка пришла повреждённой или вскрытой.</li><li>Вы получили не тот сорт, вес или помол.</li><li>С кофе что-то не так по качеству.</li></ul>
+    <h3>Как это сделать</h3><p>Напишите нам в течение 14 дней после получения, приложите фото пачки и номер заказа. Деньги возвращаем тем же способом, которым вы платили.</p>`,
+  terms: `<h2 id="docTitle">Условия продажи</h2>
+    <p>Цены указаны в гривнах. Итоговая сумма заказа видна до подтверждения, скрытых доплат нет. Стоимость доставки при заказе до 1000 грн считается по тарифам Новой Почты, а при наложенном платеже Новая Почта отдельно берёт комиссию с получателя.</p>
+    <p>Заказ, оформленный до 12:00 в день обжарки, уходит с этой партией. Остальные отправляем со следующей обжаркой.</p>`
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-doc]"); if (!b) return;
+  $("#docBody").innerHTML = `<button class="x" type="button" data-close aria-label="Закрыть">×</button>` + DOCS[b.dataset.doc];
+  docDlg.showModal();
+});
+
+render();
+}
+</script>
+</body>
+</html>
