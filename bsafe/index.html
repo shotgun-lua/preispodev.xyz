@@ -414,6 +414,37 @@ dialog{overflow-x:hidden}
 .cin textarea:focus{outline:none;border-color:var(--c2);box-shadow:0 0 0 3px rgba(124,160,196,.4)}
 .cin .btn{min-height:46px;padding:0 16px;align-self:end}
 @media (max-width:520px){.chat{left:0;right:0;bottom:0;width:auto;height:100dvh;border:0}.chat-l{right:12px;bottom:12px}}
+
+/* ---------- темна тема для всього сайту ---------- */
+:root{--paper:#0E1A32;--card:#13243F;--white:#13243F;--ink:#E6ECF4;--mut:#A9BCD3;--line:rgba(124,160,196,.28)}
+html,body{background:var(--c1);color:var(--ink)}
+.btn-o{background:var(--c4);color:var(--c1)}.btn-o:hover{background:#B4CDA1}
+.inp,select,.cin textarea{background-color:#0A1428;color:var(--ink);border-color:rgba(124,160,196,.35)}
+.inp::placeholder,.cin textarea::placeholder{color:#7F93B0}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23E6ECF4' stroke-width='2'/%3E%3C/svg%3E")}
+.inp:focus,.cin textarea:focus{border-color:var(--c3)}
+.err{color:#FFB4AB}
+.stock{color:var(--c4)}
+.cl button[aria-pressed=true]{background:var(--c2)}
+.cl button:hover{background:rgba(124,160,196,.16)}
+.opts button,.opts a,.qty,.qr button,.m.bot{background:var(--card);color:var(--ink)}
+.opts [aria-checked=true],.opts [aria-current=true]{background:var(--c4);border-color:var(--c4);color:var(--c1)}
+.tabs button[aria-selected=true]{background:var(--c2)}
+.desc,.doc p,.doc li{color:var(--ink)}
+.skel{background:linear-gradient(90deg,#13243F,#1B2F52,#13243F);background-size:200% 100%}
+#catalog{background:var(--c1)}
+.tile{background:var(--card)}
+#about{background:var(--hex),linear-gradient(180deg,var(--c1),#13243F)}
+.prin dt{color:var(--c3)}
+.about .logo-full{mix-blend-mode:normal}
+#opt{background:var(--hex),linear-gradient(115deg,var(--c2) 0%,var(--c1) 70%)}
+.opt .txt p{color:#DCE5F0}
+#optBox{border-color:var(--c4)}
+.cks{border-color:var(--c3)}
+.chat{border-color:var(--c3)}
+.chat-l{box-shadow:none}
+.acc span,.acc .no{color:var(--c1);background:#EEF2EA}
+.picker .btn-o{background:var(--c1);color:#fff}.picker .btn-o:hover{background:var(--c2)}
 </style>
 </head>
 <body>
