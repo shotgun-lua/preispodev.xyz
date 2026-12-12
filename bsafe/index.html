@@ -19,7 +19,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,500&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="modulepreload" href="js/model-viewer.min.js">
 <link rel="preload" as="image" href="3d/jacket.webp">
 <style>
 /* BSAFE — «Cornflower Meadow», textured gradient
@@ -35,7 +34,7 @@
   --ease:cubic-bezier(.2,.8,.2,1); --hdr:64px;
   --hex:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='14'%20height='24.25'%3E%3Cpath%20fill-rule='evenodd'%20fill='rgba(14,26,50,0.5)'%20d='M0,0H14V24.25H0ZM-5.4,0a5.4,5.4%200%201,0%2010.8,0a5.4,5.4%200%201,0%20-10.8,0ZM8.6,0a5.4,5.4%200%201,0%2010.8,0a5.4,5.4%200%201,0%20-10.8,0ZM1.5999999999999996,12.125a5.4,5.4%200%201,0%2010.8,0a5.4,5.4%200%201,0%20-10.8,0ZM-5.4,24.25a5.4,5.4%200%201,0%2010.8,0a5.4,5.4%200%201,0%20-10.8,0ZM8.6,24.25a5.4,5.4%200%201,0%2010.8,0a5.4,5.4%200%201,0%20-10.8,0Z'/%3E%3C/svg%3E") 0 0/14px 24.25px;
   --hexl:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='14'%20height='24.25'%3E%3Cpath%20fill-rule='evenodd'%20fill='rgba(14,26,50,0.2)'%20d='M0,0H14V24.25H0ZM-5.4,0a5.4,5.4%200%201,0%2010.8,0a5.4,5.4%200%201,0%20-10.8,0ZM8.6,0a5.4,5.4%200%201,0%2010.8,0a5.4,5.4%200%201,0%20-10.8,0ZM1.5999999999999996,12.125a5.4,5.4%200%201,0%2010.8,0a5.4,5.4%200%201,0%20-10.8,0ZM-5.4,24.25a5.4,5.4%200%201,0%2010.8,0a5.4,5.4%200%201,0%20-10.8,0ZM8.6,24.25a5.4,5.4%200%201,0%2010.8,0a5.4,5.4%200%201,0%20-10.8,0Z'/%3E%3C/svg%3E") 0 0/14px 24.25px;
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain:url("img/grain.webp");
   /* сумісність зі старою розміткою */
   --navy:var(--c1); --teal:var(--c2); --con:var(--paper); --tq:var(--c3);
 }
@@ -59,7 +58,7 @@ p{margin:0}
 .cap{font:italic 500 21px/1.25 var(--fs)}
 /* фактурні поверхні */
 .tex{position:relative;isolation:isolate}
-.tex::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--grain);mix-blend-mode:overlay;opacity:.5;pointer-events:none}
+.tex::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--grain);background-size:160px 160px;mix-blend-mode:overlay;opacity:.5;pointer-events:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:2px solid transparent;border-radius:0;font:600 15px/1.1 var(--fm);letter-spacing:.02em;text-transform:uppercase;text-decoration:none;text-align:center;transition:background-color 150ms var(--ease),border-color 150ms,color 150ms;-webkit-tap-highlight-color:transparent}
 .btn:active{transform:translateY(1px)}
 .btn-o{background:var(--c1);color:#fff}.btn-o:hover{background:var(--c2)}
@@ -721,8 +720,8 @@ function hit(table, i) { $$("#szTables .hit").forEach(x => x.classList.remove("h
 let D = null, ITEMS = [], BY = {}, DESC = null, GROUPS = {};
 const CATN = {}, CATFULL = {};
 const ACC = ["g92582989:6867180059", "g14672403:6548196595", "g14614883:6155957901", "g92582827:7104379457", "g152415756:7607698578", "g100363196:7705805437"];
-const pic = (id, alt = "", cls = "") => { const k = D.sp[id] ?? 0, n = Math.floor(k / 16), c = k % 16;
-  return `<span class="sp ${cls}"${alt ? ` role="img" aria-label="${esc(alt)}"` : ' aria-hidden="true"'} style="background-image:url(s/${n}.webp);background-position:${(c % 4) * 100 / 3}% ${Math.floor(c / 4) * 100 / 3}%"></span>`; };
+const pic = (id, alt = "", cls = "", big = false) => { const k = D.sp[id] ?? 0, n = Math.floor(k / 16), c = k % 16;
+  return `<span class="sp ${cls}"${alt ? ` role="img" aria-label="${esc(alt)}"` : ' aria-hidden="true"'} style="background-image:url(${big ? "s" : "t"}/${n}.webp);background-position:${(c % 4) * 100 / 3}% ${Math.floor(c / 4) * 100 / 3}%"></span>`; };
 const pct = p => p.o ? Math.round((1 - p.pr / p.o) * 100) : 0;
 const SIZE_TOKEN = /(XXXXL|XXXLT|XXXL|XXL|2XLT|3XLT|розмір\s*\d{2,3}(?:\/\d+)?|рoзмір\s*\w+)/i;
 function sizeOptions(p) {
@@ -797,7 +796,9 @@ function fill3D() { tag3D(); }
   });
   const gl = (() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } })();
   if (!gl) { $("#mvHint").hidden = true; return; }
-  import("./js/model-viewer.min.js").then(() => {
+  // 3D-рушій (1 МБ) вантажимо, коли сторінка вже завантажилась і браузер вільний: до того показується постер моделі
+  const idle = fn => ("requestIdleCallback" in window) ? requestIdleCallback(fn, {timeout: 2500}) : setTimeout(fn, 600);
+  const start = () => idle(() => import("./js/model-viewer.min.js").then(() => {
     customElements.get("model-viewer").meshoptDecoderLocation = new URL("js/meshopt_decoder.js", location.href).href;
     const m = M3D[m3], el = document.createElement("model-viewer");
     Object.entries({src: `3d/${m.f}.glb`, alt: m.alt, "camera-controls": "", "touch-action": "pan-y", "interaction-prompt": "none",
@@ -807,7 +808,8 @@ function fill3D() { tag3D(); }
     el.addEventListener("load", () => { $("#mvPoster").hidden = true; });
     el.addEventListener("error", () => { $("#mvPoster").hidden = false; });
     $(".mv").prepend(el); mvEl = el;
-  }).catch(() => { $("#mvHint").hidden = true; });
+  }).catch(() => { $("#mvHint").hidden = true; }));
+  if (document.readyState === "complete") start(); else addEventListener("load", start, {once: true});
 })();
 
 /* ---------- filters ---------- */
@@ -933,7 +935,7 @@ function openProduct(id, opts = {}) {
   $("#pdT").textContent = CATN[p.c] || "Товар";
   $("#pdBody").innerHTML = `<div class="pd">
     <div class="gal">
-      <div class="gmain"><div class="gtrack" id="gtrack" tabindex="0" aria-label="Фото товару, гортайте">${p.img.map((m, i) => pic(m, `${p.n}, фото ${i + 1}`)).join("")}</div>
+      <div class="gmain"><div class="gtrack" id="gtrack" tabindex="0" aria-label="Фото товару, гортайте">${p.img.map((m, i) => pic(m, `${p.n}, фото ${i + 1}`, "", true)).join("")}</div>
         ${p.img.length > 1 ? `<button class="gnav p" type="button" data-g="-1" aria-label="Попереднє фото"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="gnav n" type="button" data-g="1" aria-label="Наступне фото"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="gcnt" id="gcnt">1 / ${p.img.length}</span>` : ""}</div>
       ${p.img.length > 1 ? `<div class="thumbs" id="thumbs">${p.img.map((m, i) => `<button type="button" data-t="${i}" aria-label="Фото ${i + 1}" aria-current="${i === 0}">${pic(m)}</button>`).join("")}</div>` : ""}
     </div>

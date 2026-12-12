@@ -61,7 +61,6 @@ body{background-color:var(--bg);background-repeat:repeat}
   background-size:150% 190%;
   background-position:calc(var(--sx) * 1%) calc(var(--sy) * 1%);
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
-  transition:--sx 1s cubic-bezier(.2,.8,.2,1),--sy 1s cubic-bezier(.2,.8,.2,1);
 }
 .fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
 h2.chrome,h3.chrome,.nm .chrome,.hname.chrome{padding-bottom:.14em;width:fit-content;max-width:100%}
@@ -737,27 +736,37 @@ asciiTexture($('#hero'));
       setLight();
     }
     const setLight = () => { light.setAttribute('x', cur[0].toFixed(1)); light.setAttribute('y', cur[1].toFixed(1)); };
-    const step = () => {
-      cur = [cur[0] + (tgt[0] - cur[0]) * .12, cur[1] + (tgt[1] - cur[1]) * .12];
-      setLight();
-      raf = Math.hypot(tgt[0] - cur[0], tgt[1] - cur[1]) > .5 ? requestAnimationFrame(step) : 0;
+    // блик і перелив хрому рухаються в одному циклі ~30 разів на секунду: фільтр важкий, тож один перерахунок на кадр замість двох
+    let lastT = 0, sp = [30, 46], st = [30, 46];
+    const setShine = () => { el.style.setProperty('--sx', sp[0].toFixed(1)); el.style.setProperty('--sy', sp[1].toFixed(1)); };
+    const step = t => {
+      if (t - lastT < 40) { raf = requestAnimationFrame(step); return; }
+      const dt = lastT ? Math.min(4, (t - lastT) / 16.7) : 1; lastT = t;
+      const k = 1 - Math.pow(.88, dt), k2 = 1 - Math.pow(.94, dt);
+      cur = [cur[0] + (tgt[0] - cur[0]) * k, cur[1] + (tgt[1] - cur[1]) * k];
+      sp = [sp[0] + (st[0] - sp[0]) * k2, sp[1] + (st[1] - sp[1]) * k2];
+      setLight(); setShine();
+      const moving = Math.hypot(tgt[0] - cur[0], tgt[1] - cur[1]) > .5 || Math.hypot(st[0] - sp[0], st[1] - sp[1]) > .2;
+      raf = moving ? requestAnimationFrame(step) : 0;
+      if (!moving) lastT = 0;
     };
-    const go = () => { if (RM) { cur = tgt; setLight(); } else if (!raf) raf = requestAnimationFrame(step); };
+    const go = () => { if (RM) { cur = tgt; sp = st; setLight(); setShine(); } else if (!raf) raf = requestAnimationFrame(step); };
     el.style.filter = `url(#${id})`;
     build();
     document.fonts?.ready.then(build);
     new ResizeObserver(build).observe(el);
     el.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;   // на телефоні палець під час прокрутки не має перемальовувати хром
       const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       tgt = [x, y - r.height * .6];
-      el.style.setProperty('--sx', (100 - x / r.width * 100).toFixed(1));
-      el.style.setProperty('--sy', (15 + y / r.height * 70).toFixed(1));
+      st = [100 - x / r.width * 100, 15 + y / r.height * 70];
       go();
     });
-    el.addEventListener('pointerleave', () => {
+    el.addEventListener('pointerleave', e => {
+      if (e.pointerType !== 'mouse') return;
       const r = el.getBoundingClientRect();
       tgt = [-r.width * .15, -r.height * .9];
-      el.style.removeProperty('--sx'); el.style.removeProperty('--sy');
+      st = [30, 46];
       go();
     });
   }
@@ -805,8 +814,11 @@ asciiTexture($('#hero'));
   const hero = $('#hero');
   const tex = window.__heroTex;
   const colorAt = (px, py, a) => `rgba(${a > .45 ? '255,138,118' : '255,92,69'},${a})`; // киноварь, как у кнопок
+  let lastF = 0;
   function frame(now) {
     raf = 0;
+    if (now - lastF < 30) { raf = requestAnimationFrame(frame); return; }   // ~30 кадрів: символи й так змінюються раз на 90 мс
+    lastF = now;
     const W = innerWidth, H = innerHeight;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     ctx.font = `700 ${cell}px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace`;
@@ -841,7 +853,7 @@ asciiTexture($('#hero'));
     if (busy) raf = requestAnimationFrame(frame);
     else timer = setTimeout(() => { raf = requestAnimationFrame(frame); }, Math.max(16, sweepAt - now));
   }
-  addEventListener('pointermove', e => { ptr = [e.clientX, e.clientY]; lastMove = performance.now(); schedule(lastMove, true); }, { passive: true });
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; ptr = [e.clientX, e.clientY]; lastMove = performance.now(); schedule(lastMove, true); }, { passive: true });
   addEventListener('scroll', () => schedule(performance.now(), true), { passive: true });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(performance.now(), true); });
   schedule(performance.now(), false);
@@ -870,7 +882,7 @@ onScroll();
 
 let lenis = null;
 try {
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(pointer: fine)').matches) {
     const { default: Lenis } = await import('https://cdn.jsdelivr.net/npm/lenis@1.3.19/+esm');
     lenis = new Lenis({ smoothWheel: true });
     window.__lenis = lenis;
