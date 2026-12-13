@@ -1,23 +1,24 @@
 ---
 name: preispodev.xyz
-description: Portfolio and price list of Arsen Vasiuta, laid over a live WebGL planet in deep space.
+description: Portfolio and price list of Arsen Vasiuta, laid over a live green liquid with real refracting glass.
 colors:
-  bg: "#04060f"
-  bg-2: "#060a18"
-  ink: "#f3f6ff"
-  muted: "#9aa6c4"
-  muted-2: "#6b7796"
-  accent: "#5df0a8"
-  accent-2: "#2fd38a"
-  accent-ink: "#032018"
-  line: "rgba(150,175,230,.12)"
-  line-strong: "rgba(150,175,230,.22)"
-  glass: "rgba(12,18,38,.55)"
-  glass-2: "rgba(16,24,48,.65)"
-  scene-bg: "#040a1e"
-  halo: "#3a6cff"
-  rim: "#c1faff"
-  marker: "#ffd27a"
+  bg: "#03140a"
+  bg-2: "#052010"
+  ink: "#f4fff6"
+  muted: "#b9d0be"
+  muted-2: "#8eab95"
+  accent: "#ff6a2b"
+  accent-2: "#ef4d12"
+  accent-ink: "#1c0700"
+  line: "rgba(205,255,215,.13)"
+  line-strong: "rgba(205,255,215,.24)"
+  glass: "rgba(3,26,11,.6)"
+  glass-2: "rgba(3,26,11,.72)"
+  liquid-deep: "#020e06"
+  liquid-mid: "#175c1f"
+  liquid-light: "#4da83e"
+  liquid-rim: "#9eff6b"
+  live: "#a6ff86"
 typography:
   display:
     fontFamily: "Inter, system-ui, sans-serif"
@@ -55,40 +56,41 @@ layout:
   sectionPadding: "clamp(80px, 12vw, 160px) 24px"
 ---
 
-# preispodev.xyz: Orbit
+# preispodev.xyz: Liquid
 
 ## World
 
-One fixed full-viewport WebGL Earth (three r0.143) sits behind the whole page. It is a textured sphere with these parts:
-- a day/night shader with city lights, terrain relief and a sun glint on the water;
-- a rim light, three cloud shells and a back-faced halo;
-- drifting motes, a starfield and golden radar pings on land.
+A fixed full-viewport WebGL canvas (raw WebGL1, no libraries) is the backdrop. It draws in two passes.
 
-The frame goes through bloom and a final pass. The final pass adds the blue corner flames, a vignette and the sRGB conversion. Render targets are half-float, because 8-bit targets band the dark linear values.
+**Pass 1: green liquid**, at half resolution into a texture:
+- Domain-warped simplex fbm, stretched along a slow diagonal so the shapes read as strands.
+- The result is cut into deep, dark, mid and light bands.
+- Every cut gets a lit rim whose hue slides between lime and aqua; that is the shimmer.
+- A slow sheen travels across the folds, and a vignette keeps the edges quieter.
+- Scrolling shifts the field a little.
 
-The planet is choreographed by scroll:
-- On the hero it is a huge globe rising from below the fold.
-- Then it swings right, right, left, right, settling behind the contact card, and turns as it goes.
-- Keyframes sit at each section's top minus 25% of the viewport height.
-- Rule: the planet always sits behind glass (cards, the work panel, the FAQ card, the contact card) and never under a text column.
-- On phones (aspect < 0.9) the side stops are pushed half off the screen edge.
+**Pass 2: real glass**, at full resolution:
+- Every glass element (cards, work panel, FAQ, contact card, stats, footer, outline and ghost buttons, the language switch) is sent each frame as a rounded rect.
+- Inside a rect the liquid stays sharp (no blur). The rim, a bevel of 30px on panels and 15px on small controls, pulls the liquid in along the edge normal and disperses it per channel (R .84, G 1, B 1.2).
+- The body magnifies a little and is tinted down (×.4 on panels, ×.6 on small controls) so text on it reads.
+- The top-left rim catches a highlight.
+
+The same requestAnimationFrame drives Lenis first, so glass and DOM move in the same frame. With WebGL on, `html.gl` strips the CSS fill and blur from glass elements and leaves only a hairline rim and inset highlights.
 
 ## Surfaces
 
-- **Glass.** Cards and panels use `--glass` / `--glass-2` with a 14–18px backdrop blur and a 1px `--line` border. Panels add `--shadow` and a mint hairline gradient.
-- **Text over space.** It carries a soft black text-shadow. It must not sit over the bright globe.
-- **Accent.** Mint is used only for actions, eyebrows, prices and the selected state. The primary button is a mint vertical gradient with dark-green ink.
+- **Text straight on the liquid.** It is light (#dcebdf–#e2f0e5) with a tight dark shadow and a wide deep-green halo. Eyebrows are #ff9a66.
+- **Accent.** Orange #ff6a2b (as in the reference glass demo) is used for actions, prices, the selected language and the headline emphasis. The primary button is an orange gradient with dark ink. "Live" dots are #a6ff86.
 
 ## Motion
 
-- Lenis smooth scroll: duration 1.15, touchMultiplier 1.5.
-- `[data-reveal]` fades in and rises 26px over .7s, with stagger via `--rd`. The observer uses threshold .18 and rootMargin -8% bottom.
-- Work tabs cross-fade the screenshot. The FAQ animates height. The copy button swaps its label.
-- `prefers-reduced-motion`: reveals are shown at once, transitions are off, and the planet holds still (no spin or flicker). Scroll still moves it.
-- Without WebGL, or if unpkg fails, `html.no-gl` hides the canvas and shows a navy radial ground.
+- Lenis smooth scroll: duration 1.15, touchMultiplier 1.5. Its loop yields to the liquid loop while that runs.
+- `[data-reveal]` fades in and rises 26px over .7s, with stagger via `--rd`. Glass follows each element's reveal opacity.
+- `prefers-reduced-motion`: reveals are shown at once and the liquid is frozen. Glass still tracks scroll.
+- Without WebGL, `html.no-gl` hides the canvas, shows a still green radial ground and falls back to CSS blur glass.
 
 ## Content rules
 
 The text comes from the I18N object (ru/uk/en) and the UI object.
 
-There are no testimonials, no client logos and no invented metrics. The "logos" row lists what is built, and the stats are facts from the price list and process: от $40, 3–4 дня, 4 шага, reply within a day.
+There are no testimonials, no client logos and no invented metrics. The skills row lists what is built, and the stats are facts from the price list and process.

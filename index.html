@@ -13,22 +13,16 @@
 <link rel="canonical" href="https://preispodev.xyz/">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#04060f">
+<meta name="theme-color" content="#03140a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script type="importmap">
-{ "imports": {
-  "three": "https://unpkg.com/three@0.143.0/build/three.module.js",
-  "three/examples/jsm/": "https://unpkg.com/three@0.143.0/examples/jsm/"
-}}
-</script>
 <style>
 :root{
-  --bg:#04060f; --bg-2:#060a18; --ink:#f3f6ff; --muted:#9aa6c4; --muted-2:#6b7796;
-  --line:rgba(150,175,230,.12); --line-strong:rgba(150,175,230,.22);
-  --accent:#5df0a8; --accent-2:#2fd38a; --accent-ink:#032018;
-  --glass:rgba(12,18,38,.55); --glass-2:rgba(16,24,48,.65);
+  --bg:#03140a; --bg-2:#052010; --ink:#f4fff6; --muted:#b9d0be; --muted-2:#8eab95;
+  --line:rgba(205,255,215,.13); --line-strong:rgba(205,255,215,.24);
+  --accent:#ff6a2b; --accent-2:#ef4d12; --accent-ink:#1c0700;
+  --glass:rgba(3,26,11,.6); --glass-2:rgba(3,26,11,.72);
   --radius:18px; --radius-lg:26px; --maxw:1180px;
   --shadow:0 30px 80px -30px rgba(0,0,0,.75);
   --font:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
@@ -46,18 +40,18 @@ html.lenis,html.lenis body{height:auto}
 [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,.7,.2,1),transform .7s cubic-bezier(.22,.7,.2,1);transition-delay:var(--rd,0ms);will-change:opacity,transform}
 [data-reveal].in{opacity:1;transform:none}
 /* fixed WebGL planet behind everything, never grabs pointer/scroll */
-.planet-canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none}
+.liquid-canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none}
 .page{position:relative;z-index:1}
 .section{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:clamp(80px,12vw,160px) 24px}
-.eyebrow{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#ff9a66;margin-bottom:18px;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 14px rgba(0,12,4,.9)}
 .section-head{max-width:680px;margin:0 auto clamp(48px,6vw,80px);text-align:center}
-.section-head h2,.showcase-copy h2,.cta-card h2{font-size:clamp(30px,4.4vw,50px);font-weight:800;line-height:1.05;letter-spacing:-.02em;text-shadow:0 2px 40px rgba(0,0,0,.6)}
-.section-head p{margin-top:18px;color:var(--muted);font-size:18px;line-height:1.65;text-shadow:0 1px 24px rgba(0,0,0,.55)}
+.section-head h2,.showcase-copy h2,.cta-card h2{font-size:clamp(30px,4.4vw,50px);font-weight:800;line-height:1.05;letter-spacing:-.02em;text-shadow:0 2px 3px rgba(0,0,0,.5),0 0 40px rgba(0,12,4,.85)}
+.section-head p{margin-top:18px;color:#dcebdf;font-size:18px;line-height:1.65;text-shadow:0 1px 2px rgba(0,0,0,.7),0 0 22px rgba(0,12,4,.9)}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;padding:13px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .25s ease,background .2s ease,border-color .2s ease;white-space:nowrap;font-family:inherit}
 .btn svg{width:17px;height:17px}
-.btn-primary{color:var(--accent-ink);background:linear-gradient(180deg,var(--accent),var(--accent-2));box-shadow:0 10px 30px -8px rgba(93,240,168,.55),inset 0 1px 0 rgba(255,255,255,.4)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px -8px rgba(93,240,168,.7)}
+.btn-primary{color:var(--accent-ink);background:linear-gradient(180deg,var(--accent),var(--accent-2));box-shadow:0 10px 30px -8px rgba(255,106,43,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px -8px rgba(255,106,43,.7)}
 .btn-outline{color:var(--ink);background:rgba(255,255,255,.04);border-color:var(--line-strong);backdrop-filter:blur(10px)}
 .btn-outline:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
 .btn-ghost{color:var(--ink);background:rgba(255,255,255,.05);border-color:var(--line-strong);padding:9px 18px}
@@ -69,11 +63,11 @@ html.lenis,html.lenis body{height:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ===== HERO ===== */
-.hero{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(125% 62% at 50% -10%, rgba(4,6,15,.82) 0%, rgba(4,6,15,.28) 44%, transparent 68%)}
+.hero{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(90% 55% at 50% 42%, rgba(2,14,6,.55) 0%, rgba(2,14,6,.2) 50%, transparent 75%)}
 .nav{position:relative;z-index:3;width:100%;max-width:var(--maxw);margin:0 auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:.16em}
 .brand-mark{color:var(--accent);font-size:14px;transform:translateY(-1px)}
-.nav-links{display:flex;gap:30px;font-size:14.5px;color:var(--muted)}
+.nav-links{display:flex;gap:30px;font-size:14.5px;color:#dcebdf;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 14px rgba(0,12,4,.9)}
 .nav-links a{transition:color .2s}
 .nav-links a:hover{color:var(--ink)}
 .nav-right{display:flex;align-items:center;gap:10px}
@@ -84,7 +78,7 @@ html.lenis,html.lenis body{height:auto}
 .hero-inner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;transform:translateY(-10vh)}
 .hero-title{font-size:clamp(34px,5.2vw,62px);font-weight:800;line-height:1.04;letter-spacing:-.03em;max-width:15ch;text-shadow:0 2px 50px rgba(0,0,0,.55)}
 .hero-title em{font-style:normal;background:linear-gradient(180deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-sub{margin-top:24px;max-width:560px;font-size:clamp(16px,2vw,19px);line-height:1.6;color:var(--muted);text-shadow:0 1px 24px rgba(0,0,0,.6)}
+.hero-sub{margin-top:24px;max-width:560px;font-size:clamp(16px,2vw,19px);line-height:1.6;color:#e2f0e5;text-shadow:0 1px 2px rgba(0,0,0,.7),0 0 22px rgba(0,12,4,.9)}
 .hero-actions{margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .logos{text-align:center;padding:0 24px clamp(36px,6vw,64px)}
 .logos-label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
@@ -96,11 +90,11 @@ html.lenis,html.lenis body{height:auto}
 .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .process-grid{grid-template-columns:repeat(4,1fr)}
 .card{position:relative;overflow:hidden;padding:30px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .3s ease,border-color .3s ease,background .3s ease}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 120% at 0% 0%, rgba(93,240,168,.08), transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 120% at 0% 0%, rgba(255,106,43,.08), transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
 .card:hover{transform:translateY(-4px);border-color:var(--line-strong);background:var(--glass-2)}
 .card:hover::before{opacity:1}
 .card[data-reveal]:not(.in){transform:translateY(26px)}
-.card-icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:var(--accent);background:rgba(93,240,168,.1);border:1px solid rgba(93,240,168,.18);margin-bottom:22px}
+.card-icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:var(--accent);background:rgba(255,106,43,.1);border:1px solid rgba(255,106,43,.18);margin-bottom:22px}
 .card-icon svg{width:22px;height:22px}
 .card-icon.num{font-weight:800;font-size:16px;letter-spacing:-.01em}
 .card h3{font-size:19px;font-weight:700;line-height:1.3}
@@ -110,13 +104,13 @@ html.lenis,html.lenis body{height:auto}
 
 /* ===== SHOWCASE (work) + STATS ===== */
 .showcase-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(36px,6vw,72px);align-items:center}
-.showcase-copy p{margin-top:18px;color:var(--muted);font-size:17px;line-height:1.65;max-width:52ch;text-shadow:0 1px 24px rgba(0,0,0,.55)}
+.showcase-copy p{margin-top:18px;color:#dcebdf;font-size:17px;line-height:1.65;max-width:52ch;text-shadow:0 1px 2px rgba(0,0,0,.7),0 0 22px rgba(0,12,4,.9)}
 .showcase-copy .btn{margin-top:30px}
 .dashboard{position:relative;padding:24px;border-radius:var(--radius-lg);background:var(--glass-2);border:1px solid var(--line-strong);box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.dashboard::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg, rgba(93,240,168,.35), transparent 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.dashboard::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg, rgba(255,106,43,.35), transparent 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-weight:700;font-size:15px}
-.dash-live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--accent)}
-.dash-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(93,240,168,.15)}
+.dash-live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#a6ff86}
+.dash-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#a6ff86;box-shadow:0 0 0 4px rgba(166,255,134,.16)}
 .dash-shot{position:relative;display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.25);border:1px solid var(--line)}
 .dash-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease,transform .6s cubic-bezier(.22,.7,.2,1)}
 .dash-shot img.out{opacity:0;transform:scale(1.03)}
@@ -145,30 +139,40 @@ html.lenis,html.lenis body{height:auto}
 .faq-card .eyebrow{display:block;margin:18px 0 6px}
 .faq-row + .faq-row{border-top:1px solid var(--line)}
 .faq-b{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:none;border:0;cursor:pointer;text-align:left}
-.faq-b .plus{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--accent);background:rgba(93,240,168,.1);border:1px solid rgba(93,240,168,.18);transition:transform .3s ease}
+.faq-b .plus{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--accent);background:rgba(255,106,43,.1);border:1px solid rgba(255,106,43,.18);transition:transform .3s ease}
 .faq-b .plus svg{width:14px;height:14px}
 .faq-b[aria-expanded=true] .plus{transform:rotate(45deg)}
 .faq-p{height:0;overflow:hidden;transition:height .35s cubic-bezier(.22,.7,.2,1)}
 .faq-p p{padding:0 44px 18px 0;font-size:15px;line-height:1.65;color:var(--muted)}
 
 /* ===== CTA + FOOTER ===== */
-.cta-card{max-width:760px;margin:0 auto;text-align:center;padding:clamp(48px,7vw,80px) clamp(28px,5vw,64px);border-radius:var(--radius-lg);background:radial-gradient(120% 140% at 50% 0%, rgba(93,240,168,.12), transparent 55%), var(--glass-2);border:1px solid var(--line-strong);box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.cta-card{max-width:760px;margin:0 auto;text-align:center;padding:clamp(48px,7vw,80px) clamp(28px,5vw,64px);border-radius:var(--radius-lg);background:radial-gradient(120% 140% at 50% 0%, rgba(255,106,43,.12), transparent 55%), var(--glass-2);border:1px solid var(--line-strong);box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .cta-card > p{margin:18px auto 34px;max-width:520px;color:var(--muted);font-size:17px;line-height:1.65}
 .cta-card .hero-actions{margin-top:0}
 .cta-mail{margin-top:28px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
 .cta-mail a{color:var(--ink);font-weight:600;border-bottom:1px solid var(--line-strong);transition:border-color .2s}
 .cta-mail a:hover{border-color:var(--accent)}
-.footer{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap;margin-top:clamp(64px,9vw,110px);padding-top:48px;border-top:1px solid var(--line)}
+.footer{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap;margin-top:clamp(64px,9vw,110px);padding:clamp(28px,4vw,44px);border-radius:var(--radius-lg);background:var(--glass-2);border:1px solid var(--line-strong);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .footer-brand p{margin-top:14px;max-width:300px;font-size:14px;line-height:1.6;color:var(--muted)}
 .footer-cols{display:flex;gap:clamp(32px,6vw,72px);flex-wrap:wrap}
 .footer-cols h4{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 .footer-cols ul{list-style:none;display:grid;gap:10px;font-size:14px;color:var(--muted)}
 .footer-cols a:hover{color:var(--ink)}
-.copyright{margin-top:56px;text-align:center;font-size:13px;color:var(--muted-2)}
+.copyright{margin-top:28px;text-align:center;font-size:13px;color:#dcebdf;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 14px rgba(0,12,4,.9)}
 
-/* no WebGL: keep the deep-space ground */
-.no-gl .planet-canvas{display:none}
-.no-gl body{background:radial-gradient(80% 60% at 50% 100%, #0b1d4a 0%, transparent 70%),var(--bg)}
+/* liquid glass: when the WebGL backdrop runs, the canvas itself bends the liquid behind these
+   elements, so the DOM layer only keeps a hairline rim and stays sharp (no CSS blur). */
+html.gl :is(.card,.dashboard,.faq-card,.cta-card,.stat,.footer,.btn-outline,.btn-ghost,.langs){
+  background:rgba(255,255,255,.018);backdrop-filter:none;-webkit-backdrop-filter:none;
+  border-color:rgba(225,255,230,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.25),0 28px 60px -30px rgba(0,0,0,.65)}
+html.gl .card:hover{background:rgba(255,255,255,.04)}
+html.gl .cta-card{background:radial-gradient(120% 140% at 50% 0%, rgba(255,106,43,.08), transparent 55%)}
+html.gl .btn-outline:hover,html.gl .btn-ghost:hover{background:rgba(255,255,255,.08)}
+/* no WebGL: a still green ground with CSS glass */
+.no-gl .liquid-canvas{display:none}
+.no-gl body{background:radial-gradient(70% 55% at 18% 12%, #1d6a2a 0%, transparent 62%),radial-gradient(60% 50% at 88% 78%, #236f2e 0%, transparent 60%),radial-gradient(50% 40% at 50% 50%, #0d3a18 0%, transparent 70%),var(--bg)}
+body{background:var(--bg)}
 
 /* ===== responsive ===== */
 @media (max-width:980px){
@@ -191,7 +195,7 @@ html.lenis,html.lenis body{height:auto}
   .footer{flex-direction:column}
   .nav-right .btn-ghost{display:none}
   .faq-card{padding:6px 18px}
-  .logos{margin:0 16px 22px;padding:16px 14px;border-radius:var(--radius);background:rgba(6,10,24,.8);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .logos{margin:0 16px 22px;padding:16px 14px;border-radius:var(--radius);background:rgba(2,18,8,.72);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
   .logos-row{gap:8px 18px}
   .logo{font-size:15px;color:var(--muted)}
 }
@@ -207,7 +211,7 @@ html.lenis,html.lenis body{height:auto}
 </style>
 </head>
 <body>
-<canvas class="planet-canvas" aria-hidden="true"></canvas>
+<canvas class="liquid-canvas" aria-hidden="true"></canvas>
 <div class="page" id="top">
 
   <!-- SECTION 1 · HERO -->
@@ -637,7 +641,8 @@ if (!calm) {
     const { default: Lenis } = await import('https://unpkg.com/lenis@1.3.23/dist/lenis.mjs');
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true, touchMultiplier: 1.5 });
     window.__lenis = lenis;
-    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+    /* the liquid backdrop drives lenis from its own frame when it runs, so glass and DOM stay in step */
+    const raf = t => { if (!window.__bgLoop) lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href^="#"]'); if (!a) return;
@@ -649,488 +654,237 @@ if (!calm) {
 }
 </script>
 
-<!-- ================= THE PLANET ================= -->
+<!-- ================= LIQUID + GLASS ================= -->
 <script type="module">
-/* Planet: textured sphere, 3 cloud shells, halo, motes, stars, radar pings.
-   Everything is computed in linear light; the final pass adds corner flames and converts to sRGB. */
-const CONFIG = {
-  rimColor:'#c1faff', rimPower:2.4, nightLights:10, terrainDepth:0.33, terrainShade:1.3,
-  oceanGlint:0.45, oceanDeep:0.12, oceanFlow:3, oceanFlowSpeed:0.8, oceanFlowScale:2.1,
-  glowColor:'#3a6cff', glowIntensity:3.35, planetRadius:1.95, spin:0.03, initRotation:2.07, tilt:0.37, autoRotate:0,
-  cloud1Height:1.005, cloud1Opacity:0.6, cloud1Spin:0.06,
-  cloud2Height:1.03, cloud2Opacity:0.5, cloud2Spin:0.14,
-  cloud3Height:1.075, cloud3Opacity:0.5, cloud3Spin:0.1,
-  bgColor:'#040a1e', flameColor:'#3a6cff', flameColor2:'#c1faff', flameAmt:0.15,
-  atmoColor:'#9fc4ff', atmoCount:320, atmoSize:22, atmoSpeed:0.8,
-  starColor:'#cfe0ff', starCount:1400, starSize:1.6, starFlicker:1,
-  markerColor:'#ffd27a', markerCount:60, markerSize:16, markerSpeed:0.5
-};
-
-const canvas = document.querySelector('.planet-canvas');
+/* Background: a flowing green liquid (domain-warped noise cut into bands with lit rims),
+   rendered at half resolution into a texture. A second full-resolution pass draws "real glass"
+   over it: every element marked as glass bends the liquid at its rim (refraction with
+   per-channel dispersion), stays sharp inside, and catches a highlight on the top edge.
+   The same loop drives Lenis so glass and DOM move in the same frame. */
+const canvas = document.querySelector('.liquid-canvas');
 const root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MAX = 24;
+const GLASS = '.card,.dashboard,.faq-card,.cta-card,.stat,.footer,.btn-outline,.btn-ghost,.langs';
 
-function hasGL() {
-  try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); }
-  catch (e) { return false; }
+const gl = canvas && (canvas.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: 'high-performance' }));
+if (!gl) root.classList.add('no-gl');
+else {
+  try { start(); } catch (e) { console.warn('liquid off:', e); root.classList.remove('gl'); root.classList.add('no-gl'); }
 }
 
-if (!hasGL()) root.classList.add('no-gl');
-else start().catch(err => { console.warn('planet off:', err); root.classList.add('no-gl'); });
+function start() {
+  const VERT = `attribute vec2 aPos; void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }`;
 
-async function start() {
-  const THREE = await import('three');
-  const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { ShaderPass }] = await Promise.all([
-    import('three/examples/jsm/postprocessing/EffectComposer.js'),
-    import('three/examples/jsm/postprocessing/RenderPass.js'),
-    import('three/examples/jsm/postprocessing/UnrealBloomPass.js'),
-    import('three/examples/jsm/postprocessing/ShaderPass.js')
-  ]);
-
-  const lin = hex => new THREE.Color(hex).convertSRGBToLinear();
-  const hexToVec3 = hex => { const c = lin(hex); return new THREE.Vector3(c.r, c.g, c.b); };
-
-  const NOISE = /* glsl */`
+  const LIQUID = `
+  precision highp float;
+  uniform vec2 uRes; uniform float uTime, uScroll;
   vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
-  vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
-  vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
-  vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
-  float snoise(vec3 v){
-    const vec2 C=vec2(1.0/6.0,1.0/3.0); const vec4 D=vec4(0.0,0.5,1.0,2.0);
-    vec3 i=floor(v+dot(v,C.yyy)); vec3 x0=v-i+dot(i,C.xxx);
-    vec3 g=step(x0.yzx,x0.xyz); vec3 l=1.0-g; vec3 i1=min(g.xyz,l.zxy); vec3 i2=max(g.xyz,l.zxy);
-    vec3 x1=x0-i1+C.xxx; vec3 x2=x0-i2+C.yyy; vec3 x3=x0-D.yyy;
-    i=mod289(i);
-    vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
-    float n_=0.142857142857; vec3 ns=n_*D.wyz-D.xzx;
-    vec4 j=p-49.0*floor(p*ns.z*ns.z); vec4 x_=floor(j*ns.z); vec4 y_=floor(j-7.0*x_);
-    vec4 x=x_*ns.x+ns.yyyy; vec4 y=y_*ns.x+ns.yyyy; vec4 h=1.0-abs(x)-abs(y);
-    vec4 b0=vec4(x.xy,y.xy); vec4 b1=vec4(x.zw,y.zw);
-    vec4 s0=floor(b0)*2.0+1.0; vec4 s1=floor(b1)*2.0+1.0; vec4 sh=-step(h,vec4(0.0));
-    vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy; vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
-    vec3 p0=vec3(a0.xy,h.x); vec3 p1=vec3(a0.zw,h.y); vec3 p2=vec3(a1.xy,h.z); vec3 p3=vec3(a1.zw,h.w);
-    vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
-    p0*=norm.x; p1*=norm.y; p2*=norm.z; p3*=norm.w;
-    vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0); m=m*m;
-    return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+  vec2 mod289(vec2 x){return x-floor(x*(1.0/289.0))*289.0;}
+  vec3 permute(vec3 x){return mod289(((x*34.0)+1.0)*x);}
+  float snoise(vec2 v){
+    const vec4 C=vec4(0.211324865405187,0.366025403784439,-0.577350269189626,0.024390243902439);
+    vec2 i=floor(v+dot(v,C.yy)); vec2 x0=v-i+dot(i,C.xx);
+    vec2 i1=(x0.x>x0.y)?vec2(1.0,0.0):vec2(0.0,1.0);
+    vec4 x12=x0.xyxy+C.xxzz; x12.xy-=i1; i=mod289(i);
+    vec3 p=permute(permute(i.y+vec3(0.0,i1.y,1.0))+i.x+vec3(0.0,i1.x,1.0));
+    vec3 m=max(0.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.0); m=m*m; m=m*m;
+    vec3 x=2.0*fract(p*C.www)-1.0; vec3 h=abs(x)-0.5; vec3 ox=floor(x+0.5); vec3 a0=x-ox;
+    m*=1.79284291400159-0.85373472095314*(a0*a0+h*h);
+    vec3 g; g.x=a0.x*x0.x+h.x*x0.y; g.yz=a0.yz*x12.xz+h.yz*x12.yw;
+    return 130.0*dot(m,g);
+  }
+  float fbm(vec2 p){
+    float s = 0.0, a = 0.5;
+    mat2 r = mat2(0.8, -0.6, 0.6, 0.8);
+    for (int i = 0; i < 3; i++) { s += a * snoise(p); p = r * p * 1.9 + 3.1; a *= 0.45; }
+    return s;
+  }
+  float band(float v, float at, float w){ float d = (v - at) / w; return exp(-d * d); }
+  void main(){
+    vec2 uv = gl_FragCoord.xy / uRes;
+    vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+    p.y -= uScroll;
+    float t = uTime * 0.06;
+    /* sweep: stretch along a slow diagonal so the shapes read as strands */
+    mat2 rot = mat2(0.86, 0.5, -0.5, 0.86);
+    vec2 q = rot * p * vec2(0.5, 0.95);
+    vec2 w = vec2(fbm(q + vec2(0.0, t)), fbm(q + vec2(5.2, 1.3) - vec2(t * 0.8, 0.0)));
+    vec2 w2 = vec2(fbm(q + 1.5 * w + vec2(1.7, 9.2) + t * 1.3), fbm(q + 1.5 * w + vec2(8.3, 2.8) - t));
+    float v = fbm(q * 1.1 + 1.7 * w2) * 0.62 + 0.5;
+
+    vec3 deep  = vec3(0.008, 0.055, 0.022);
+    vec3 dark  = vec3(0.025, 0.16, 0.06);
+    vec3 mid   = vec3(0.09, 0.36, 0.12);
+    vec3 light = vec3(0.30, 0.66, 0.24);
+    vec3 col = mix(deep, dark, smoothstep(0.22, 0.48, v));
+    col = mix(col, mid, smoothstep(0.53, 0.575, v));
+    col = mix(col, light, smoothstep(0.68, 0.73, v) * 0.85);
+    /* lit rims on every cut, the hue slides between lime and aqua: the shimmer */
+    float shift = 0.5 + 0.5 * sin(v * 14.0 + uTime * 0.7 + p.x * 2.0);
+    vec3 rimA = vec3(0.62, 1.0, 0.42), rimB = vec3(0.36, 1.0, 0.72);
+    vec3 rim = mix(rimA, rimB, shift);
+    col += rim * (band(v, 0.553, 0.022) * 0.42 + band(v, 0.705, 0.02) * 0.5);
+    /* a slow sheen travelling across the folds */
+    float sheen = smoothstep(0.35, 1.0, sin(dot(p, vec2(1.2, 0.8)) * 3.0 - uTime * 0.35 + w.x * 4.0));
+    col += mid * sheen * 0.22 * smoothstep(0.45, 0.6, v);
+    /* keep the top of the page quieter so the headline reads */
+    float vig = smoothstep(1.3, 0.2, length((uv - vec2(0.5, 0.55)) * vec2(1.0, 1.2)));
+    col *= mix(0.55, 1.0, vig);
+    gl_FragColor = vec4(col, 1.0);
   }`;
 
-  /* ---------- renderer ---------- */
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
-  const small = () => Math.min(innerWidth, innerHeight) < 700;
-  const dpr = () => Math.min(devicePixelRatio || 1, small() ? 1.5 : 1.75);
-  renderer.setPixelRatio(dpr());
-  renderer.setSize(innerWidth, innerHeight, false);
-  renderer.setClearColor(lin(CONFIG.bgColor), 1);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 400);
-  camera.position.set(0, 0, 8);
-  scene.add(new THREE.AmbientLight(0xffffff, 1.8));
-  const dir = new THREE.DirectionalLight(0xffffff, 0.8); dir.position.set(0, 10, 2); scene.add(dir);
-
-  const SUN = new THREE.Vector3(-0.62, 0.38, 0.69).normalize();   /* world-space sun: upper left, towards viewer */
-
-  /* ---------- textures ---------- */
-  const loader = new THREE.TextureLoader();
-  const tex = url => new Promise((res, rej) => loader.load(url, t => { t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); res(t); }, undefined, rej));
-  const [tDay, tNight, tOcean, tNormal, tClouds] = await Promise.all(
-    ['day', 'night', 'ocean', 'normal', 'clouds'].map(n => tex(`img/earth/${n}.webp`)));
-  tClouds.wrapS = THREE.RepeatWrapping;
-
-  /* ---------- rig: position/scale follow scroll; tilt holds the axis; spin turns the globe ---------- */
-  const R = CONFIG.planetRadius;
-  const rig = new THREE.Group(); scene.add(rig);
-  const tilt = new THREE.Group(); tilt.rotation.z = CONFIG.tilt; rig.add(tilt);
-  const spin = new THREE.Group(); tilt.add(spin);
-
-  const common = { uSun: { value: SUN }, uTime: { value: 0 } };
-
-  /* planet */
-  const planetMat = new THREE.ShaderMaterial({
-    uniforms: {
-      ...common,
-      uDay: { value: tDay }, uNight: { value: tNight }, uOcean: { value: tOcean }, uNormal: { value: tNormal },
-      uRim: { value: hexToVec3(CONFIG.rimColor) }, uRimPower: { value: CONFIG.rimPower },
-      uNightLights: { value: CONFIG.nightLights }, uTerrainDepth: { value: CONFIG.terrainDepth }, uTerrainShade: { value: CONFIG.terrainShade },
-      uGlint: { value: CONFIG.oceanGlint }, uDeep: { value: CONFIG.oceanDeep },
-      uFlow: { value: CONFIG.oceanFlow }, uFlowSpeed: { value: CONFIG.oceanFlowSpeed }, uFlowScale: { value: CONFIG.oceanFlowScale }
-    },
-    vertexShader: /* glsl */`
-      varying vec2 vUv; varying vec3 vN; varying vec3 vW; varying vec3 vObj;
-      void main(){
-        vUv = uv; vObj = normalize(position);
-        vec4 w = modelMatrix * vec4(position, 1.0);
-        vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal);
-        gl_Position = projectionMatrix * viewMatrix * w;
-      }`,
-    fragmentShader: /* glsl */`
-      uniform sampler2D uDay, uNight, uOcean, uNormal;
-      uniform vec3 uSun, uRim; uniform float uTime, uRimPower, uNightLights, uTerrainDepth, uTerrainShade, uGlint, uDeep, uFlow, uFlowSpeed, uFlowScale;
-      varying vec2 vUv; varying vec3 vN; varying vec3 vW; varying vec3 vObj;
-      ${NOISE}
-      void main(){
-        vec3 N = normalize(vN);
-        vec3 V = normalize(cameraPosition - vW);
-        vec3 day = pow(texture2D(uDay, vUv).rgb, vec3(2.2));
-        vec3 night = pow(texture2D(uNight, vUv).rgb, vec3(2.2));
-        float ocean = smoothstep(0.35, 0.75, texture2D(uOcean, vUv).r);
-
-        /* terrain relief from the normal map, on land only */
-        vec3 T = normalize(cross(vec3(0.0, 1.0, 0.0), N) + 1e-4);
-        vec3 B = cross(N, T);
-        vec3 nm = texture2D(uNormal, vUv).xyz * 2.0 - 1.0;
-        nm.xy *= uTerrainDepth * (1.0 - ocean);
-        vec3 Nt = normalize(T * nm.x + B * nm.y + N * nm.z);
-
-        float ndl = dot(N, uSun);
-        float lit = smoothstep(-0.12, 0.28, ndl);
-        float diff = pow(max(dot(Nt, uSun), 0.0), 1.0 / uTerrainShade);
-
-        /* ocean: deepen, let slow currents move through it */
-        float flow = snoise(vObj * uFlowScale + vec3(0.0, uTime * uFlowSpeed * 0.05, uTime * uFlowSpeed * 0.03));
-        flow = flow * 0.5 + 0.5;
-        vec3 deep = vec3(0.004, 0.018, 0.06);
-        vec3 water = mix(day, deep, uDeep + 0.5) * (1.0 + (flow - 0.5) * 0.06 * uFlow);
-        vec3 albedo = mix(day * 1.05, water, ocean);
-
-        vec3 col = albedo * (0.035 + diff * 1.05);
-
-        /* sun glint on water */
-        vec3 H = normalize(uSun + V);
-        float spec = pow(max(dot(N, H), 0.0), 70.0) * (0.7 + 0.6 * flow);
-        col += vec3(1.0, 0.93, 0.8) * spec * uGlint * ocean * lit * 2.2;
-
-        /* night side: city lights */
-        float dark = 1.0 - smoothstep(-0.2, 0.12, ndl);
-        col += night * vec3(1.0, 0.78, 0.48) * uNightLights * 0.16 * dark * (1.0 - ocean * 0.9);
-
-        /* rim light, warmer on the sun side */
-        float fres = pow(1.0 - max(dot(N, V), 0.0), uRimPower);
-        col += uRim * fres * (0.18 + 0.9 * smoothstep(-0.4, 0.6, ndl)) * 0.9;
-
-        gl_FragColor = vec4(col, 1.0);
-      }`
-  });
-  const planet = new THREE.Mesh(new THREE.SphereGeometry(R, 128, 96), planetMat);
-  spin.add(planet);
-
-  /* clouds: three shells sharing one density map, broken up differently */
-  const clouds = [1, 2, 3].map((n, i) => {
-    const m = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false,
-      uniforms: { ...common, uMap: { value: tClouds }, uOpacity: { value: CONFIG[`cloud${n}Opacity`] }, uLayer: { value: i } },
-      vertexShader: /* glsl */`
-        varying vec2 vUv; varying vec3 vN; varying vec3 vW; varying vec3 vObj;
-        void main(){
-          vUv = uv; vObj = normalize(position);
-          vec4 w = modelMatrix * vec4(position, 1.0);
-          vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal);
-          gl_Position = projectionMatrix * viewMatrix * w;
-        }`,
-      fragmentShader: /* glsl */`
-        uniform sampler2D uMap; uniform vec3 uSun; uniform float uOpacity, uLayer, uTime;
-        varying vec2 vUv; varying vec3 vN; varying vec3 vW; varying vec3 vObj;
-        ${NOISE}
-        void main(){
-          vec3 N = normalize(vN); vec3 V = normalize(cameraPosition - vW);
-          vec2 uv = vUv + vec2(uLayer * 0.31, uLayer * -0.04);
-          float a = texture2D(uMap, uv).r;
-          if (uLayer > 0.5) {
-            float br = snoise(vObj * (2.2 + uLayer) + vec3(uLayer * 7.0, uTime * 0.01, 0.0)) * 0.5 + 0.5;
-            a *= smoothstep(0.35, 0.8, br);
-            a = pow(a, 1.0 + uLayer * 0.35);
-          }
-          float ndl = dot(N, uSun);
-          float lit = smoothstep(-0.15, 0.45, ndl);
-          float ndv = max(dot(N, V), 0.0);
-          float edge = uLayer > 0.5 ? smoothstep(0.0, 0.45, ndv) : smoothstep(0.0, 0.12, ndv);
-          vec3 col = mix(vec3(0.015, 0.025, 0.06), vec3(1.0, 0.99, 0.96), lit);
-          gl_FragColor = vec4(col, a * uOpacity * (0.12 + 0.88 * lit) * edge);
-        }`
-    });
-    const mesh = new THREE.Mesh(new THREE.SphereGeometry(R * CONFIG[`cloud${n}Height`], 96, 64), m);
-    mesh.renderOrder = 2 + i;
-    mesh.userData.spin = CONFIG[`cloud${n}Spin`];
-    spin.add(mesh);
-    return mesh;
-  });
-
-  /* halo: back-faced shell, brighter on the sun side */
-  const halo = new THREE.Mesh(new THREE.SphereGeometry(R * 1.16, 96, 64), new THREE.ShaderMaterial({
-    side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { ...common, uGlow: { value: hexToVec3(CONFIG.glowColor) }, uIntensity: { value: CONFIG.glowIntensity } },
-    vertexShader: /* glsl */`
-      varying vec3 vVN; varying vec3 vWN;
-      void main(){
-        vVN = normalize(normalMatrix * normal);
-        vWN = normalize(mat3(modelMatrix) * normal);
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }`,
-    fragmentShader: /* glsl */`
-      uniform vec3 uGlow, uSun; uniform float uIntensity;
-      varying vec3 vVN; varying vec3 vWN;
-      void main(){
-        float i = pow(max(0.0, 0.7 - vVN.z), 4.0);
-        float side = mix(0.35, 1.0, smoothstep(-0.4, 0.6, dot(normalize(vWN), uSun)));
-        gl_FragColor = vec4(uGlow * i * uIntensity * 0.22 * side, 1.0);
-      }`
-  }));
-  halo.renderOrder = 1;
-  rig.add(halo);
-
-  /* radar pings on land, sampled from the ocean mask */
-  const pings = await (async () => {
-    const img = tOcean.image, W = 256, H = 128;
-    const c = document.createElement('canvas'); c.width = W; c.height = H;
-    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, W, H);
-    const px = g.getImageData(0, 0, W, H).data;
-    const pos = [], phase = [];
-    let seed = 1634; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    for (let tries = 0; pos.length / 3 < CONFIG.markerCount && tries < 20000; tries++) {
-      const x = Math.floor(rnd() * W), y = Math.floor(H * 0.16 + rnd() * H * 0.62);
-      if (px[(y * W + x) * 4] > 90) continue;                         /* ocean */
-      const phi = (x + 0.5) / W * Math.PI * 2, theta = (y + 0.5) / H * Math.PI, r = R * 1.006;
-      pos.push(-r * Math.cos(phi) * Math.sin(theta), r * Math.cos(theta), r * Math.sin(phi) * Math.sin(theta));
-      phase.push(rnd());
+  const GLASSFS = `
+  precision highp float;
+  uniform sampler2D uTex; uniform vec2 uRes; uniform float uDpr; uniform int uCount;
+  uniform vec4 uRect[${MAX}]; uniform vec4 uParam[${MAX}];
+  float sdRound(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
+  void main(){
+    vec2 frag = gl_FragCoord.xy;
+    vec2 css = vec2(frag.x, uRes.y - frag.y) / uDpr;
+    vec2 disp = vec2(0.0);
+    float tint = 1.0, light = 0.0, inside = 0.0, rimZone = 0.0;
+    for (int i = 0; i < ${MAX}; i++) {
+      if (i >= uCount) break;
+      vec4 R = uRect[i]; vec4 P = uParam[i];
+      vec2 lp = css - R.xy;
+      float r = min(P.x, min(R.z, R.w));
+      float d = sdRound(lp, R.zw, r);
+      if (d > 1.0) continue;
+      float a = P.y;
+      float bevel = min(P.w, min(R.z, R.w) * 0.9);
+      float depth = clamp(-d / bevel, 0.0, 1.0);
+      /* outward normal of the rounded box, by finite differences */
+      vec2 e = vec2(0.75, 0.0);
+      vec2 n = normalize(vec2(sdRound(lp + e.xy, R.zw, r) - sdRound(lp - e.xy, R.zw, r),
+                              sdRound(lp + e.yx, R.zw, r) - sdRound(lp - e.yx, R.zw, r)) + 1e-5);
+      float lens = pow(1.0 - depth, 1.6);
+      float cover = smoothstep(1.0, -1.0, d) * a;
+      disp += -n * lens * bevel * 2.1 * cover;            /* the rim pulls the liquid in from outside */
+      disp += (R.xy - css) * 0.045 * depth * cover;        /* the body magnifies a little */
+      tint *= mix(1.0, P.z, cover);
+      light += pow(1.0 - depth, 5.0) * (0.35 + 0.65 * max(dot(n, normalize(vec2(-0.55, -0.85))), 0.0)) * cover;
+      inside = max(inside, cover);
+      rimZone = max(rimZone, (1.0 - smoothstep(0.0, 0.85, depth)) * cover);
     }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    geo.setAttribute('aPhase', new THREE.Float32BufferAttribute(phase, 1));
-    const pts = new THREE.Points(geo, new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      uniforms: { ...common, uColor: { value: hexToVec3(CONFIG.markerColor) }, uSize: { value: CONFIG.markerSize }, uPR: { value: 1 }, uScale: { value: 1 }, uSpeed: { value: CONFIG.markerSpeed } },
-      vertexShader: /* glsl */`
-        attribute float aPhase; uniform float uSize, uPR, uScale; varying float vPhase; varying float vFace;
-        void main(){
-          vPhase = aPhase;
-          vec4 w = modelMatrix * vec4(position, 1.0);
-          vec3 n = normalize(mat3(modelMatrix) * position);
-          vFace = dot(n, normalize(cameraPosition - w.xyz));
-          vec4 mv = viewMatrix * w;
-          gl_PointSize = uSize * uPR * uScale * (8.0 / -mv.z);
-          gl_Position = projectionMatrix * mv;
-        }`,
-      fragmentShader: /* glsl */`
-        uniform vec3 uColor; uniform float uTime, uSpeed; varying float vPhase; varying float vFace;
-        void main(){
-          float r = length(gl_PointCoord - 0.5) * 2.0;
-          float t = fract(uTime * uSpeed * 0.35 + vPhase);
-          float ring = smoothstep(0.1, 0.0, abs(r - t)) * (1.0 - t);
-          float core = smoothstep(0.24, 0.05, r);
-          float a = (ring * 0.85 + core) * smoothstep(0.05, 0.35, vFace);
-          if (a < 0.003) discard;
-          gl_FragColor = vec4(uColor * 1.6, a);
-        }`
-    }));
-    pts.renderOrder = 6;
-    spin.add(pts);
-    return pts;
-  })();
-
-  /* motes: soft specks drifting in a shell around the planet */
-  const motes = (() => {
-    const n = small() ? Math.round(CONFIG.atmoCount * 0.55) : CONFIG.atmoCount;
-    const pos = new Float32Array(n * 3), ph = new Float32Array(n);
-    let seed = 29; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    for (let i = 0; i < n; i++) {
-      const u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, s = Math.sqrt(1 - u * u), r = R * (1.12 + rnd() * 0.7);
-      pos.set([s * Math.cos(a) * r, u * r, s * Math.sin(a) * r], i * 3); ph[i] = rnd();
+    vec2 px = disp * uDpr;
+    vec2 base = frag / uRes;
+    vec2 off = vec2(px.x, -px.y) / uRes;
+    vec3 c;
+    if (inside > 0.0) {
+      /* dispersion: each channel bends by a slightly different amount */
+      c.r = texture2D(uTex, base + off * 0.84).r;
+      c.g = texture2D(uTex, base + off * 1.0).g;
+      c.b = texture2D(uTex, base + off * 1.2).b;
+      /* the rim stays clear and bright, the body is tinted so text on it reads */
+      c *= mix(tint, 1.15, rimZone);
+      c += vec3(0.85, 1.0, 0.9) * min(light, 1.0) * 0.6;
+    } else {
+      c = texture2D(uTex, base).rgb;
     }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute('aPhase', new THREE.BufferAttribute(ph, 1));
-    const pts = new THREE.Points(geo, new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      uniforms: { ...common, uColor: { value: hexToVec3(CONFIG.atmoColor) }, uSize: { value: CONFIG.atmoSize }, uPR: { value: 1 }, uScale: { value: 1 } },
-      vertexShader: /* glsl */`
-        attribute float aPhase; uniform float uSize, uPR, uScale, uTime; varying float vA;
-        void main(){
-          vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          vA = 0.5 + 0.5 * sin(uTime * 0.6 + aPhase * 40.0);
-          gl_PointSize = uSize * uPR * uScale * (0.35 + aPhase * 0.65) * (8.0 / -mv.z);
-          gl_Position = projectionMatrix * mv;
-        }`,
-      fragmentShader: /* glsl */`
-        uniform vec3 uColor; varying float vA;
-        void main(){
-          float r = length(gl_PointCoord - 0.5) * 2.0;
-          float a = pow(max(1.0 - r, 0.0), 2.2) * 0.16 * (0.35 + 0.65 * vA);
-          if (a < 0.002) discard;
-          gl_FragColor = vec4(uColor, a);
-        }`
-    }));
-    pts.renderOrder = 7;
-    rig.add(pts);
-    return pts;
-  })();
+    c += (fract(sin(dot(frag, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;
+    gl_FragColor = vec4(c, 1.0);
+  }`;
 
-  /* stars: far shell, never moves with the planet */
-  const stars = (() => {
-    const n = small() ? Math.round(CONFIG.starCount * 0.6) : CONFIG.starCount;
-    const pos = new Float32Array(n * 3), ph = new Float32Array(n), sz = new Float32Array(n);
-    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    for (let i = 0; i < n; i++) {
-      const u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, s = Math.sqrt(1 - u * u), r = 70 + rnd() * 60;
-      pos.set([s * Math.cos(a) * r, u * r, s * Math.sin(a) * r], i * 3); ph[i] = rnd(); sz[i] = 0.4 + Math.pow(rnd(), 3) * 1.6;
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute('aPhase', new THREE.BufferAttribute(ph, 1));
-    geo.setAttribute('aSize', new THREE.BufferAttribute(sz, 1));
-    const pts = new THREE.Points(geo, new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      uniforms: { ...common, uColor: { value: hexToVec3(CONFIG.starColor) }, uSize: { value: CONFIG.starSize }, uPR: { value: 1 }, uFlicker: { value: CONFIG.starFlicker } },
-      vertexShader: /* glsl */`
-        attribute float aPhase; attribute float aSize; uniform float uSize, uPR, uTime, uFlicker; varying float vA;
-        void main(){
-          vA = mix(1.0, 0.45 + 0.55 * sin(uTime * (0.8 + aPhase * 2.0) + aPhase * 60.0), uFlicker * 0.7) * min(aSize, 1.0);
-          gl_PointSize = uSize * aSize * uPR;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }`,
-      fragmentShader: /* glsl */`
-        uniform vec3 uColor; varying float vA;
-        void main(){
-          float r = length(gl_PointCoord - 0.5) * 2.0;
-          float a = smoothstep(1.0, 0.0, r) * vA;
-          gl_FragColor = vec4(uColor, a);
-        }`
-    }));
-    pts.renderOrder = 0;
-    scene.add(pts);
-    return pts;
-  })();
-
-  /* ---------- post: bloom, then corner flames + vignette + sRGB ---------- */
-  /* half-float targets: in 8 bits the dark linear values band into steps once gamma lifts them */
-  const rt = new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.HalfFloatType });
-  const composer = new EffectComposer(renderer, rt);
-  composer.setPixelRatio(dpr());
-  composer.setSize(innerWidth, innerHeight);
-  composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.5, 0.6, 0);
-  bloom.strength = 0.32;
-  [bloom.renderTargetBright, ...bloom.renderTargetsHorizontal, ...bloom.renderTargetsVertical].forEach(t => t.texture.type = THREE.HalfFloatType);
-  composer.addPass(bloom);
-  const FinalPass = new ShaderPass({
-    uniforms: {
-      tDiffuse: { value: null }, uTime: { value: 0 }, uRes: { value: new THREE.Vector2(innerWidth, innerHeight) },
-      uFlameA: { value: hexToVec3(CONFIG.flameColor) }, uFlameB: { value: hexToVec3(CONFIG.flameColor2) }, uFlameAmt: { value: CONFIG.flameAmt }
-    },
-    vertexShader: /* glsl */`varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: /* glsl */`
-      uniform sampler2D tDiffuse; uniform float uTime, uFlameAmt; uniform vec2 uRes; uniform vec3 uFlameA, uFlameB;
-      varying vec2 vUv;
-      ${NOISE}
-      void main(){
-        vec3 c = texture2D(tDiffuse, vUv).rgb;
-        vec2 asp = vec2(uRes.x / uRes.y, 1.0);
-        vec2 p = vUv * asp;
-        float n1 = snoise(vec3(p * 1.6, uTime * 0.07)) * 0.5 + 0.5;
-        float n2 = snoise(vec3(p * 3.1 + 11.0, uTime * 0.11)) * 0.5 + 0.5;
-        float flick = 0.55 + 0.7 * mix(n1, n2, 0.35);
-        float bl = 1.0 - smoothstep(0.0, 1.05, length((vUv - vec2(0.0, 0.0)) * asp));
-        float tr = 1.0 - smoothstep(0.0, 1.05, length((vUv - vec2(1.0, 1.0)) * asp));
-        vec3 flame = (uFlameA * pow(bl, 2.0) * 1.4 + mix(uFlameA, uFlameB, 0.35) * pow(tr, 2.2)) * flick;
-        c += flame * uFlameAmt;
-        float vig = smoothstep(1.25, 0.35, length(vUv - 0.5) * 1.35);
-        c *= mix(0.72, 1.0, vig);
-        c = pow(max(c, 0.0), vec3(1.0 / 2.2));
-        c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;
-        gl_FragColor = vec4(c, 1.0);
-      }`
-  });
-  composer.addPass(FinalPass);
-
-  /* ---------- scroll keyframes ----------
-     x in half-widths, y in half-heights, s = planet radius in half-heights. */
-  const KEYS = [
-    { el: null,        x: 0,     y: -1.62, s: 1.25 },
-    { el: '#services', x: 0.6,   y: -0.42, s: 0.56 },
-    { el: '#works',    x: 0.46,  y: -0.08, s: 0.52 },
-    { el: '#process',  x: -0.5,  y: -0.4,  s: 0.5 },
-    { el: '#faq',      x: 0.46,  y: 0.06,  s: 0.5 },
-    { el: '#contact',  x: 0,     y: 0.18,  s: 0.56 },
-    { el: 'END',       x: 0,     y: 0.5,   s: 0.4 }
-  ];
-  let stops = [], maxScroll = 1;
-  function measure() {
-    maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    stops = KEYS.map(k => {
-      const at = k.el === 'END' ? maxScroll : k.el ? document.querySelector(k.el).getBoundingClientRect().top + scrollY - innerHeight * 0.25 : 0;
-      /* phones: one text column, so park the planet half off the side instead of under the copy */
-      const x = innerWidth / innerHeight < 0.9 && k.el && k.x ? Math.sign(k.x) * 1.5 : k.x;
-      return { ...k, x, at: Math.min(Math.max(at, 0), maxScroll) };
-    });
+  function prog(fs) {
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    const p = gl.createProgram();
+    gl.attachShader(p, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
+    gl.bindAttribLocation(p, 0, 'aPos'); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (let i = 0; i < n; i++) { const name = gl.getActiveUniform(p, i).name.replace(/\[0\]$/, ''); u[name] = gl.getUniformLocation(p, name); }
+    return { p, u };
   }
-  const ease = t => t * t * (3 - 2 * t);
-  function sample(y) {
-    if (y <= stops[0].at) return stops[0];
-    for (let i = 1; i < stops.length; i++) {
-      const a = stops[i - 1], b = stops[i];
-      if (y <= b.at) {
-        const u = ease((y - a.at) / Math.max(1, b.at - a.at));
-        return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, s: a.s + (b.s - a.s) * u };
-      }
-    }
-    return stops[stops.length - 1];
-  }
+  const liquid = prog(LIQUID), glass = prog(GLASSFS);
 
-  const HH = 8 * Math.tan(THREE.MathUtils.degToRad(20));   /* half-height of the view at z = 0 */
-  const cur = { x: 0, y: -1.62, s: 1.25, rot: 0 };
-  let first = true;
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
+  const tex = gl.createTexture(), fbo = gl.createFramebuffer();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]
+    .forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
+
+  let W = 0, H = 0, w2 = 0, h2 = 0, dpr = 1;
   function resize() {
-    const w = innerWidth, h = innerHeight;
-    camera.aspect = w / h; camera.updateProjectionMatrix();
-    renderer.setPixelRatio(dpr()); renderer.setSize(w, h, false);
-    composer.setPixelRatio(dpr()); composer.setSize(w, h);
-    FinalPass.uniforms.uRes.value.set(w, h);
-    const pr = renderer.getPixelRatio();
-    [pings, motes, stars].forEach(p => p.material.uniforms.uPR.value = pr);
-    measure();
+    const small = Math.min(innerWidth, innerHeight) < 700;
+    dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75);
+    W = Math.round(innerWidth * dpr); H = Math.round(innerHeight * dpr);
+    canvas.width = W; canvas.height = H;
+    const ls = small ? 0.5 : 0.62;                /* the liquid is soft; half resolution is plenty */
+    w2 = Math.max(2, Math.round(W * ls)); h2 = Math.max(2, Math.round(H * ls));
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w2, h2, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    radii = new WeakMap();
   }
+
+  /* glass elements: rect, corner radius and how much they darken what is behind */
+  let radii = new WeakMap();
+  const rects = new Float32Array(MAX * 4), params = new Float32Array(MAX * 4);
+  function collect() {
+    let n = 0;
+    const vh = innerHeight, vw = innerWidth;
+    for (const el of document.querySelectorAll(GLASS)) {
+      if (n >= MAX) break;
+      const b = el.getBoundingClientRect();
+      if (b.bottom < -40 || b.top > vh + 40 || b.width < 4 || b.right < 0 || b.left > vw) continue;
+      const host = el.closest('[data-reveal]');
+      let a = 1;
+      if (host) { a = parseFloat(getComputedStyle(host).opacity); if (!(a > 0.01)) continue; }
+      if (getComputedStyle(el).visibility === 'hidden' || el.offsetParent === null) continue;
+      let r = radii.get(el);
+      if (r === undefined) { r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0; radii.set(el, r); }
+      const big = b.width * b.height > 40000;
+      rects.set([b.left + b.width / 2, b.top + b.height / 2, b.width / 2, b.height / 2], n * 4);
+      params.set([Math.min(r, b.height / 2, b.width / 2), a, big ? 0.4 : 0.6, big ? 30 : 15], n * 4);
+      n++;
+    }
+    return n;
+  }
+
+  root.classList.add('gl');
+  window.__bgLoop = true;
   addEventListener('resize', resize);
-  new ResizeObserver(measure).observe(document.querySelector('.page'));
   resize();
 
-  /* ---------- loop ---------- */
-  const clock = new THREE.Clock();
-  let t = 0, running = true;
-  document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { clock.getDelta(); requestAnimationFrame(frame); } });
+  let t = 0, last = performance.now(), visible = true;
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) { last = performance.now(); requestAnimationFrame(frame); } });
 
-  function frame() {
-    if (!running) return;
-    const dt = Math.min(clock.getDelta(), 0.05);
+  function frame(now) {
+    if (!visible) return;
+    const dt = Math.min((now - last) / 1000, 0.05); last = now;
     if (!calm) t += dt;
-    const aspect = innerWidth / innerHeight;
-    const narrow = Math.min(1, Math.max(0.55, aspect));       /* phones: smaller planet so the swing reads */
-    const k = sample(scrollY);
-    const target = { x: k.x, y: k.y, s: k.s * (k === stops[0] || scrollY <= 0 ? Math.min(1, Math.max(0.82, aspect * 0.9 + 0.3)) : narrow) };
-    const prog = scrollY / maxScroll;
-    const damp = first || calm ? 1 : 1 - Math.exp(-dt * 6);
-    cur.x += (target.x - cur.x) * damp; cur.y += (target.y - cur.y) * damp; cur.s += (target.s - cur.s) * damp;
-    cur.rot += (prog * 2.4 - cur.rot) * damp;
-    first = false;
+    window.__lenis?.raf(now);                     /* scroll first, so glass and DOM agree this frame */
 
-    const hw = HH * aspect;
-    rig.position.set(cur.x * hw, cur.y * HH, 0);
-    const scale = cur.s * HH / R;
-    rig.scale.setScalar(scale);
-    spin.rotation.y = CONFIG.initRotation + t * (CONFIG.spin + CONFIG.autoRotate) + cur.rot;
-    clouds.forEach(c => c.rotation.y = t * c.userData.spin * 0.25);
-    motes.rotation.y = t * CONFIG.atmoSpeed * 0.02;
-    stars.rotation.y = prog * 0.35 + t * 0.002;
-    stars.rotation.x = prog * 0.12;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.viewport(0, 0, w2, h2);
+    gl.useProgram(liquid.p);
+    gl.uniform2f(liquid.u.uRes, w2, h2);
+    gl.uniform1f(liquid.u.uTime, t + 40.0);
+    gl.uniform1f(liquid.u.uScroll, scrollY / innerHeight * 0.35);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-    const ps = scale * Math.min(1.4, Math.max(0.6, innerHeight / 900));
-    pings.material.uniforms.uScale.value = ps;
-    motes.material.uniforms.uScale.value = ps;
-    common.uTime.value = t;
-    FinalPass.uniforms.uTime.value = t;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, W, H);
+    gl.useProgram(glass.p);
+    const n = collect();
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.uniform1i(glass.u.uTex, 0);
+    gl.uniform2f(glass.u.uRes, W, H);
+    gl.uniform1f(glass.u.uDpr, dpr);
+    gl.uniform1i(glass.u.uCount, n);
+    gl.uniform4fv(glass.u.uRect, rects);
+    gl.uniform4fv(glass.u.uParam, params);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-    composer.render();
-    if (!window.__planet) window.__planet = { ready: true };
+    if (!window.__liquid) window.__liquid = { ready: true };
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
