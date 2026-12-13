@@ -89,8 +89,11 @@ The same requestAnimationFrame drives Lenis first, so glass and DOM move in the 
 
 ## Motion
 
-- Lenis smooth scroll: duration 1.15, touchMultiplier 1.5. Its loop yields to the liquid loop while that runs.
-- `[data-reveal]` fades in and rises 26px over .7s, with stagger via `--rd`. Glass follows each element's reveal opacity.
+- Lenis smooth scroll on wheel only: lerp .11, wheelMultiplier .9, so a quick change of direction answers at once. Touch scrolling stays native. Its loop yields to the liquid loop while that runs.
+- `[data-reveal]` fades in over 1s and rises 18px over 1.2s on a soft ease-out, with the `--rd` stagger scaled by .7. It starts as soon as the element's top is 6% inside the screen. Glass follows each element's reveal opacity.
+- Cards keep their quick hover transition out of the way until the reveal is done (`.done`), otherwise it cuts the fade short.
+- On phones the page scrolls ahead of the canvas, so during a fast fling (over ~900px/s) the WebGL glass fades out and `html.fling` gives the panels a plain green tint. The glass returns once the page slows.
+- The satin drifts with scroll by .2 of a screen per screen, eased, so it never jumps.
 - `prefers-reduced-motion`: reveals are shown at once and the liquid is frozen. Glass still tracks scroll.
 - Without WebGL, `html.no-gl` hides the canvas, shows a still green radial ground and falls back to CSS blur glass.
 

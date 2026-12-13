@@ -38,7 +38,8 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 .lenis.lenis-stopped{overflow:hidden}
 /* staggered scroll-reveal */
-[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,.7,.2,1),transform .7s cubic-bezier(.22,.7,.2,1);transition-delay:var(--rd,0ms);will-change:opacity,transform}
+[data-reveal]{opacity:0;transform:translate3d(0,18px,0);transition:opacity 1s cubic-bezier(.3,.1,.25,1) calc(var(--rd,0ms)*.7),transform 1.2s cubic-bezier(.16,.7,.2,1) calc(var(--rd,0ms)*.7);will-change:opacity,transform}
+[data-reveal].done{will-change:auto}
 [data-reveal].in{opacity:1;transform:none}
 /* fixed WebGL planet behind everything, never grabs pointer/scroll */
 .liquid-canvas{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;display:block;z-index:0;pointer-events:none}
@@ -104,7 +105,9 @@ html.gl .mark-fallback{visibility:hidden}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 120% at 0% 0%, rgba(255,106,43,.08), transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
 .card:hover{transform:translateY(-4px);border-color:var(--line-strong);background:var(--glass-2)}
 .card:hover::before{opacity:1}
-.card[data-reveal]:not(.in){transform:translateY(26px)}
+/* the card's own hover transition would cut the reveal short, so it only takes over once the reveal is done */
+.card[data-reveal]:not(.done){transition:opacity 1s cubic-bezier(.3,.1,.25,1) calc(var(--rd,0ms)*.7),transform 1.2s cubic-bezier(.16,.7,.2,1) calc(var(--rd,0ms)*.7)}
+.card[data-reveal]:not(.in){transform:translate3d(0,18px,0)}
 .card-icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:var(--accent);background:rgba(255,106,43,.1);border:1px solid rgba(255,106,43,.18);margin-bottom:22px}
 .card-icon svg{width:22px;height:22px}
 .card-icon.num{font-weight:800;font-size:16px;letter-spacing:-.01em}
@@ -177,6 +180,7 @@ html.gl :is(.card,.dashboard,.faq-card,.cta-card,.stat,.footer,.btn-outline,.btn
   background:rgba(255,255,255,.018);backdrop-filter:none;-webkit-backdrop-filter:none;
   border-color:rgba(225,255,230,.2);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.25),0 28px 60px -30px rgba(0,0,0,.65)}
+html.gl.fling :is(.card,.dashboard,.faq-card,.cta-card,.stat,.footer){background:rgba(3,26,11,.62)}
 html.gl .card:hover{background:rgba(255,255,255,.04)}
 html.gl .cta-card{background:radial-gradient(120% 140% at 50% 0%, rgba(255,106,43,.08), transparent 55%)}
 html.gl .btn-outline:hover,html.gl .btn-ghost:hover{background:rgba(255,255,255,.08)}
@@ -623,7 +627,11 @@ function wireContacts() {
 /* staggered reveal */
 let revealed = false;
 const io = calm || !('IntersectionObserver' in window) ? null
-  : new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+  : new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target; el.classList.add('in'); io.unobserve(el);
+      setTimeout(() => el.classList.add('done'), 1300 + (parseFloat(el.style.getPropertyValue('--rd')) || 0) * 0.7);
+    }), { threshold: 0, rootMargin: '0px 0px -6% 0px' });
 function observeReveals() {
   $$('[data-reveal]:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 }
@@ -663,7 +671,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!calm) {
   try {
     const { default: Lenis } = await import('https://unpkg.com/lenis@1.3.23/dist/lenis.mjs');
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, touchMultiplier: 1.5 });
+    const lenis = new Lenis({ lerp: 0.11, smoothWheel: true, wheelMultiplier: 0.9 });
     window.__lenis = lenis;
     /* the liquid backdrop drives lenis from its own frame when it runs, so glass and DOM stay in step */
     const raf = t => { if (!window.__bgLoop) lenis.raf(t); requestAnimationFrame(raf); };
@@ -921,7 +929,7 @@ function start() {
   const spinState = { ry: -0.5, rx: 0.12, vy: 0, vx: 0, drag: null, lastTouch: -1e9 };
   if (stage) {
     stage.addEventListener('pointerdown', e => {
-      spinState.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), touch: e.pointerType !== 'mouse' };
+      spinState.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), touch: e.pointerType !== 'mouse', x0: e.clientX, y0: e.clientY, lock: null };
       try { stage.setPointerCapture(e.pointerId); } catch (_) {}
       hint && hint.classList.add('gone');
     });
@@ -929,6 +937,11 @@ function start() {
       const d = spinState.drag; if (!d || d.id !== e.pointerId) return;
       const now = performance.now(), dt = Math.max(1, now - d.t) / 1000;
       const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (d.touch && !d.lock) {
+        if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 8) return;
+        d.lock = Math.abs(e.clientX - d.x0) > Math.abs(e.clientY - d.y0) ? 'x' : 'y';
+      }
+      if (d.lock === 'y') return;
       spinState.ry += dx * 0.011; spinState.vy = dx * 0.011 / dt;
       if (!d.touch) { spinState.rx = Math.max(-1.2, Math.min(1.2, spinState.rx + dy * 0.008)); spinState.vx = dy * 0.008 / dt; }
       d.x = e.clientX; d.y = e.clientY; d.t = now; spinState.lastTouch = now;
@@ -1080,7 +1093,7 @@ function start() {
       if (r === undefined) { r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0; radii.set(el, r); }
       const big = b.width * b.height > 40000;
       rects.set([b.left - left + b.width / 2, b.top - top + b.height / 2, b.width / 2, b.height / 2], n * 4);
-      params.set([Math.min(r, b.height / 2, b.width / 2), a, big ? 0.4 : 0.6, big ? 30 : 15], n * 4);
+      params.set([Math.min(r, b.height / 2, b.width / 2), a * (1 - fling), big ? 0.4 : 0.6, big ? 30 : 15], n * 4);
       n++;
     }
     return n;
@@ -1092,6 +1105,17 @@ function start() {
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
   resize();
 
+  /* On phones the page scrolls on the compositor, a frame ahead of this canvas, so on a fast
+     fling the glass would trail its card. Past a speed it fades out and the cards keep a CSS tint. */
+  let fling = 0, lastY = scrollY, flingOn = false, bgScroll = scrollY / innerHeight;
+  const coarse = matchMedia('(pointer: coarse)');
+  function trackFling(dt) {
+    const v = Math.abs(scrollY - lastY) / Math.max(dt, 1 / 240); lastY = scrollY;
+    const want = coarse.matches ? Math.min(1, Math.max(0, (v - 900) / 1100)) : 0;
+    fling += (want - fling) * (1 - Math.exp(-dt * (want > fling ? 30 : 7)));
+    const on = fling > 0.25;
+    if (on !== flingOn) { flingOn = on; root.classList.toggle('fling', on); }
+  }
   let t = 0, last = performance.now(), visible = true;
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) { last = performance.now(); requestAnimationFrame(frame); } });
 
@@ -1100,13 +1124,15 @@ function start() {
     const dt = Math.min((now - last) / 1000, 0.05); last = now;
     if (!calm) t += dt;
     window.__lenis?.raf(now);                     /* scroll first, so glass and DOM agree this frame */
+    trackFling(dt);
+    bgScroll += (scrollY / innerHeight - bgScroll) * (1 - Math.exp(-dt * 6));
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
     gl.viewport(0, 0, w2, h2);
     gl.useProgram(liquid.p);
     gl.uniform2f(liquid.u.uRes, w2, h2);
     gl.uniform1f(liquid.u.uTime, t + 40.0);
-    gl.uniform1f(liquid.u.uScroll, scrollY / innerHeight * 0.35);
+    gl.uniform1f(liquid.u.uScroll, bgScroll * 0.2);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
