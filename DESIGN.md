@@ -183,7 +183,8 @@ Header, composer and panel are flat with a 1px `rgba(11,22,52,.14)` border.
 - **Link preview:** wide Arsen bubble, screenshot on top, then domain, title, type, description and an "Open site" link with an SVG arrow. Image zooms 2.5% on hover.
 - **Price list:** table inside a wide bubble; prices 800 weight, right aligned.
 - **Chips:** pill, Paper tint, hover inverts to Midnight/Peach; asked FAQ chips go to 50% with a strike-through.
-- **Typing indicator:** three 8px dots, shown only while a reply is being composed.
+- **Typing indicator:** the words "Arsen is typing…" as a wave of letters (40ms stagger), only while a reply is composed; replies land within 0.9s.
+- **Motion vocabulary** (all on `cubic-bezier(.16,1,.3,1)`): messages arrive with a short stagger; prices roll in as digit reels; FAQ questions fly from the chip into the chat; the send button goes arrow, spinner, check and bursts digits in the palette; the empty composer shakes with a decaying shake and says why; copy swaps its icon and label to "copied"; the language pill slides with a slight overshoot; work previews show a shimmer skeleton until loaded and tilt up to 7deg under a fine pointer.
 - **Composer:** white input with 23px radius and Tangerine focus border, a ghost round Telegram button and a Tangerine round send button with Midnight arrow (46px).
 - **Buttons:** primary Midnight/Peach pill 44px; ghost Paper-tint pill. Active state scales to 0.97.
 - **Focus:** 3px Tangerine outline, 3px offset, on every control.
@@ -200,6 +201,7 @@ Header, composer and panel are flat with a 1px `rgba(11,22,52,.14)` border.
 - **Don't** borrow another messenger's brand colour or logo.
 - **Don't** put Midnight bubbles without their tangerine edge: they vanish on the top of the field.
 - **Don't** add timestamps, read ticks or messages from clients: there are no real client messages to show.
-- **Don't** animate anything except a message arriving; respect `prefers-reduced-motion`.
+- **Don't** add motion that is not tied to a state change (arrival, send, copy, switch, load); every effect stops under `prefers-reduced-motion`.
+- **Don't** hide content waiting for an animation: text is visible by default, arrival plays just before a message scrolls in.
 - **Don't** bring back chrome lettering, ASCII ramps or the lime wallpaper.
 - **Don't** replace the Digits SVG pattern with a short CSS trick; it stays an SVG pattern (or a shader).

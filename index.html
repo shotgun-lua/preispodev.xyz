@@ -154,9 +154,22 @@ body::before{
 
 /* works: link previews */
 .work{padding:8px 8px 16px}
-.work .pv{display:block;border-radius:16px;overflow:hidden;background:var(--paper-2);aspect-ratio:16/10}
-.work .pv img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.work .pv:hover img{transform:scale(1.025)}
+.work .pv{
+  display:block;position:relative;isolation:isolate;border-radius:16px;overflow:hidden;aspect-ratio:16/10;
+  transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+}
+.work .pv:hover{box-shadow:0 18px 30px -18px rgba(0,0,0,.55)}
+/* skeleton until the screenshot arrives */
+.work .pv::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.6) 50%,rgba(255,255,255,0) 65%) 0 0/250% 100% no-repeat,var(--paper-2);
+  animation:shim 1.3s linear infinite;
+}
+.work .pv.ok::before{animation:none}
+.work .pv img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s var(--ease)}
+.work .pv.ok img{opacity:1}
+@keyframes shim{from{background-position:130% 0,0 0}to{background-position:-130% 0,0 0}}
 .work .meta{padding:12px 10px 0}
 .work .dom{font-size:13px;color:var(--muted)}
 .work h3{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:2px 0 4px}
@@ -201,10 +214,68 @@ body::before{
 .chip[aria-disabled=true]:hover{background:var(--paper-2);color:var(--ink);border-color:var(--line)}
 .faq-log{display:flex;flex-direction:column;gap:6px}
 .faq-log:not(:empty){margin-top:14px}
-.typing{display:inline-flex;gap:5px;padding:16px 18px}
-.typing i{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:dot 1s infinite ease-in-out}
-.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes dot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+/* "Arsen is typing": a wave of letters, no dots */
+.typing{display:inline-block;padding:12px 16px 13px;font-size:15px;font-weight:500;color:var(--muted)}
+.typing span{display:inline-block;animation:wave 1.1s ease-in-out infinite;animation-delay:calc(var(--k) * 40ms)}
+@keyframes wave{0%,100%{opacity:.3;transform:none}35%{opacity:1;transform:translateY(-2px)}}
+
+/* rolling price digits */
+.roll{display:inline-flex;white-space:pre}
+.rd{display:inline-block;height:1.2em;line-height:1.2em;overflow:hidden;vertical-align:top}
+.rs{display:flex;flex-direction:column;transition:transform 1.1s var(--ease) calc(var(--i) * 70ms)}
+.rolled .rs{transform:translateY(calc(var(--d) * -1.2em))}
+.mini dd,.ptab .pr{line-height:1.2em}
+.mini dt,.mini dd{display:flex;align-items:center;min-height:1.6em}
+.mini dd{justify-content:flex-end}
+.ptab td.pr{padding-top:calc(12px + .12em)}
+
+/* messages arrive as you scroll */
+/* content stays visible by default; the arrival plays just before a message scrolls in */
+.msg.arrive{animation:arrive .55s var(--ease) var(--dl,0ms) backwards;transform-origin:left bottom}
+.msg.me.arrive{animation-name:arrive-me;transform-origin:right bottom}
+@keyframes arrive{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@keyframes arrive-me{from{opacity:0;transform:translateX(16px) scale(.98)}}
+
+/* copy button: text and icon swap */
+.btn .ico{position:relative;width:18px;height:18px;flex:none}
+.btn .ico svg{position:absolute;inset:0;transition:opacity .2s,transform .35s var(--ease)}
+.btn .ico .i2{opacity:0;transform:scale(.3) rotate(-35deg)}
+.btn.done .ico .i1{opacity:0;transform:scale(.3)}
+.btn.done .ico .i2{opacity:1;transform:none}
+.btn.done{background:var(--ink);color:var(--peach);border-color:var(--ink)}
+
+/* send button: arrow -> spinner -> check */
+.cbtn{position:relative}
+.cbtn .st{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .2s,transform .35s var(--ease),filter .25s}
+.cbtn .st:not(.on){opacity:0;transform:scale(.4);filter:blur(4px)}
+.cbtn .spin svg{animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* empty message: decaying shake and the reason */
+.shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{0%,100%{transform:none}14%{transform:translateX(-9px)}28%{transform:translateX(8px)}42%{transform:translateX(-6px)}57%{transform:translateX(4px)}71%{transform:translateX(-2px)}85%{transform:translateX(1px)}}
+.composer .why{max-width:780px;margin:0 auto;padding-left:16px;font-size:13px;font-weight:600;color:var(--ink);max-height:0;opacity:0;overflow:hidden;transition:max-height .3s var(--ease),opacity .2s,margin .3s}
+.composer .why.show{max-height:3em;opacity:1;margin-top:6px}
+.composer .why.show + .hint,.composer:has(.why.show) .hint{display:none}
+.composer textarea.dissolve{animation:dissolve .32s ease-in forwards}
+@keyframes dissolve{from{color:var(--ink);text-shadow:0 0 0 rgba(11,22,52,0)}to{color:transparent;text-shadow:0 0 10px rgba(11,22,52,0)}}
+
+/* digits burst after sending */
+.burst{position:fixed;z-index:60;pointer-events:none;font-weight:800;font-size:16px;line-height:1;font-variant-numeric:tabular-nums}
+
+/* language switch: one sliding pill */
+.langs{position:relative}
+.lang-pill{position:absolute;top:3px;left:0;width:0;height:34px;border-radius:999px;background:var(--ink)}
+.langs.ready .lang-pill{transition:transform .5s cubic-bezier(.34,1.56,.64,1),width .35s var(--ease)}
+.langs.ready button[aria-pressed=true]{background:transparent}
+.langs button{position:relative;z-index:1}
+
+@media (prefers-reduced-motion:reduce){
+  .work .pv::before,.typing span,.cbtn .spin svg{animation:none}
+  .rs,.langs.ready .lang-pill{transition:none}
+  .msg.arrive{animation:none}
+  .shake,.composer textarea.dissolve{animation:none}
+}
 
 /* contact */
 .ct-h{font-size:clamp(1.7rem,5.4vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.02;margin-bottom:10px;text-wrap:balance}
@@ -359,7 +430,7 @@ body::before{
   <header class="hdr">
     <div class="ava" aria-hidden="true" data-me="initials"></div>
     <div class="who"><b data-me="name"></b><span class="status" data-u="status"></span></div>
-    <div class="langs" role="group" data-ta="langs.aria"><button type="button" data-lang="en">EN</button><button type="button" data-lang="uk">UA</button><button type="button" data-lang="ru">RU</button></div>
+    <div class="langs" role="group" data-ta="langs.aria"><span class="lang-pill" aria-hidden="true"></span><button type="button" data-lang="en">EN</button><button type="button" data-lang="uk">UA</button><button type="button" data-lang="ru">RU</button></div>
   </header>
   <nav class="jump" data-ta="nav.aria">
     <a href="#works" data-sec="works" data-t="nav.works"></a>
@@ -446,10 +517,10 @@ body::before{
         <p data-t="ct.text"></p>
         <a class="mail" data-me="mailLink" href="#"><span data-me="mail"></span></a>
         <div class="ct-row">
-          <button class="btn ghost" id="copyMail" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span data-t="ct.copy"></span></button>
+          <button class="btn ghost" id="copyMail" type="button"><span class="ico" aria-hidden="true"><svg class="i1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="i2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="lbl" data-t="ct.copy"></span></button>
           <a class="btn" data-me="tgLink" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.5M21 4l-3 16-9-6.5M21 4 9 13.5V19l3.2-3.1"/></svg><span data-u="tg"></span></a>
         </div>
-        <p class="note" id="copyNote" aria-live="polite"></p>
+        <p class="sr" id="copyNote" aria-live="polite"></p>
       </div>
       <div class="faq-log" id="sentLog" aria-live="polite"></div>
     </section>
@@ -461,9 +532,10 @@ body::before{
     <form id="composer">
       <label><span class="sr" data-u="composerLabel"></span><textarea id="task" rows="1" data-up="placeholder"></textarea></label>
       <a class="cbtn alt" data-me="tgLink" href="#" target="_blank" rel="noopener noreferrer" data-ua="tg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.5M21 4l-3 16-9-6.5M21 4 9 13.5V19l3.2-3.1"/></svg></a>
-      <button class="cbtn" type="submit" id="send" data-ua="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+      <button class="cbtn" type="submit" id="send" data-ua="send"><span class="st on" data-st="idle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><span class="st spin" data-st="busy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg></span><span class="st" data-st="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>
     </form>
     <p class="hint" data-u="hint"></p>
+    <p class="why" id="why" aria-live="assertive"></p>
   </div>
 </div>
 </div>
@@ -652,10 +724,42 @@ const WORK_ORDER = ["bsafe", "varka", "myata"];
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
 /* ================================================================ */
+/* Цифры цены катятся барабаном: настоящий текст для скринридеров, барабан только для глаз */
+function roll(text) {
+  let k = 0;
+  const reel = [...String(text)].map(ch => /\d/.test(ch)
+    ? `<span class="rd"><span class="rs" style="--d:${ch};--i:${k++}">${'0123456789'.split('').map(n => `<span>${n}</span>`).join('')}</span></span>`
+    : `<span>${esc(ch)}</span>`).join('');
+  return `<span class="sr">${esc(text)}</span><span class="roll" aria-hidden="true">${reel}</span>`;
+}
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const fine = matchMedia('(hover: hover) and (pointer: fine)');
+
+/* Переключатель языка: одна плашка ездит под кнопками */
+function placePill() {
+  const box = document.querySelector('.langs'), pill = box?.querySelector('.lang-pill'), on = box?.querySelector('[aria-pressed=true]');
+  if (!on || !pill) return;
+  pill.style.width = on.offsetWidth + 'px';
+  pill.style.transform = `translateX(${on.offsetLeft}px)`;
+}
+
+/* Превью работ: скелет до загрузки и лёгкий 3D-наклон за курсором */
+function bindPreviews() {
+  document.querySelectorAll('.work .pv').forEach(pv => {
+    const img = pv.querySelector('img');
+    const ok = () => pv.classList.add('ok');
+    if (img.complete && img.naturalWidth) ok(); else { img.addEventListener('load', ok, { once: true }); img.addEventListener('error', ok, { once: true }); }
+    if (!fine.matches || calm.matches) return;
+    pv.addEventListener('pointermove', e => {
+      const r = pv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      pv.style.setProperty('--ry', (x * 7).toFixed(2) + 'deg'); pv.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg'); pv.style.setProperty('--sc', '1.015');
+    });
+    pv.addEventListener('pointerleave', () => ['--rx', '--ry', '--sc'].forEach(v => pv.style.removeProperty(v)));
+  });
+}
 let LANG = "ru";
 
 function applyLang(lang) {
@@ -677,7 +781,7 @@ function applyLang(lang) {
   $$('[data-me=initials]').forEach(el => el.textContent = L.name.split(' ').map(w => w[0]).join(''));
   $('#heroName').innerHTML = L.name.split(' ').map(w => `<span>${esc(w)}</span>`).join(' ');
 
-  $('#mini').innerHTML = L.services.map(([n, , , p]) => `<dt>${esc(n)}</dt><dd>${esc(p)}</dd>`).join('');
+  $('#mini').innerHTML = L.services.map(([n, , , p]) => `<dt>${esc(n)}</dt><dd>${roll(p)}</dd>`).join('');
 
   $('#worksList').innerHTML = WORK_ORDER.map(k => {
     const [title, type, desc] = L.works[k], { url, img, dom } = LINKS[k];
@@ -694,11 +798,13 @@ function applyLang(lang) {
     </article>`; }).join('');
 
   $('#svcRows').innerHTML = L.services.map(([n, d, t, p]) =>
-    `<tr><td class="nm">${esc(n)}</td><td class="ds">${esc(d)}</td><td class="tm" data-l="${esc(L.term)}">${esc(t)}</td><td class="pr">${esc(p)}</td></tr>`).join('');
+    `<tr><td class="nm">${esc(n)}</td><td class="ds">${esc(d)}</td><td class="tm" data-l="${esc(L.term)}">${esc(t)}</td><td class="pr">${roll(p)}</td></tr>`).join('');
 
   $('#faqChips').innerHTML = L.faq.map(([q], i) => `<button class="chip" type="button" data-q="${i}">${esc(q)}</button>`).join('');
   $('#faqLog').innerHTML = '';
   $$('.langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
+  placePill();
+  bindPreviews();
   try { localStorage.setItem('pf-lang', LANG); } catch (e) {}
 }
 
@@ -715,7 +821,15 @@ let startLang = '';
 try { startLang = localStorage.getItem('pf-lang') || ''; } catch (e) {}
 if (!I18N[startLang]) { const nl = (navigator.language || '').toLowerCase(); startLang = nl.startsWith('uk') ? 'uk' : nl.startsWith('ru') ? 'ru' : nl ? 'en' : 'ru'; }
 applyLang(startLang);
-$$('.langs button').forEach(b => b.addEventListener('click', () => { applyLang(b.dataset.lang); markPicked(); }));
+function switchLang(lang) {
+  if (lang === LANG) return;
+  applyLang(lang);
+  if (!calm.matches) document.querySelector('.thread').animate([{ opacity: .35, filter: 'blur(3px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 320, easing: 'cubic-bezier(.16,1,.3,1)' });
+}
+$$('.langs button').forEach(b => b.addEventListener('click', () => { switchLang(b.dataset.lang); markPicked(); }));
+requestAnimationFrame(() => { placePill(); requestAnimationFrame(() => $('.langs').classList.add('ready')); });
+addEventListener('resize', placePill);
+document.fonts?.ready.then(placePill);
 
 /* Вопрос о языке — первым сообщением, раз за сессию, ничего не блокирует */
 const langQ = $('#langQ');
@@ -723,56 +837,125 @@ function markPicked() { try { sessionStorage.setItem('pf-picked', '1'); } catch 
 let picked = false;
 try { picked = !!sessionStorage.getItem('pf-picked'); } catch (e) {}
 if (!picked) langQ.hidden = false;
-langQ.addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return; applyLang(b.dataset.pick); markPicked(); });
+langQ.addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return; switchLang(b.dataset.pick); markPicked(); });
 
 /* Сообщения: пузырь, «печатает…», ответ */
 const wait = ms => new Promise(r => setTimeout(r, calm.matches ? 0 : ms));
-function bubble(log, html, me) {
+function bubble(log, html, me, pop = true) {
   const d = document.createElement('div');
-  d.className = 'msg pop' + (me ? ' me' : '');
+  d.className = 'msg' + (pop ? ' pop' : '') + (me ? ' me' : '');
   d.innerHTML = html; log.append(d); return d;
 }
 async function reply(log, text) {
-  const t = bubble(log, `<span class="typing" role="img" aria-label="${esc(UI[LANG].typing)}"><i></i><i></i><i></i></span>`);
+  const label = UI[LANG].typing;
+  const t = bubble(log, `<span class="typing" role="status" aria-label="${esc(label)}">${[...label + '…'].map((c, k) => `<span style="--k:${k}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}</span>`);
   t.style.padding = '0';
-  await wait(650 + Math.min(900, text.length * 6));
+  await wait(400 + Math.min(500, text.length * 4));   /* ответ быстрее 0,9 с — порог Доэрти */
   t.remove();
-  bubble(log, `<p>${esc(text)}</p>`);
+  return bubble(log, `<p>${esc(text)}</p>`);
 }
 function follow(el) { if (!calm.matches) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
 
-/* Частые вопросы: нажали — вопрос уходит в чат, Арсен печатает ответ */
+/* Сообщения появляются, когда до них доскроллили (лесенкой внутри реплики). Текст виден и без этого. */
+if (!calm.matches && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('arrive'); io.unobserve(en.target); } }), { rootMargin: '0px 0px 120px 0px' });
+  $$('.turn:not(.hero-turn):not(.lq)').forEach(turn => {
+    [...turn.querySelectorAll(':scope > .msg, :scope > #worksList > .msg')].forEach((m, i) => {
+      if (m.getBoundingClientRect().top < innerHeight + 120) return;
+      m.style.setProperty('--dl', Math.min(i, 4) * 90 + 'ms'); io.observe(m);
+    });
+  });
+}
+
+/* Цены докручиваются, когда видны */
+{
+  const boxes = [$('#mini'), $('.ptab')];
+  if (calm.matches || !('IntersectionObserver' in window)) boxes.forEach(b => b.classList.add('rolled'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { setTimeout(() => en.target.classList.add('rolled'), 250); io.unobserve(en.target); } }), { threshold: .5 });
+    boxes.forEach(b => io.observe(b));
+  }
+}
+
+/* Частые вопросы: вопрос перелетает из кнопки в чат, Арсен печатает ответ */
 $('#faqChips').addEventListener('click', async e => {
   const b = e.target.closest('[data-q]'); if (!b || b.getAttribute('aria-disabled') === 'true') return;
   b.setAttribute('aria-disabled', 'true');
   const [q, a] = I18N[LANG].faq[+b.dataset.q], log = $('#faqLog');
-  follow(bubble(log, `<p class="q">${esc(q)}</p>`, true));
-  await reply(log, a); follow(log.lastElementChild);
+  const from = b.getBoundingClientRect();
+  const qb = bubble(log, `<p class="q">${esc(q)}</p>`, true, false);
+  if (!calm.matches) {
+    const to = qb.getBoundingClientRect();
+    qb.animate([
+      { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`, transformOrigin: 'top left', opacity: .7 },
+      { transform: 'none', transformOrigin: 'top left', opacity: 1 }
+    ], { duration: 480, easing: 'cubic-bezier(.16,1,.3,1)' });
+  }
+  follow(qb);
+  follow(await reply(log, a));
 });
 
 /* Поле внизу: текст задачи уходит письмом */
-const task = $('#task');
+const task = $('#task'), send = $('#send'), why = $('#why');
 const grow = () => { task.style.height = 'auto'; task.style.height = Math.min(task.scrollHeight + 3, 160) + 'px'; };
-task.addEventListener('input', grow);
+const sendState = s => send.querySelectorAll('.st').forEach(x => x.classList.toggle('on', x.dataset.st === s));
+task.addEventListener('input', () => { grow(); why.classList.remove('show'); });
 task.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); $('#composer').requestSubmit(); } });
+
+function burst(el) {   /* цифры разлетаются из кнопки — финальный момент */
+  if (calm.matches) return;
+  const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const colors = ['#E76C28', '#EBAE7F', '#0B1634', '#1E3C6E', '#F0843F'];
+  for (let i = 0; i < 16; i++) {
+    const s = document.createElement('span');
+    s.className = 'burst'; s.textContent = Math.floor(Math.random() * 10);
+    s.style.left = cx + 'px'; s.style.top = cy + 'px'; s.style.color = colors[i % colors.length];
+    document.body.append(s);
+    const ang = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.3, dist = 50 + Math.random() * 70;
+    s.animate([
+      { transform: 'translate(-50%,-50%) scale(.4)', opacity: 1 },
+      { transform: `translate(calc(-50% + ${Math.cos(ang) * dist}px), calc(-50% + ${Math.sin(ang) * dist}px)) rotate(${(Math.random() - .5) * 120}deg) scale(1)`, opacity: 1, offset: .6 },
+      { transform: `translate(calc(-50% + ${Math.cos(ang) * dist * 1.15}px), calc(-50% + ${Math.sin(ang) * dist * 1.15 + 24}px)) rotate(${(Math.random() - .5) * 180}deg) scale(.8)`, opacity: 0 }
+    ], { duration: 800 + Math.random() * 300, easing: 'cubic-bezier(.16,1,.3,1)' }).onfinish = () => s.remove();
+  }
+}
+
+let sending = false;
 $('#composer').addEventListener('submit', async e => {
   e.preventDefault();
+  if (sending) return;
   const U = UI[LANG], text = task.value.trim(), log = $('#sentLog');
-  if (!text) { task.focus(); $('#contact').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); await reply(log, U.empty); return; }
+  if (!text) {                                   /* пусто: поле качает головой и объясняет почему */
+    why.textContent = U.empty; why.classList.add('show');
+    const box = task.parentElement; box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+    task.focus(); return;
+  }
+  sending = true; sendState('busy');
+  task.classList.add('dissolve');
+  await wait(350);
   location.href = `mailto:${ME.email}?subject=${encodeURIComponent(U.mailSubject)}&body=${encodeURIComponent(text)}`;
+  sendState('done'); burst(send);
+  task.value = ''; task.classList.remove('dissolve'); grow();
   $('#contact').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
   bubble(log, `<p class="q">${esc(text).replace(/\n/g, '<br>')}</p>`, true);
-  task.value = ''; grow();
-  await reply(log, U.sent.replace('{mail}', ME.email).replace('{tg}', ME.telegram ? '@' + ME.telegram : ''));
-  follow(log.lastElementChild);
+  follow(await reply(log, U.sent.replace('{mail}', ME.email).replace('{tg}', ME.telegram ? '@' + ME.telegram : '')));
+  setTimeout(() => { sendState('idle'); sending = false; }, 1200);
 });
 
-/* Скопировать почту */
+/* Скопировать почту: кнопка сама говорит «скопировано» */
 $('#copyMail').addEventListener('click', async () => {
-  const note = $('#copyNote');
-  try { await navigator.clipboard.writeText(ME.email); note.textContent = I18N[LANG].copied; }
-  catch (e) { note.textContent = ME.email; }
-  clearTimeout(note._t); note._t = setTimeout(() => note.textContent = '', 2600);
+  const btn = $('#copyMail'), lbl = btn.querySelector('.lbl'), note = $('#copyNote');
+  let ok = true;
+  try { await navigator.clipboard.writeText(ME.email); } catch (e) { ok = false; }
+  note.textContent = ok ? I18N[LANG].copied : ME.email;
+  if (!ok) return;
+  btn.classList.add('done'); lbl.textContent = I18N[LANG].copied;
+  if (!calm.matches) lbl.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.16,1,.3,1)' });
+  clearTimeout(btn._t);
+  btn._t = setTimeout(() => {
+    btn.classList.remove('done'); lbl.textContent = I18N[LANG].t['ct.copy']; note.textContent = '';
+    if (!calm.matches) lbl.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 200 });
+  }, 2200);
 });
 
 /* Где мы сейчас: подсветка раздела в навигации */
