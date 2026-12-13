@@ -60,7 +60,7 @@ layout:
 
 ## World
 
-A fixed full-viewport WebGL canvas (raw WebGL1, no libraries) is the backdrop. It draws in two passes.
+A fixed full-viewport WebGL canvas (raw WebGL1, no libraries) is the backdrop. It draws in three passes.
 
 **Pass 1: green satin**, at half resolution into a texture. It follows the background of the liquid-glass reference video:
 - Parallel diagonal folds, gently bent by slow simplex noise, with fold spacing that widens and narrows across the screen.
@@ -73,6 +73,12 @@ A fixed full-viewport WebGL canvas (raw WebGL1, no libraries) is the backdrop. I
 - Inside a rect the liquid stays sharp (no blur). The rim, a bevel of 30px on panels and 15px on small controls, pulls the liquid in along the edge normal and disperses it per channel (R .84, G 1, B 1.2).
 - The body magnifies a little and is tinted down (×.4 on panels, ×.6 on small controls) so text on it reads.
 - The top-left rim catches a highlight.
+
+**Pass 3: the mark.** The brand mark (a "P" of three shards, traced from the logo into `img/mark.svg`) is extruded to 3D and drawn into the hero's `#markStage` box, about half the screen.
+- Material: glowing orange that never goes dark, with a warm gold rim and a soft gloss. Mirror chrome was tried and dropped.
+- A pulsing orange halo behind it fades out before the box edges. Star glints flash on the shard corners and follow the rotation, and a warm light band sweeps across every few seconds.
+- Drag spins it with inertia (mouse turns both axes, touch only turns sideways so the page still scrolls). After 1.4s idle it auto-spins, except under reduced motion.
+- The same mark, as a flat gradient SVG, is the nav and footer brand and the favicon. Without WebGL the hero shows the SVG.
 
 The same requestAnimationFrame drives Lenis first, so glass and DOM move in the same frame. With WebGL on, `html.gl` strips the CSS fill and blur from glass elements and leaves only a hairline rim and inset highlights.
 

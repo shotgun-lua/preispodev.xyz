@@ -11,6 +11,7 @@
 <meta property="og:image" content="https://preispodev.xyz/og.jpg">
 <meta property="og:url" content="https://preispodev.xyz/">
 <link rel="canonical" href="https://preispodev.xyz/">
+<link rel="icon" type="image/svg+xml" href="img/mark.svg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#03140a">
@@ -63,10 +64,10 @@ html.lenis,html.lenis body{height:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ===== HERO ===== */
-.hero{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(90% 55% at 50% 42%, rgba(2,14,6,.55) 0%, rgba(2,14,6,.2) 50%, transparent 75%)}
+.hero{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(70% 60% at 30% 48%, rgba(2,14,6,.6) 0%, rgba(2,14,6,.2) 55%, transparent 78%)}
 .nav{position:relative;z-index:3;width:100%;max-width:var(--maxw);margin:0 auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:.16em}
-.brand-mark{color:var(--accent);font-size:14px;transform:translateY(-1px)}
+.brand-mark{display:block;width:20px;height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
 .nav-links{display:flex;gap:30px;font-size:14.5px;color:#dcebdf;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 14px rgba(0,12,4,.9)}
 .nav-links a{transition:color .2s}
 .nav-links a:hover{color:var(--ink)}
@@ -75,8 +76,18 @@ html.lenis,html.lenis body{height:auto}
 .langs button{font:inherit;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted-2);background:none;border:0;border-radius:999px;padding:6px 9px;cursor:pointer;transition:color .2s,background .2s}
 .langs button:hover{color:var(--ink)}
 .langs button[aria-pressed=true]{color:var(--accent-ink);background:var(--accent)}
-.hero-inner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;transform:translateY(-10vh)}
-.hero-title{font-size:clamp(34px,5.2vw,62px);font-weight:800;line-height:1.04;letter-spacing:-.03em;max-width:15ch;text-shadow:0 2px 50px rgba(0,0,0,.55)}
+.hero-inner{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(16px,3vw,40px);width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px;transform:translateY(-4vh)}
+.hero-copy{text-align:left}
+.hero-copy .hero-actions{justify-content:flex-start}
+.mark-wrap{display:flex;flex-direction:column;align-items:center}
+.mark-stage{position:relative;width:100%;height:min(80vh,760px);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.mark-stage:active{cursor:grabbing}
+.mark-fallback{position:absolute;inset:16%;width:68%;height:68%;object-fit:contain;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55));pointer-events:none}
+html.gl .mark-fallback{visibility:hidden}
+.mark-hint{margin-top:4px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#dcebdf;opacity:.8;transition:opacity .6s;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 14px rgba(0,12,4,.9)}
+.mark-hint.gone{opacity:0}
+.no-gl .mark-hint{display:none}
+.hero-title{font-size:clamp(34px,3.9vw,54px);font-weight:800;line-height:1.04;letter-spacing:-.03em;max-width:15ch;text-shadow:0 2px 50px rgba(0,0,0,.55)}
 .hero-title em{font-style:normal;background:linear-gradient(180deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-sub{margin-top:24px;max-width:560px;font-size:clamp(16px,2vw,19px);line-height:1.6;color:#e2f0e5;text-shadow:0 1px 2px rgba(0,0,0,.7),0 0 22px rgba(0,12,4,.9)}
 .hero-actions{margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
@@ -176,6 +187,13 @@ body{background:var(--bg)}
 
 /* ===== responsive ===== */
 @media (max-width:980px){
+  .hero-inner{grid-template-columns:1fr;gap:6px;transform:none;padding-top:4px;padding-bottom:24px}
+  .hero-copy{text-align:center;order:2}
+  .hero-copy .hero-actions{justify-content:center}
+  .hero-sub{margin-left:auto;margin-right:auto}
+  .mark-wrap{order:1}
+  .mark-stage{height:50vh;height:50svh;min-height:300px}
+  .mark-hint{display:none}
   .feature-grid{grid-template-columns:repeat(2,1fr)}
   .showcase-grid{grid-template-columns:1fr}
   .showcase-copy{text-align:center}
@@ -217,7 +235,7 @@ body{background:var(--bg)}
   <!-- SECTION 1 · HERO -->
   <header class="hero">
     <nav class="nav" data-ta="nav.aria">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">▲</span>PREISPODEV</a>
+      <a class="brand" href="#top"><img class="brand-mark" src="img/mark.svg" alt="" width="20" height="25">PREISPODEV</a>
       <div class="nav-links">
         <a href="#works" data-u="nav.works"></a>
         <a href="#services" data-u="nav.services"></a>
@@ -230,11 +248,17 @@ body{background:var(--bg)}
       </div>
     </nav>
     <div class="hero-inner">
-      <h1 class="hero-title" id="heroTitle" data-reveal style="--rd:60ms"></h1>
-      <p class="hero-sub" data-t="hero.intro" data-reveal style="--rd:180ms"></p>
-      <div class="hero-actions" data-reveal style="--rd:300ms">
-        <a class="btn btn-primary" href="#contact"><span data-t="hero.cta"></span><svg class="ico arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        <a class="btn btn-outline" href="#services" data-t="hero.price"></a>
+      <div class="hero-copy">
+        <h1 class="hero-title" id="heroTitle" data-reveal style="--rd:60ms"></h1>
+        <p class="hero-sub" data-t="hero.intro" data-reveal style="--rd:180ms"></p>
+        <div class="hero-actions" data-reveal style="--rd:300ms">
+          <a class="btn btn-primary" href="#contact"><span data-t="hero.cta"></span><svg class="ico arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a class="btn btn-outline" href="#services" data-t="hero.price"></a>
+        </div>
+      </div>
+      <div class="mark-wrap">
+        <div class="mark-stage" id="markStage" aria-hidden="true"><img class="mark-fallback" src="img/mark.svg" alt=""></div>
+        <p class="mark-hint" id="markHint" data-u="hero.spin" aria-hidden="true"></p>
       </div>
     </div>
     <div class="logos" data-reveal style="--rd:420ms">
@@ -323,7 +347,7 @@ body{background:var(--bg)}
 
     <footer class="footer">
       <div class="footer-brand">
-        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">▲</span>PREISPODEV</a>
+        <a class="brand" href="#top"><img class="brand-mark" src="img/mark.svg" alt="" width="20" height="25">PREISPODEV</a>
         <p data-u="ftr.tag"></p>
       </div>
       <div class="footer-cols">
@@ -470,7 +494,7 @@ const I18N = {
 const UI = {
   ru: {
     "nav.works": "Работы", "nav.services": "Услуги", "nav.process": "Как работаю", "nav.faq": "Вопросы", "nav.write": "Написать",
-    heroTitle: "Сайты под ключ<br>для <em>малого бизнеса</em>",
+    heroTitle: "Сайты под ключ<br>для <em>малого бизнеса</em>", "hero.spin": "Покрути знак",
     "logos.label": "Что делаю", logos: ["Лендинги", "Визитки", "Интернет-магазины", "Редизайн", "Figma", "HTML · CSS · JS"],
     "svc.title": "Сайт под ключ: дизайн, вёрстка и запуск",
     extra: [["Входит в любой проект", null], ["После запуска", "Остаюсь на связи и помогаю, если нужно что-то поменять."]],
@@ -481,7 +505,7 @@ const UI = {
   },
   uk: {
     "nav.works": "Роботи", "nav.services": "Послуги", "nav.process": "Як працюю", "nav.faq": "Питання", "nav.write": "Написати",
-    heroTitle: "Сайти під ключ<br>для <em>малого бізнесу</em>",
+    heroTitle: "Сайти під ключ<br>для <em>малого бізнесу</em>", "hero.spin": "Покрути знак",
     "logos.label": "Що роблю", logos: ["Лендинги", "Візитки", "Інтернет-магазини", "Редизайн", "Figma", "HTML · CSS · JS"],
     "svc.title": "Сайт під ключ: дизайн, верстка й запуск",
     extra: [["Входить у будь-який проєкт", null], ["Після запуску", "Залишаюся на зв'язку й допомагаю, якщо треба щось змінити."]],
@@ -492,7 +516,7 @@ const UI = {
   },
   en: {
     "nav.works": "Work", "nav.services": "Services", "nav.process": "How I work", "nav.faq": "FAQ", "nav.write": "Contact",
-    heroTitle: "Turnkey websites<br>for <em>small business</em>",
+    heroTitle: "Turnkey websites<br>for <em>small business</em>", "hero.spin": "Drag to spin",
     "logos.label": "What I build", logos: ["Landing pages", "Business-card sites", "Online stores", "Redesigns", "Figma", "HTML · CSS · JS"],
     "svc.title": "Turnkey websites: design, code and launch",
     extra: [["Included in every project", null], ["After launch", "I stay in touch and help if something needs changing."]],
@@ -667,7 +691,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MAX = 24;
 const GLASS = '.card,.dashboard,.faq-card,.cta-card,.stat,.footer,.btn-outline,.btn-ghost,.langs';
 
-const gl = canvas && (canvas.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: 'high-performance' }));
+const gl = canvas && (canvas.getContext('webgl', { antialias: true, alpha: false, premultipliedAlpha: false, powerPreference: 'high-performance' }));
 if (!gl) root.classList.add('no-gl');
 else {
   try { start(); } catch (e) { console.warn('liquid off:', e); root.classList.remove('gl'); root.classList.add('no-gl'); }
@@ -813,6 +837,205 @@ function start() {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
+  /* ---------- the mark: three extruded shards, orange, spun by hand ---------- */
+  const MARK = [{"v":[[-0.5114,1.0],[-0.2711,1.0],[-0.2711,-0.7825],[-0.401,-0.6526],[-0.8068,0.4675]],"t":[[4,0,1],[4,1,2],[2,3,4]]},{"v":[[-0.164,1.0],[0.5179,1.0],[0.8068,0.4545],[-0.164,-0.0227],[-0.164,0.2403],[0.4756,0.5162],[0.3198,0.75],[-0.164,0.75]],"t":[[7,0,1],[2,3,4],[2,4,5],[1,2,5],[1,5,6],[1,6,7]]},{"v":[[-0.164,-0.1818],[0.7873,0.2825],[0.0081,-1.0],[-0.164,-0.7857]],"t":[[3,0,1],[1,2,3]]}];
+  const markGeo = (() => {
+    const d = 0.3, out = [];
+    const push = (p, n) => out.push(p[0], p[1], p[2], n[0], n[1], n[2]);
+    for (const { v, t } of MARK) {
+      for (const [a, b, c] of t) {
+        [a, b, c].forEach(i => push([v[i][0], v[i][1], d / 2], [0, 0, 1]));
+        [c, b, a].forEach(i => push([v[i][0], v[i][1], -d / 2], [0, 0, -1]));
+      }
+      let ar = 0; v.forEach((p, i) => { const q = v[(i + 1) % v.length]; ar += p[0] * q[1] - q[0] * p[1]; });
+      const sg = ar > 0 ? 1 : -1;
+      v.forEach((p, i) => {
+        const q = v[(i + 1) % v.length], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1;
+        const n = [sg * dy / l, -sg * dx / l, 0];
+        const A = [p[0], p[1], d / 2], B = [q[0], q[1], d / 2], C = [q[0], q[1], -d / 2], D = [p[0], p[1], -d / 2];
+        [A, B, C, A, C, D].forEach(x => push(x, n));
+      });
+    }
+    return new Float32Array(out);
+  })();
+  const markBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, markBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, markGeo, gl.STATIC_DRAW);
+  const markCount = markGeo.length / 6;
+  const markProg = (() => {
+    const vs = `attribute vec3 aPos; attribute vec3 aNor; uniform mat4 uMVP, uModel; varying vec3 vON, vW, vP;
+      void main(){ vP = aPos; vON = aNor; vW = (uModel * vec4(aPos, 1.0)).xyz; gl_Position = uMVP * vec4(aPos, 1.0); }`;
+    const fs = `precision highp float; uniform vec3 uCam; uniform float uAlpha, uTime; uniform mat4 uModel; varying vec3 vON, vW, vP;
+      /* studio around the mark: bright sky, dark horizon line, green satin floor, two softboxes */
+      vec3 env(vec3 R){
+        float y = R.y;
+        vec3 sky = mix(vec3(0.62, 0.68, 0.66), vec3(0.97, 1.0, 0.98), smoothstep(0.0, 0.75, y));
+        vec3 floor_ = mix(vec3(0.004, 0.012, 0.007), vec3(0.06, 0.17, 0.08), smoothstep(-1.0, -0.12, y));
+        vec3 c = mix(floor_, sky, smoothstep(-0.06, 0.05, y));
+        c *= 1.0 - 0.8 * exp(-pow(y / 0.045, 2.0));
+        float folds = 0.5 + 0.5 * sin((R.x * 0.62 + R.y * 0.78) * 13.0 + uTime * 0.6);
+        c += vec3(0.45, 1.0, 0.45) * pow(folds, 6.0) * 0.5 * smoothstep(0.15, -0.7, y);
+        c += vec3(1.0) * smoothstep(0.9, 0.985, dot(R, normalize(vec3(-0.55, 0.6, 0.6)))) * 1.8;
+        c += vec3(1.0, 0.97, 0.92) * smoothstep(0.94, 0.995, dot(R, normalize(vec3(0.75, 0.15, 0.65)))) * 1.3;
+        return c;
+      }
+      void main(){
+        /* glowing orange: lit from within, never dark, with a hot gold rim and a soft gloss */
+        vec3 on = vON;
+        if (abs(on.z) > 0.5) on = normalize(on + vec3(vP.xy * 0.22, 0.0) * sign(on.z));
+        vec3 N = normalize((uModel * vec4(on, 0.0)).xyz);
+        vec3 V = normalize(uCam - vW);
+        if (dot(N, V) < 0.0) N = -N;
+        vec3 R = reflect(-V, N);
+        vec3 L = normalize(vec3(-0.5, 0.7, 0.9));
+        float d = max(dot(N, L), 0.0);
+        float rim = pow(1.0 - max(dot(N, V), 0.0), 2.4);
+        vec3 c = vec3(1.0, 0.42, 0.12) * (0.62 + 0.6 * d);
+        c *= 1.0 + 0.3 * exp(-dot(vP.xy, vP.xy) * 1.6);                    /* a hotter core */
+        c += vec3(1.0, 0.74, 0.32) * rim * 1.0;
+        c += vec3(1.0, 0.95, 0.85) * pow(max(dot(N, normalize(L + V)), 0.0), 40.0) * 0.75;
+        c += (env(R) - 0.35) * 0.08;
+        /* light sweep: a bright band crosses the chrome, then a softer echo */
+        vec2 sd = normalize(vec2(0.78, 0.62));
+        float cyc = mod(uTime * 0.42, 3.4) - 1.7;
+        float along = dot(vP.xy, sd) + vP.z * 0.6;
+        float sweep = exp(-pow((along - cyc * 1.35) / 0.085, 2.0));
+        float echo = exp(-pow((along - cyc * 1.35 + 0.3) / 0.18, 2.0)) * 0.3;
+        c += vec3(1.0, 0.92, 0.75) * (sweep * 0.9 + echo * 0.7);
+        /* a faint oil-slick tint that drifts with angle and time */
+        vec3 pearl = 0.5 + 0.5 * cos(6.2832 * (dot(N, V) * 1.3 + uTime * 0.07) + vec3(0.0, 2.1, 4.2));
+        c = mix(c, c * (0.85 + 0.35 * pearl), 0.1);
+        gl_FragColor = vec4(c * uAlpha, uAlpha);
+      }`;
+    const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x);
+      if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
+    const p = gl.createProgram();
+    gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
+    gl.bindAttribLocation(p, 0, 'aPos'); gl.bindAttribLocation(p, 1, 'aNor'); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    return { p, u: { mvp: gl.getUniformLocation(p, 'uMVP'), model: gl.getUniformLocation(p, 'uModel'), cam: gl.getUniformLocation(p, 'uCam'), alpha: gl.getUniformLocation(p, 'uAlpha'), time: gl.getUniformLocation(p, 'uTime') } };
+  })();
+
+  /* rotation state: drag to spin (mouse: both axes; touch: sideways only, so the page still scrolls) */
+  const stage = document.getElementById('markStage'), hint = document.getElementById('markHint');
+  const spinState = { ry: -0.5, rx: 0.12, vy: 0, vx: 0, drag: null, lastTouch: -1e9 };
+  if (stage) {
+    stage.addEventListener('pointerdown', e => {
+      spinState.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), touch: e.pointerType !== 'mouse' };
+      try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+      hint && hint.classList.add('gone');
+    });
+    stage.addEventListener('pointermove', e => {
+      const d = spinState.drag; if (!d || d.id !== e.pointerId) return;
+      const now = performance.now(), dt = Math.max(1, now - d.t) / 1000;
+      const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      spinState.ry += dx * 0.011; spinState.vy = dx * 0.011 / dt;
+      if (!d.touch) { spinState.rx = Math.max(-1.2, Math.min(1.2, spinState.rx + dy * 0.008)); spinState.vx = dy * 0.008 / dt; }
+      d.x = e.clientX; d.y = e.clientY; d.t = now; spinState.lastTouch = now;
+    });
+    const end = e => { if (spinState.drag && spinState.drag.id === e.pointerId) { spinState.drag = null; spinState.lastTouch = performance.now(); } };
+    stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+  }
+  const m4 = {
+    persp(f, a, n, fa) { const t = 1 / Math.tan(f / 2), r = 1 / (n - fa); return [t / a,0,0,0, 0,t,0,0, 0,0,(n + fa) * r,-1, 0,0,2 * n * fa * r,0]; },
+    mul(a, b) { const o = new Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; },
+    rot(rx, ry, s) { const cx = Math.cos(rx), sx = Math.sin(rx), cy = Math.cos(ry), sy = Math.sin(ry);
+      return [cy * s,0,-sy * s,0, sy * sx * s,cx * s,cy * sx * s,0, sy * cx * s,-sx * s,cy * cx * s,0, 0,0,0,1]; }
+  };
+  const fxProg = (() => {
+    const fs = `precision highp float; uniform vec4 uVP; uniform float uTime, uMode, uAlpha; uniform vec3 uSpark[6];
+      void main(){
+        vec2 q = (gl_FragCoord.xy - uVP.xy) / uVP.zw * 2.0 - 1.0;
+        vec2 eq = 1.0 - q * q; float edge = smoothstep(0.0, 0.35, eq.x) * smoothstep(0.0, 0.35, eq.y);
+        float asp = uVP.z / uVP.w; q.x *= asp;
+        vec3 c = vec3(0.0);
+        if (uMode < 0.5) {
+          float r2 = dot(q * vec2(1.0, 0.85), q * vec2(1.0, 0.85));
+          float pulse = 0.85 + 0.15 * sin(uTime * 1.6);
+          c = vec3(1.0, 0.45, 0.1) * (exp(-r2 * 2.6) * 0.5 + exp(-r2 * 8.0) * 0.35) * pulse * edge;
+        } else {
+          for (int i = 0; i < 6; i++) {
+            vec3 s = uSpark[i];
+            vec2 d = q - vec2(s.x * asp, s.y);
+            float life = pow(max(sin(uTime * 1.25 + s.z * 6.2832), 0.0), 10.0);
+            float star = exp(-abs(d.x) * 38.0 - d.y * d.y * 2600.0) + exp(-abs(d.y) * 38.0 - d.x * d.x * 2600.0);
+            c += vec3(1.0, 0.9, 0.7) * (star * 0.9 + exp(-dot(d, d) * 700.0)) * life;
+          }
+        }
+        gl_FragColor = vec4(c * uAlpha, 0.0);
+      }`;
+    const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x);
+      if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
+    const p = gl.createProgram();
+    gl.attachShader(p, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
+    gl.bindAttribLocation(p, 0, 'aPos'); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = n => gl.getUniformLocation(p, n);
+    return { p, vp: u('uVP'), time: u('uTime'), mode: u('uMode'), alpha: u('uAlpha'), spark: u('uSpark') };
+  })();
+  /* glint anchors: the outer corners of each shard, front face */
+  const sparkSrc = MARK.flatMap(({ v }, k) => [v[0], v[Math.floor(v.length / 2)]].map((p, j) => [p[0], p[1], 0.15, (k * 2 + j) * 0.173 + 0.07]));
+  const sparkU = new Float32Array(18);
+  function fx(mode, vx, vy, vw, vh, alpha) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+    gl.useProgram(fxProg.p);
+    gl.uniform4f(fxProg.vp, vx, vy, vw, vh);
+    gl.uniform1f(fxProg.time, t); gl.uniform1f(fxProg.mode, mode); gl.uniform1f(fxProg.alpha, alpha);
+    gl.uniform3fv(fxProg.spark, sparkU);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  let markBorn = -1;
+  function drawMark(dt, now) {
+    if (!stage) return;
+    const r = stage.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight || r.width < 8) return;
+    const S = spinState;
+    if (!S.drag) {
+      const idle = now - S.lastTouch > 1400;
+      S.ry += S.vy * dt; S.rx += S.vx * dt;
+      S.vy *= Math.exp(-dt * 2.2); S.vx *= Math.exp(-dt * 3);
+      if (idle && !calm) { S.vy += (0.42 - S.vy) * (1 - Math.exp(-dt * 0.8)); S.rx += (0.12 - S.rx) * (1 - Math.exp(-dt * 1.5)); }
+      S.rx = Math.max(-1.2, Math.min(1.2, S.rx));
+    }
+    if (markBorn < 0) markBorn = now;
+    const life = calm ? 1 : Math.min(1, (now - markBorn) / 1100);
+    const grow = 1 - Math.pow(1 - life, 3);
+    const k = W / cw;
+    const vx = (r.left - cx) * k, vy = H - (r.bottom - cy) * k, vw = r.width * k, vh = r.height * k;
+    gl.viewport(vx, vy, vw, vh);
+    gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.max(0, vx), Math.max(0, vy), vw, vh);
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    fx(0, vx, vy, vw, vh, life);                            /* halo behind */
+    gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.useProgram(markProg.p);
+    const dist = 4.55, model = m4.rot(S.rx, S.ry, 0.82 + 0.18 * grow);
+    model[13] = 0.04 * Math.sin(now / 1400);               /* a slow float */
+    const view = [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,-dist,1];
+    const mvp = m4.mul(m4.persp(0.5, vw / vh, 0.1, 50), m4.mul(view, model));
+    gl.uniformMatrix4fv(markProg.u.mvp, false, new Float32Array(mvp));
+    gl.uniformMatrix4fv(markProg.u.model, false, new Float32Array(model));
+    gl.uniform3f(markProg.u.cam, 0, 0, dist);
+    gl.uniform1f(markProg.u.alpha, life);
+    gl.uniform1f(markProg.u.time, t);
+    gl.bindBuffer(gl.ARRAY_BUFFER, markBuf);
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+    gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+    gl.drawArrays(gl.TRIANGLES, 0, markCount);
+    gl.disableVertexAttribArray(1);
+    /* glints ride the corners as the mark turns */
+    sparkSrc.forEach(([x, y, z, ph], i) => {
+      const cx_ = mvp[0] * x + mvp[4] * y + mvp[8] * z + mvp[12], cy_ = mvp[1] * x + mvp[5] * y + mvp[9] * z + mvp[13], cw_ = mvp[3] * x + mvp[7] * y + mvp[11] * z + mvp[15];
+      sparkU[i * 3] = cx_ / cw_; sparkU[i * 3 + 1] = cy_ / cw_; sparkU[i * 3 + 2] = ph;
+    });
+    fx(1, vx, vy, vw, vh, life);
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  }
+
   const tex = gl.createTexture(), fbo = gl.createFramebuffer();
   gl.bindTexture(gl.TEXTURE_2D, tex);
   [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]
@@ -898,6 +1121,8 @@ function start() {
     gl.uniform4fv(glass.u.uRect, rects);
     gl.uniform4fv(glass.u.uParam, params);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    drawMark(dt, now);
 
     if (!window.__liquid) window.__liquid = { ready: true };
     requestAnimationFrame(frame);
