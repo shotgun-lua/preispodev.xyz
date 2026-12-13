@@ -2,14 +2,17 @@
 name: preispodev.xyz
 description: Portfolio and price list of Arsen Vasiuta, told as a conversation.
 colors:
-  wall: "#d4ee3f"
-  wall-deep: "#c6e22c"
-  ink: "#141c06"
-  ink-soft: "#2a3510"
-  paper: "#fbfdec"
-  paper-tint: "#eef4cf"
-  muted: "#4d5824"
-  lime: "#dcf55a"
+  midnight: "#0B1634"
+  harbor: "#1E3C6E"
+  steel: "#8294A8"
+  peach: "#EBAE7F"
+  tangerine: "#E76C28"
+  tangerine-hover: "#F0843F"
+  paper: "#FBF3EA"
+  paper-tint: "#F1DFCD"
+  muted: "#4A5B78"
+  placeholder: "#5D6B85"
+  field: "#FFFFFF"
   online: "#3d9a1e"
 typography:
   display:
@@ -45,6 +48,8 @@ rounded:
   preview: "16px"
   bubble: "22px"
   pill: "999px"
+  row: "14px"
+  field: "23px"
 spacing:
   bubble-gap: "6px"
   turn-gap: "40px"
@@ -53,39 +58,46 @@ spacing:
 components:
   bubble-arsen:
     backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.midnight}"
     rounded: "{rounded.bubble}"
     padding: "{spacing.bubble-pad}"
   bubble-visitor:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.lime}"
+    backgroundColor: "{colors.midnight}"
+    textColor: "{colors.peach}"
     rounded: "{rounded.bubble}"
     padding: "{spacing.bubble-pad}"
   button-primary:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.lime}"
+    backgroundColor: "{colors.midnight}"
+    textColor: "{colors.peach}"
     rounded: "{rounded.pill}"
     height: "44px"
     padding: "0 18px"
   button-primary-hover:
-    backgroundColor: "{colors.ink-soft}"
+    backgroundColor: "{colors.harbor}"
   button-ghost:
     backgroundColor: "{colors.paper-tint}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.midnight}"
     rounded: "{rounded.pill}"
     height: "44px"
   chip:
     backgroundColor: "{colors.paper-tint}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.midnight}"
     rounded: "{rounded.pill}"
     padding: "8px 14px"
   chip-active:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.lime}"
+    backgroundColor: "{colors.midnight}"
+    textColor: "{colors.peach}"
+  send-button:
+    backgroundColor: "{colors.tangerine}"
+    textColor: "{colors.midnight}"
+    rounded: "{rounded.pill}"
+    size: "46px"
+  send-button-hover:
+    backgroundColor: "{colors.tangerine-hover}"
   composer-input:
-    backgroundColor: "#ffffff"
-    textColor: "{colors.ink}"
-    rounded: "23px"
+    backgroundColor: "{colors.field}"
+    textColor: "{colors.midnight}"
+    rounded: "{rounded.field}"
     padding: "12px 16px"
 ---
 
@@ -97,33 +109,36 @@ components:
 
 The home page is a chat with Arsen in a messenger of its own. A visitor reads his first messages (who he is, what he builds, from what price), follows visitor questions that open the work, the price list, the steps, about and FAQ, and writes the task in a composer that is always at the bottom of the screen. The page is built on the messenger, not painted to look like one: headings are the visitor's questions, sections are turns in the conversation, the primary action is the message field.
 
-The messenger is nobody else's. It does not use Telegram blue, WhatsApp green or Viber purple. Its ground is a saturated lime wallpaper with an ink doodle tile of the objects from the work (code brackets, cursor, coffee bean, tooth, workwear, cart, phone). The previous look (dark navy, chrome lettering, ASCII texture) is retired.
+The messenger is nobody else's. Its ground is the **Midnight Tangerine** gradient (`linear-gradient(in oklab 160deg, #0B1634, #1E3C6E, #8294A8, #EBAE7F, #E76C28)`), fixed to the viewport like a chat wallpaper, carrying the **Digits** material: an SVG pattern (`img/digits.svg`, 384px tile) of the digits 0 to 9 in a monospace grid, one per 16px cell, each 15% lighter (white at 15%) or darker (black at 15%) than the gradient under it. Both palette and material were pinned by the user. The previous looks (navy chrome-and-ASCII, then lime wallpaper with doodles) are retired.
 
 **Key Characteristics:**
-- Lime wallpaper owns the page; white bubbles carry Arsen's words, ink bubbles carry the visitor's.
+- The Midnight Tangerine field with Digits owns the page; light bubbles carry Arsen's words, midnight bubbles with a tangerine edge carry the visitor's.
 - One family, Geologica, from 800 display to 400 body.
 - The composer is pinned and always reachable.
 - Motion only where a message arrives.
 
 ## Colors
 
-A committed palette: one saturated field, one ink, one paper.
+Midnight Tangerine: a night-to-sunset field, with light paper for Arsen's voice and tangerine for the one action.
 
 ### Primary
-- **Wallpaper Lime** (#d4ee3f): the page ground everywhere outside the bubbles and panels; also the `theme-color`.
-- **Wallpaper Lime, deep** (#c6e22c): link underlines at rest.
+- **Midnight Tangerine field**: the five-stop gradient above, 160deg, interpolated in oklab, fixed behind the page with the Digits pattern on top. A plain sRGB gradient with the same stops is the fallback.
+- **Tangerine** (#E76C28): the send button, the visitor bubble's edge, link and email underlines, step numbers, the active section in the profile panel, focus rings. Hover #F0843F.
 
 ### Neutral
-- **Ink** (#141c06): body text, the visitor's bubbles, primary buttons, the desktop profile panel, date pills (at 82% opacity).
-- **Ink, soft** (#2a3510): secondary text in bubbles, hover on ink buttons.
-- **Paper** (#fbfdec): Arsen's bubbles, chat header, composer bar.
-- **Paper, tinted** (#eef4cf): chips, ghost buttons, image placeholders, step-number discs sit on Wallpaper Lime.
-- **Muted Olive** (#4d5824): metadata, captions, table headers (7.4:1 on Paper).
-- **Signal Lime** (#dcf55a): text on Ink (visitor bubbles, active chips, avatar initials).
+- **Midnight** (#0B1634): text on paper, the visitor's bubbles, the profile panel, primary buttons, date pills (at 85%).
+- **Harbor** (#1E3C6E): soft text on paper; second gradient stop.
+- **Steel** (#8294A8): gradient stop only.
+- **Peach** (#EBAE7F): text on Midnight (visitor bubbles, date pill, avatar on paper, contact icons, role line); ghost button hover.
+- **Paper** (#FBF3EA): Arsen's bubbles, chat header, composer bar.
+- **Paper, tinted** (#F1DFCD): chips, ghost buttons, image placeholders, language switch.
+- **Muted Steel** (#4A5B78): metadata and captions on paper (6.3:1).
 - **Online Green** (#3d9a1e): the static status dot only.
 
 ### Named Rules
-**The Two Voices Rule.** Paper with Ink is always Arsen; Ink with Signal Lime is always the visitor or an action. Never swap them.
+**The Two Voices Rule.** Paper with Midnight is always Arsen; Midnight with Peach is always the visitor. Tangerine marks the action. Never swap them.
+
+**The Digits Rule.** The texture is digits only, one per 16px cell, at plus or minus 15% of the field; never ASCII ramps, never letters, never above 15%.
 
 ## Typography
 
@@ -139,7 +154,7 @@ A committed palette: one saturated field, one ink, one paper.
 ## Layout
 
 - Mobile first. Chat thread max-width 780px (860px from 1600px), centred, side padding 14px, 24px from 640px, 40px from 1100px.
-- From 1100px: two columns, a sticky Ink profile panel (minmax(320px, 380px)) and the chat.
+- From 1100px: two columns, a sticky Midnight profile panel (minmax(320px, 380px)) and the chat.
 - Below 1100px: a sticky row of jump chips under the header replaces the panel's navigation.
 - Rhythm: 6px between bubbles in a turn, 40px between turns.
 - Header 64px (72px desktop), composer pinned with `position: sticky; bottom: 0` and safe-area padding.
@@ -150,9 +165,9 @@ A committed palette: one saturated field, one ink, one paper.
 Bubbles lift slightly off the wallpaper; nothing else casts a shadow.
 
 **Shadow Vocabulary:**
-- `0 1px 1px rgba(20,28,6,.10), 0 6px 18px -10px rgba(20,28,6,.35)`: every message bubble.
+- `0 1px 1px rgba(0,0,0,.14), 0 8px 22px -10px rgba(0,0,0,.45)`: every message bubble.
 
-Header, composer and panel are flat with a 1px `rgba(20,28,6,.14)` border.
+Header, composer and panel are flat with a 1px `rgba(11,22,52,.14)` border.
 
 ## Shapes
 
@@ -163,26 +178,28 @@ Header, composer and panel are flat with a 1px `rgba(20,28,6,.14)` border.
 
 ## Components
 
-- **Arsen's bubble:** Paper, Ink text, bubble radius with top-left tail, soft lift shadow. Variants: `.hi` (the business card with the display name), `.wide` (prices, link previews).
-- **Visitor's bubble:** Ink, Signal Lime text, aligned right, carries the section `h2`.
+- **Arsen's bubble:** Paper, Midnight text, bubble radius with top-left tail, soft lift shadow. Variants: `.hi` (the business card with the display name), `.wide` (prices, link previews).
+- **Visitor's bubble:** Midnight, Peach text, 1px tangerine edge at 70%, aligned right, carries the section `h2`.
 - **Link preview:** wide Arsen bubble, screenshot on top, then domain, title, type, description and an "Open site" link with an SVG arrow. Image zooms 2.5% on hover.
 - **Price list:** table inside a wide bubble; prices 800 weight, right aligned.
-- **Chips:** pill, Paper tint, hover inverts to Ink/Lime; asked FAQ chips go to 50% with a strike-through.
+- **Chips:** pill, Paper tint, hover inverts to Midnight/Peach; asked FAQ chips go to 50% with a strike-through.
 - **Typing indicator:** three 8px dots, shown only while a reply is being composed.
-- **Composer:** white input with 23px radius and Ink focus border, a ghost round Telegram button and an Ink round send button (46px).
-- **Buttons:** primary Ink/Lime pill 44px; ghost Paper-tint pill. Active state scales to 0.97.
-- **Focus:** 3px Ink outline, 3px offset, on every control.
+- **Composer:** white input with 23px radius and Tangerine focus border, a ghost round Telegram button and a Tangerine round send button with Midnight arrow (46px).
+- **Buttons:** primary Midnight/Peach pill 44px; ghost Paper-tint pill. Active state scales to 0.97.
+- **Focus:** 3px Tangerine outline, 3px offset, on every control.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** write new sections as a visitor question (Ink bubble, `h2`) followed by Arsen's answer bubbles.
+- **Do** write new sections as a visitor question (Midnight bubble, `h2`) followed by Arsen's answer bubbles.
 - **Do** keep the composer pinned and the send button working on every screen.
 - **Do** use SVG icons at 1.8 to 2px stroke, round caps.
 - **Do** keep all text in the `I18N` and `UI` objects for RU, UK and EN.
 
 ### Don't:
 - **Don't** borrow another messenger's brand colour or logo.
+- **Don't** put Midnight bubbles without their tangerine edge: they vanish on the top of the field.
 - **Don't** add timestamps, read ticks or messages from clients: there are no real client messages to show.
 - **Don't** animate anything except a message arriving; respect `prefers-reduced-motion`.
-- **Don't** bring back chrome lettering, ASCII texture or the navy palette.
+- **Don't** bring back chrome lettering, ASCII ramps or the lime wallpaper.
+- **Don't** replace the Digits SVG pattern with a short CSS trick; it stays an SVG pattern (or a shader).
