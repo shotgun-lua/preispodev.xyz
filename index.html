@@ -656,7 +656,7 @@ if (!calm) {
 
 <!-- ================= LIQUID + GLASS ================= -->
 <script type="module">
-/* Background: a flowing green liquid (domain-warped noise cut into bands with lit rims),
+/* Background: green satin (parallel folds bent by slow noise, glossy lime ridges),
    rendered at half resolution into a texture. A second full-resolution pass draws "real glass"
    over it: every element marked as glass bends the liquid at its rim (refraction with
    per-channel dispersion), stays sharp inside, and catches a highlight on the top edge.
@@ -705,32 +705,41 @@ function start() {
     vec2 uv = gl_FragCoord.xy / uRes;
     vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
     p.y -= uScroll;
-    float t = uTime * 0.06;
-    /* sweep: stretch along a slow diagonal so the shapes read as strands */
-    mat2 rot = mat2(0.86, 0.5, -0.5, 0.86);
-    vec2 q = rot * p * vec2(0.5, 0.95);
-    vec2 w = vec2(fbm(q + vec2(0.0, t)), fbm(q + vec2(5.2, 1.3) - vec2(t * 0.8, 0.0)));
-    vec2 w2 = vec2(fbm(q + 1.5 * w + vec2(1.7, 9.2) + t * 1.3), fbm(q + 1.5 * w + vec2(8.3, 2.8) - t));
-    float v = fbm(q * 1.1 + 1.7 * w2) * 0.62 + 0.5;
+    float t = uTime;
+    /* satin: parallel folds running from upper left to lower right, bent by slow noise */
+    vec2 dir = normalize(vec2(0.62, 0.78));
+    float bend = 0.2 * snoise(p * 0.38 + vec2(0.0, t * 0.03)) + 0.05 * snoise(p * 0.9 + vec2(t * 0.04, 3.0));
+    float u = (dot(p, dir) + bend) * (1.0 + 0.28 * snoise(p * 0.3 + vec2(2.0, t * 0.02)));
+    float freq = 30.0;
+    float ph = u * freq - t * 0.6;
+    /* fold profile: a steep lit flank, a soft shadowed back */
+    float s = sin(ph + 0.35 * sin(ph));
+    float c = cos(ph + 0.35 * sin(ph));
+    float diff = 0.5 + 0.5 * s;
+    float spec = pow(max(s, 0.0), 14.0) * (0.6 + 0.4 * c);
+    float sheen = pow(max(sin(ph * 0.21 + 1.3), 0.0), 4.0);
+    /* where the cloth catches light: a broad diagonal band, darker corners and top */
+    float field = snoise(p * vec2(0.7, 0.45) + vec2(4.0 - t * 0.02, 1.0)) * 0.5 + 0.5;
+    float band = smoothstep(0.95, 0.05, abs(dot(p, vec2(-0.8, 0.6)) + 0.08 + 0.25 * snoise(p * 0.4 + 7.0)));
+    float lightAmt = clamp(0.3 + 0.5 * band + 0.35 * field, 0.0, 1.0);
 
-    vec3 deep  = vec3(0.008, 0.055, 0.022);
-    vec3 dark  = vec3(0.025, 0.16, 0.06);
-    vec3 mid   = vec3(0.09, 0.36, 0.12);
-    vec3 light = vec3(0.30, 0.66, 0.24);
-    vec3 col = mix(deep, dark, smoothstep(0.22, 0.48, v));
-    col = mix(col, mid, smoothstep(0.53, 0.575, v));
-    col = mix(col, light, smoothstep(0.68, 0.73, v) * 0.85);
-    /* lit rims on every cut, the hue slides between lime and aqua: the shimmer */
-    float shift = 0.5 + 0.5 * sin(v * 14.0 + uTime * 0.7 + p.x * 2.0);
-    vec3 rimA = vec3(0.62, 1.0, 0.42), rimB = vec3(0.36, 1.0, 0.72);
-    vec3 rim = mix(rimA, rimB, shift);
-    col += rim * (band(v, 0.553, 0.022) * 0.42 + band(v, 0.705, 0.02) * 0.5);
-    /* a slow sheen travelling across the folds */
-    float sheen = smoothstep(0.35, 1.0, sin(dot(p, vec2(1.2, 0.8)) * 3.0 - uTime * 0.35 + w.x * 4.0));
-    col += mid * sheen * 0.22 * smoothstep(0.45, 0.6, v);
-    /* keep the top of the page quieter so the headline reads */
-    float vig = smoothstep(1.3, 0.2, length((uv - vec2(0.5, 0.55)) * vec2(1.0, 1.2)));
-    col *= mix(0.55, 1.0, vig);
+    vec3 deep  = vec3(0.004, 0.035, 0.012);
+    vec3 base  = vec3(0.03, 0.24, 0.07);
+    vec3 lime  = vec3(0.30, 0.78, 0.16);
+    vec3 glow  = vec3(0.78, 1.0, 0.55);
+    /* satin: most of the cloth is lit green, only the creases fall to near black */
+    float crease = pow(1.0 - diff, 3.0);
+    vec3 col = mix(base, lime, pow(diff, 1.6) * lightAmt * 0.9);
+    col = mix(col, deep, crease * (0.75 - 0.35 * lightAmt));
+    col += glow * spec * lightAmt * 0.55;
+    col += lime * sheen * 0.08 * lightAmt;
+    /* a second, finer ripple so the folds are not machine-even */
+    float fine = sin(dot(p, vec2(0.55, 0.83)) * 95.0 + bend * 20.0 - t * 0.5);
+    col *= 0.93 + 0.07 * fine;
+    /* dark top and edges, as in the reference */
+    float top = smoothstep(1.05, 0.55, uv.y);
+    float edge = smoothstep(1.25, 0.35, length((uv - vec2(0.55, 0.45)) * vec2(1.1, 1.0)));
+    col *= mix(0.45, 1.0, top) * mix(0.6, 1.0, edge);
     gl_FragColor = vec4(col, 1.0);
   }`;
 

@@ -1,6 +1,6 @@
 ---
 name: preispodev.xyz
-description: Portfolio and price list of Arsen Vasiuta, laid over a live green liquid with real refracting glass.
+description: Portfolio and price list of Arsen Vasiuta, laid over live green satin with real refracting glass.
 colors:
   bg: "#03140a"
   bg-2: "#052010"
@@ -14,10 +14,10 @@ colors:
   line-strong: "rgba(205,255,215,.24)"
   glass: "rgba(3,26,11,.6)"
   glass-2: "rgba(3,26,11,.72)"
-  liquid-deep: "#020e06"
-  liquid-mid: "#175c1f"
-  liquid-light: "#4da83e"
-  liquid-rim: "#9eff6b"
+  satin-crease: "#010904"
+  satin-base: "#08380f"
+  satin-lime: "#4fa52a"
+  satin-gloss: "#c8ff9e"
   live: "#a6ff86"
 typography:
   display:
@@ -56,18 +56,17 @@ layout:
   sectionPadding: "clamp(80px, 12vw, 160px) 24px"
 ---
 
-# preispodev.xyz: Liquid
+# preispodev.xyz: Satin
 
 ## World
 
 A fixed full-viewport WebGL canvas (raw WebGL1, no libraries) is the backdrop. It draws in two passes.
 
-**Pass 1: green liquid**, at half resolution into a texture:
-- Domain-warped simplex fbm, stretched along a slow diagonal so the shapes read as strands.
-- The result is cut into deep, dark, mid and light bands.
-- Every cut gets a lit rim whose hue slides between lime and aqua; that is the shimmer.
-- A slow sheen travels across the folds, and a vignette keeps the edges quieter.
-- Scrolling shifts the field a little.
+**Pass 1: green satin**, at half resolution into a texture. It follows the background of the liquid-glass reference video:
+- Parallel diagonal folds, gently bent by slow simplex noise, with fold spacing that widens and narrows across the screen.
+- Each fold has a lit flank and a soft shadowed back, and only the creases fall to near black.
+- Glossy lime ridges get a specular highlight; a broad diagonal light band and a dark top and edges shape the cloth.
+- The folds drift slowly, and scrolling shifts the field a little.
 
 **Pass 2: real glass**, at full resolution:
 - Every glass element (cards, work panel, FAQ, contact card, stats, footer, outline and ghost buttons, the language switch) is sent each frame as a rounded rect.
