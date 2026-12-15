@@ -879,19 +879,18 @@ function start() {
   /* ---------- the mark: three extruded shards, orange, spun by hand ---------- */
   const MARK = [{"v":[[-0.5114,1.0],[-0.2711,1.0],[-0.2711,-0.7825],[-0.401,-0.6526],[-0.8068,0.4675]],"t":[[4,0,1],[4,1,2],[2,3,4]]},{"v":[[-0.164,1.0],[0.5179,1.0],[0.8068,0.4545],[-0.164,-0.0227],[-0.164,0.2403],[0.4756,0.5162],[0.3198,0.75],[-0.164,0.75]],"t":[[7,0,1],[2,3,4],[2,4,5],[1,2,5],[1,5,6],[1,6,7]]},{"v":[[-0.164,-0.1818],[0.7873,0.2825],[0.0081,-1.0],[-0.164,-0.7857]],"t":[[3,0,1],[1,2,3]]}];
   const markGeo = (() => {
-    const d = 0.3, out = [];
+    const FRONT = 0.15, BACK = -1.9, out = [];
     const push = (p, n) => out.push(p[0], p[1], p[2], n[0], n[1], n[2]);
     for (const { v, t } of MARK) {
       for (const [a, b, c] of t) {
-        [a, b, c].forEach(i => push([v[i][0], v[i][1], d / 2], [0, 0, 1]));
-        [c, b, a].forEach(i => push([v[i][0], v[i][1], -d / 2], [0, 0, -1]));
+        [a, b, c].forEach(i => push([v[i][0], v[i][1], FRONT], [0, 0, 1]));
       }
       let ar = 0; v.forEach((p, i) => { const q = v[(i + 1) % v.length]; ar += p[0] * q[1] - q[0] * p[1]; });
       const sg = ar > 0 ? 1 : -1;
       v.forEach((p, i) => {
         const q = v[(i + 1) % v.length], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1;
         const n = [sg * dy / l, -sg * dx / l, 0];
-        const A = [p[0], p[1], d / 2], B = [q[0], q[1], d / 2], C = [q[0], q[1], -d / 2], D = [p[0], p[1], -d / 2];
+        const A = [p[0], p[1], FRONT], B = [q[0], q[1], FRONT], C = [q[0], q[1], BACK], D = [p[0], p[1], BACK];
         [A, B, C, A, C, D].forEach(x => push(x, n));
       });
     }
@@ -902,9 +901,30 @@ function start() {
   gl.bufferData(gl.ARRAY_BUFFER, markGeo, gl.STATIC_DRAW);
   const markCount = markGeo.length / 6;
   const markProg = (() => {
-    const vs = `attribute vec3 aPos; attribute vec3 aNor; uniform mat4 uMVP, uModel; varying vec3 vON, vW, vP;
-      void main(){ vP = aPos; vON = aNor; vW = (uModel * vec4(aPos, 1.0)).xyz; gl_Position = uMVP * vec4(aPos, 1.0); }`;
+    const vs = `attribute vec3 aPos; attribute vec3 aNor; uniform mat4 uMVP, uModel; uniform float uExt; varying vec3 vON, vW, vP;
+      void main(){ vec3 p = aPos; if (p.z > 0.0) p.z -= (1.0 - uExt) * 1.95;   /* the face slides out of the green */
+        vP = p; vON = aNor; vW = (uModel * vec4(p, 1.0)).xyz; gl_Position = uMVP * vec4(p, 1.0); }`;
     const fs = `precision highp float; uniform vec3 uCam; uniform float uAlpha, uTime; uniform mat4 uModel; varying vec3 vON, vW, vP;
+      float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      /* water drops on the face: one per cell at most, random size and place; returns cap normal (xy) and cover */
+      vec3 drops(vec2 p){
+        vec3 best = vec3(0.0);
+        for (int k = 0; k < 2; k++) {
+          float sc = k == 0 ? 0.34 : 0.15;
+          vec2 g = floor(p / sc), f = p / sc - g;
+          for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+            vec2 cell = g + vec2(float(i), float(j)) + float(k) * 17.0;
+            float on = h21(cell + 3.1);
+            if (on < (k == 0 ? 0.72 : 0.66)) continue;
+            vec2 ctr = vec2(float(i), float(j)) + 0.2 + 0.6 * vec2(h21(cell), h21(cell + 7.7));
+            float r = (k == 0 ? 0.16 : 0.13) + 0.16 * h21(cell + 1.3);
+            vec2 dq = (f - ctr) * vec2(1.0, 0.88);
+            float l = length(dq) / r;
+            if (l < 1.0 && 1.0 - l > best.z) best = vec3(dq / r, 1.0 - l);
+          }
+        }
+        return best;
+      }
       /* studio around the mark: bright sky, dark horizon line, green satin floor, two softboxes */
       vec3 env(vec3 R){
         float y = R.y;
@@ -921,7 +941,12 @@ function start() {
       void main(){
         /* glowing orange: lit from within, never dark, with a hot gold rim and a soft gloss */
         vec3 on = vON;
-        if (abs(on.z) > 0.5) on = normalize(on + vec3(vP.xy * 0.22, 0.0) * sign(on.z));
+        bool face = vON.z > 0.5;
+        if (face) on = normalize(on + vec3(vP.xy * 0.22, 0.0));
+        vec3 dr = face ? drops(vP.xy) : vec3(0.0);
+        float inDrop = smoothstep(0.0, 0.06, dr.z);
+        float cap = sqrt(max(1.0 - dot(dr.xy, dr.xy), 0.0));
+        if (inDrop > 0.0) on = normalize(mix(on, vec3(dr.xy * 0.95, cap), inDrop));
         vec3 N = normalize((uModel * vec4(on, 0.0)).xyz);
         vec3 V = normalize(uCam - vW);
         if (dot(N, V) < 0.0) N = -N;
@@ -940,11 +965,26 @@ function start() {
         float along = dot(vP.xy, sd) + vP.z * 0.6;
         float sweep = exp(-pow((along - cyc * 1.35) / 0.085, 2.0));
         float echo = exp(-pow((along - cyc * 1.35 + 0.3) / 0.18, 2.0)) * 0.3;
-        c += vec3(1.0, 0.92, 0.75) * (sweep * 0.9 + echo * 0.7);
+        c += vec3(1.0, 0.92, 0.75) * (sweep * 0.9 + echo * 0.7) * smoothstep(-0.25, 0.1, vP.z);
         /* a faint oil-slick tint that drifts with angle and time */
         vec3 pearl = 0.5 + 0.5 * cos(6.2832 * (dot(N, V) * 1.3 + uTime * 0.07) + vec3(0.0, 2.1, 4.2));
         c = mix(c, c * (0.85 + 0.35 * pearl), 0.1);
-        gl_FragColor = vec4(c * uAlpha, uAlpha);
+        /* drops: the orange seen through them, a dark refracting rim, a hard highlight and a caustic on the lit side's far edge */
+        if (inDrop > 0.0) {
+          vec3 dc = c * (0.92 + 0.18 * cap);
+          float lit = dot(normalize(dr.xy + 1e-4), normalize(vec2(-0.55, 0.7)));
+          dc *= mix(1.0, mix(0.55, 0.9, 0.5 + 0.5 * lit), smoothstep(0.45, 0.0, cap));   /* darker edge where it bends light away */
+          dc += vec3(1.0) * pow(max(dot(N, normalize(L + V)), 0.0), 160.0) * 1.8;
+          dc += vec3(1.0, 0.85, 0.55) * smoothstep(0.35, 0.9, dot(normalize(dr.xy + 1e-4), normalize(vec2(0.55, -0.7)))) * smoothstep(0.75, 0.35, cap) * 0.45;
+          c = mix(c, dc, inDrop);
+        }
+        /* deeper along the extrusion the mark turns into the green ground and fades into it */
+        float k = smoothstep(0.1, -0.75, vP.z);
+        vec3 green = vec3(0.03, 0.26, 0.08) * (0.7 + 0.6 * d) + vec3(0.35, 0.95, 0.3) * rim * 0.5;
+        c = mix(c, green, smoothstep(0.0, 0.75, k));
+        c += vec3(0.5, 1.0, 0.35) * exp(-pow((k - 0.32) / 0.12, 2.0)) * 0.18;
+        float a = uAlpha * (1.0 - smoothstep(0.55, 1.0, smoothstep(0.1, -1.4, vP.z) * 1.15));
+        gl_FragColor = vec4(c * a, a);
       }`;
     const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x);
       if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
@@ -952,7 +992,7 @@ function start() {
     gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
     gl.bindAttribLocation(p, 0, 'aPos'); gl.bindAttribLocation(p, 1, 'aNor'); gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
-    return { p, u: { mvp: gl.getUniformLocation(p, 'uMVP'), model: gl.getUniformLocation(p, 'uModel'), cam: gl.getUniformLocation(p, 'uCam'), alpha: gl.getUniformLocation(p, 'uAlpha'), time: gl.getUniformLocation(p, 'uTime') } };
+    return { p, u: { mvp: gl.getUniformLocation(p, 'uMVP'), model: gl.getUniformLocation(p, 'uModel'), cam: gl.getUniformLocation(p, 'uCam'), alpha: gl.getUniformLocation(p, 'uAlpha'), ext: gl.getUniformLocation(p, 'uExt'), time: gl.getUniformLocation(p, 'uTime') } };
   })();
 
   /* rotation state: drag to spin (mouse: both axes; touch: sideways only, so the page still scrolls) */
@@ -1059,17 +1099,29 @@ function start() {
     return BUBS.length;
   }
 
+  /* the mark slides out of the green when the hero comes into view, and sinks back when it leaves */
+  let ext = 0;
   function drawMark(dt, now) {
     if (!stage) return;
     const r = stage.getBoundingClientRect();
+    const seen = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / Math.max(1, r.height);
+    const want = seen > 0.35 ? 1 : 0;
+    ext = calm ? 1 : Math.max(0, Math.min(1, ext + (want ? dt / 1.8 : -dt / 0.9)));
+    const extE = ext < 0.5 ? 4 * ext * ext * ext : 1 - Math.pow(2 - 2 * ext, 3) / 2;   /* ease in-out */
     if (r.bottom < 0 || r.top > innerHeight || r.width < 8) return;
     const S = spinState;
     if (!S.drag) {
       const idle = now - S.lastTouch > 1400;
       S.ry += S.vy * dt; S.rx += S.vx * dt;
       S.vy *= Math.exp(-dt * 2.2); S.vx *= Math.exp(-dt * 3);
-      if (idle && !calm) { S.vy += (0.42 - S.vy) * (1 - Math.exp(-dt * 0.8)); S.rx += (0.12 - S.rx) * (1 - Math.exp(-dt * 1.5)); }
-      S.rx = Math.max(-1.2, Math.min(1.2, S.rx));
+      if (idle && !calm) {
+        const ty = 0.5 * Math.sin(t * 0.33), tx = 0.12 + 0.1 * Math.sin(t * 0.27 + 1.0);
+        S.ry += (ty - S.ry) * (1 - Math.exp(-dt * 1.1)); S.rx += (tx - S.rx) * (1 - Math.exp(-dt * 1.1));
+      }
+    }
+    /* it may turn a good way, never round: past the limits it springs back */
+    for (const [a, v, lim] of [['ry', 'vy', 1.05], ['rx', 'vx', 0.6]]) {
+      if (Math.abs(S[a]) > lim) { const over = S[a] - Math.sign(S[a]) * lim; S[a] -= over * (S.drag ? 0.6 : 1 - Math.exp(-dt * 8)); if (Math.sign(S[v]) === Math.sign(over)) S[v] *= 0.5; }
     }
     if (markBorn < 0) markBorn = now;
     const life = calm ? 1 : Math.min(1, (now - markBorn) / 1100);
@@ -1079,7 +1131,7 @@ function start() {
     gl.viewport(vx, vy, vw, vh);
     gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.max(0, vx), Math.max(0, vy), vw, vh);
     gl.clear(gl.DEPTH_BUFFER_BIT);
-    fx(0, vx, vy, vw, vh, life);                            /* halo behind */
+    fx(0, vx, vy, vw, vh, life * (0.35 + 0.65 * extE));                            /* halo behind */
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(markProg.p);
     const dist = 4.55, model = m4.rot(S.rx, S.ry, 0.82 + 0.18 * grow);
@@ -1090,6 +1142,7 @@ function start() {
     gl.uniformMatrix4fv(markProg.u.model, false, new Float32Array(model));
     gl.uniform3f(markProg.u.cam, 0, 0, dist);
     gl.uniform1f(markProg.u.alpha, life);
+    gl.uniform1f(markProg.u.ext, extE);
     gl.uniform1f(markProg.u.time, t);
     gl.bindBuffer(gl.ARRAY_BUFFER, markBuf);
     gl.enableVertexAttribArray(1);
@@ -1098,11 +1151,12 @@ function start() {
     gl.drawArrays(gl.TRIANGLES, 0, markCount);
     gl.disableVertexAttribArray(1);
     /* glints ride the corners as the mark turns */
-    sparkSrc.forEach(([x, y, z, ph], i) => {
+    sparkSrc.forEach(([x, y, z0, ph], i) => {
+      const z = z0 - (1 - extE) * 1.95;
       const cx_ = mvp[0] * x + mvp[4] * y + mvp[8] * z + mvp[12], cy_ = mvp[1] * x + mvp[5] * y + mvp[9] * z + mvp[13], cw_ = mvp[3] * x + mvp[7] * y + mvp[11] * z + mvp[15];
       sparkU[i * 3] = cx_ / cw_; sparkU[i * 3 + 1] = cy_ / cw_; sparkU[i * 3 + 2] = ph;
     });
-    fx(1, vx, vy, vw, vh, life);
+    fx(1, vx, vy, vw, vh, life * Math.pow(extE, 6));
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);

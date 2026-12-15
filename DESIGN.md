@@ -77,7 +77,9 @@ A fixed full-viewport WebGL canvas (raw WebGL1, no libraries) is the backdrop. I
 **Pass 3: the mark.** The brand mark (a "P" of three shards, traced from the logo into `img/mark.svg`) is extruded to 3D and drawn into the hero's `#markStage` box, about half the screen.
 - Material: glowing orange that never goes dark, with a warm gold rim and a soft gloss. Mirror chrome was tried and dropped.
 - A pulsing orange halo behind it fades out before the box edges. Star glints flash on the shard corners and follow the rotation, and a warm light band sweeps across every few seconds.
-- Drag spins it with inertia (mouse turns both axes, touch only turns sideways so the page still scrolls). After 1.4s idle it auto-spins, except under reduced motion.
+- It is extruded out of the green: the sides run about two units back, turn from gold to the satin's green and fade into it, so the face looks pushed out of the ground. When the hero comes into view the face rises out of the green (1.8s ease in-out); it sinks back when the hero leaves, and rises again on return.
+- Water drops sit on the face: two scales of drops, placed by a cell hash, each a lens cap with a darker edge on its shaded side, a hard highlight and a warm caustic.
+- Drag turns it with inertia (mouse both axes, touch sideways only so the page still scrolls), up to about 60° sideways and 35° up or down; past that it springs back, so the green tail stays behind. When idle it sways slowly, except under reduced motion.
 - Eight green gel bubbles float around the mark, drawn in the glass pass as ball lenses: each flips and magnifies the satin behind it, with a lime fresnel rim, light gathered on the far side and a sharp top-left highlight. They bob and wobble, drift up at their own depth as the page scrolls, and move out of the mouse's way.
 - The same mark, as a flat gradient SVG, is the nav and footer brand and the favicon. Without WebGL the hero shows the SVG.
 
