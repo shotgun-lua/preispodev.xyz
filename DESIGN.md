@@ -78,6 +78,7 @@ A fixed full-viewport WebGL canvas (raw WebGL1, no libraries) is the backdrop. I
 - Material: glowing orange that never goes dark, with a warm gold rim and a soft gloss. Mirror chrome was tried and dropped.
 - A pulsing orange halo behind it fades out before the box edges. Star glints flash on the shard corners and follow the rotation, and a warm light band sweeps across every few seconds.
 - Drag spins it with inertia (mouse turns both axes, touch only turns sideways so the page still scrolls). After 1.4s idle it auto-spins, except under reduced motion.
+- Eight green gel bubbles float around the mark, drawn in the glass pass as ball lenses: each flips and magnifies the satin behind it, with a lime fresnel rim, light gathered on the far side and a sharp top-left highlight. They bob and wobble, drift up at their own depth as the page scrolls, and move out of the mouse's way.
 - The same mark, as a flat gradient SVG, is the nav and footer brand and the favicon. Without WebGL the hero shows the SVG.
 
 The same requestAnimationFrame drives Lenis first, so glass and DOM move in the same frame. With WebGL on, `html.gl` strips the CSS fill and blur from glass elements and leaves only a hairline rim and inset highlights.
@@ -86,6 +87,8 @@ The same requestAnimationFrame drives Lenis first, so glass and DOM move in the 
 
 - **Text straight on the liquid.** It is light (#dcebdf–#e2f0e5) with a tight dark shadow and a wide deep-green halo. Eyebrows are #ff9a66.
 - **Accent.** Orange #ff6a2b (as in the reference glass demo) is used for actions, prices, the selected language and the headline emphasis. The primary button is an orange gradient with dark ink. "Live" dots are #a6ff86.
+
+- **Skills marquee.** Under the hero, the "what I build" row loops as a slow strip (38s) with glowing lime ✳ separators and faded ends. It pauses on hover. Under reduced motion it is a still, wrapped row.
 
 ## Motion
 
