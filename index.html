@@ -1065,7 +1065,7 @@ function start() {
         float k = smoothstep(S, S - 0.7, vP.z);
         c = mix(c, vec3(0.03, 0.22, 0.07) + vec3(0.35, 0.95, 0.3) * rim * 0.35, k);
         c += vec3(0.8, 1.0, 0.75) * (1.0 - face) * exp(-pow((vP.z - S) / 0.03, 2.0)) * 0.9;   /* meniscus where the sides leave the water */
-        float a = uAlpha * (1.0 - smoothstep(0.45, 1.0, smoothstep(S, S - 1.3, vP.z) * 1.1));
+        float a = uAlpha * (1.0 - smoothstep(0.3, 1.0, smoothstep(S, S - 0.85, vP.z)));
         gl_FragColor = vec4(c * a, a);
       }`;
     const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x);
@@ -1213,7 +1213,7 @@ function start() {
         } else {
           for (int i = 0; i < 6; i++) {
             vec3 s = uSpark[i];
-            vec2 d = q - vec2(s.x * asp, s.y);
+            vec2 d = (q - vec2(s.x * asp, s.y)) * 2.0;   /* glints are drawn in the doubled mark box */
             float life = pow(max(sin(uTime * 1.25 + s.z * 6.2832), 0.0), 10.0);
             float star = exp(-abs(d.x) * 38.0 - d.y * d.y * 2600.0) + exp(-abs(d.y) * 38.0 - d.x * d.x * 2600.0);
             c += vec3(1.0, 0.9, 0.7) * (star * 0.9 + exp(-dot(d, d) * 700.0)) * life;
@@ -1315,7 +1315,7 @@ function start() {
       }
     }
     /* it may turn a good way, never round: past the limits it springs back */
-    for (const [a, v, lim] of [['ry', 'vy', 1.05], ['rx', 'vx', 0.6]]) {
+    for (const [a, v, lim] of [['ry', 'vy', 0.75], ['rx', 'vx', 0.6]]) {
       if (Math.abs(S[a]) > lim) { const over = S[a] - Math.sign(S[a]) * lim; S[a] -= over * (S.drag ? 0.6 : 1 - Math.exp(-dt * 8)); if (Math.sign(S[v]) === Math.sign(over)) S[v] *= 0.5; }
     }
     if (markBorn < 0 && (!window.__loader || window.__markGo)) markBorn = now;
@@ -1325,15 +1325,19 @@ function start() {
     const k = W / cw;
     const vx = (r.left - cx) * k, vy = H - (r.bottom - cy) * k, vw = r.width * k, vh = r.height * k;
     gl.viewport(vx, vy, vw, vh);
-    gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.max(0, vx), Math.max(0, vy), vw, vh);
     gl.clear(gl.DEPTH_BUFFER_BIT);
     fx(0, vx, vy, vw, vh, life * (0.35 + 0.65 * extE));                            /* halo behind */
+    /* the mark draws in a box twice the stage, so a turned mark is never cut at the stage edge */
+    const PAD = 0.5, ex = vx - vw * PAD, ey = vy - vh * PAD, ew = vw * (1 + 2 * PAD), eh = vh * (1 + 2 * PAD);
+    gl.viewport(ex, ey, ew, eh);
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(markProg.p);
     const dist = 4.55, model = m4.rot(S.rx, S.ry, 0.82 + 0.18 * grow);
     model[13] = 0.04 * Math.sin(now / 1400);               /* a slow float */
     const view = [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,-dist,1];
-    const mvp = m4.mul(m4.persp(0.5, vw / vh, 0.1, 50), m4.mul(view, model));
+    const shrink = 1 / (1 + 2 * PAD), proj = m4.persp(0.5, vw / vh, 0.1, 50);
+    proj[0] *= shrink; proj[5] *= shrink;
+    const mvp = m4.mul(proj, m4.mul(view, model));
     gl.uniformMatrix4fv(markProg.u.mvp, false, new Float32Array(mvp));
     gl.uniformMatrix4fv(markProg.u.model, false, new Float32Array(model));
     gl.uniform3f(markProg.u.cam, 0, 0, dist);
@@ -1374,14 +1378,14 @@ function start() {
     gl.disableVertexAttribArray(1);
     /* drips fall off the bottom tip back into the water */
     { const x = 0.0, y = -1.0, z = 0.15, w_ = mvp[3] * x + mvp[7] * y + mvp[11] * z + mvp[15];
-      tipX = ((mvp[0] * x + mvp[4] * y + mvp[8] * z + mvp[12]) / w_) * r.width / 2; tipY = -((mvp[1] * x + mvp[5] * y + mvp[9] * z + mvp[13]) / w_) * r.height / 2 + 6; }
+      tipX = ((mvp[0] * x + mvp[4] * y + mvp[8] * z + mvp[12]) / w_) * r.width * (1 + 2 * PAD) / 2; tipY = -((mvp[1] * x + mvp[5] * y + mvp[9] * z + mvp[13]) / w_) * r.height * (1 + 2 * PAD) / 2 + 6; }
     /* glints ride the corners as the mark turns */
     sparkSrc.forEach(([x, y, z0, ph], i) => {
       const z = z0 - (1 - extE) * 1.95;
       const cx_ = mvp[0] * x + mvp[4] * y + mvp[8] * z + mvp[12], cy_ = mvp[1] * x + mvp[5] * y + mvp[9] * z + mvp[13], cw_ = mvp[3] * x + mvp[7] * y + mvp[11] * z + mvp[15];
       sparkU[i * 3] = cx_ / cw_; sparkU[i * 3 + 1] = cy_ / cw_; sparkU[i * 3 + 2] = ph;
     });
-    fx(1, vx, vy, vw, vh, life * Math.pow(extE, 6));
+    fx(1, ex, ey, ew, eh, life * Math.pow(extE, 6));
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
