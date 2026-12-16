@@ -75,11 +75,12 @@ A fixed full-viewport WebGL canvas (raw WebGL1, no libraries) is the backdrop. I
 - The body magnifies a little and is tinted down (×.4 on panels, ×.6 on small controls) so text on it reads.
 - The top-left rim catches a highlight.
 
-**Pass 3: the mark.** The brand mark (a "P" of three shards, traced from the logo into `img/mark.svg`) is extruded to 3D and drawn into the hero's `#markStage` box, about half the screen.
-- Material: thick amber glass, 0.36 deep, with both broad faces fluted into vertical ribs like the background. It refracts the backdrop texture behind it (with a little colour split) and stains what comes through orange, so it is dark amber over the dark glass and blazes where the cursor's light sits behind it. Seen thick at a glance it turns deeper orange, and it reflects the studio by fresnel, with a sharp lamp highlight. The cut sides are a touch brighter.
-- The cursor is placed in the mark's space on a plane just in front of it. Near the cursor the glass glows from inside and the ribs that face it glint.
-- After the loading screen the three shards fly in from different sides and depths, turning, and lock together over 1.5s with a small overshoot, staggered by 0.16s.
-- A pulsing orange halo behind it fades out before the box edges. Star glints flash on the shard corners and follow the rotation, and a warm light band sweeps across every few seconds.
+**Pass 3: the mark.** The brand mark (a "P" of three shards, traced from the logo into `img/mark.svg`) is drawn into the hero's `#markStage` box, about half the screen, as the same field of dots as the loading screen.
+- Dots sit on a hex grid inside the logo polygons with a step of 0.034 (the mark is 2 units tall), drawn as round soft GL points in orange #ff6a2b. Each dot is 0.5 to 0.84 of the step across, so the gaps stay visible.
+- They pulse in a wave running out from the centre: size and brightness rise together, and at the crest a dot turns pale peach.
+- The cursor is placed in the mark's plane. Dots near it swell and brighten.
+- After the loading screen the dots light up from the bottom over 1.3s, like the loader filling.
+- A pulsing orange halo behind it fades out before the box edges. The flat field turns a fair way with drag (up to about 0.95 sideways, 0.6 up and down) and springs back, so it is always readable.
 - It is drawn in a box twice the size of the stage (the projection is scaled down to match), so a turned mark is never cut at the stage edge.
 - Drag spins it with inertia (mouse both axes, touch sideways only so the page still scrolls). After 1.4s idle it spins slowly on its own, except under reduced motion.
 - Eight green gel bubbles float around the mark, drawn in the glass pass as ball lenses: each flips and magnifies the satin behind it, with a lime fresnel rim, light gathered on the far side and a sharp top-left highlight. They bob and wobble, drift up at their own depth as the page scrolls, and move out of the mouse's way.
@@ -89,7 +90,7 @@ The same requestAnimationFrame drives Lenis first, so glass and DOM move in the 
 
 ## Loading screen
 
-The page shows the mark as a field of small dots on a deep green ground, laid on a hex grid inside the logo polygons. The dots pulse in a wave from the centre. As the page loads they light up orange from the bottom like rising water, and a percentage counts up. It waits for window load, fonts, every image including the other work screenshots, and the WebGL backdrop having drawn 8 frames, for at least 1.8s and at most 12s. Then the dots spread and fade and the hero reveals. Scrolling is held until then.
+The page shows the mark as a field of small dots on a deep green ground, laid on a tight hex grid (12 units in the SVG's viewBox) inside the logo polygons. The dots pulse in a wave from the centre. As the page loads they light up orange from the bottom like rising water, and a percentage counts up. It waits for window load, fonts, every image including the other work screenshots, and the WebGL backdrop having drawn 8 frames, for at least 1.8s and at most 12s. Then the dots spread and fade and the hero reveals. Scrolling is held until then.
 
 ## Surfaces
 
