@@ -198,7 +198,7 @@ html.gl .cta-card{background:radial-gradient(120% 140% at 50% 0%, rgba(255,106,4
 html.gl .btn-outline:hover,html.gl .btn-ghost:hover{background:rgba(255,255,255,.08)}
 /* no WebGL: a still green ground with CSS glass */
 .no-gl .liquid-canvas{display:none}
-.no-gl body{background:radial-gradient(70% 55% at 18% 12%, #1d6a2a 0%, transparent 62%),radial-gradient(60% 50% at 88% 78%, #236f2e 0%, transparent 60%),radial-gradient(50% 40% at 50% 50%, #0d3a18 0%, transparent 70%),var(--bg)}
+.no-gl body{background:repeating-linear-gradient(90deg,rgba(0,0,0,.55) 0 1px,rgba(255,255,255,.035) 2px 6px,rgba(0,0,0,.18) 11px 14px,rgba(0,0,0,.55) 15px),repeating-linear-gradient(0deg,rgba(0,0,0,.4) 0 1px,transparent 2px 58px),radial-gradient(40% 35% at 62% 38%, #1f8f36 0%, transparent 70%),radial-gradient(45% 40% at 20% 75%, #0d4a1c 0%, transparent 70%),#031109;background-attachment:fixed}
 body{background:var(--bg)}
 
 /* ===== responsive ===== */
@@ -808,7 +808,7 @@ function start() {
 
   const LIQUID = `
   precision highp float;
-  uniform vec2 uRes; uniform float uTime, uScroll;
+  uniform vec2 uRes; uniform float uTime, uScroll, uPx; uniform vec3 uLight;
   vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
   vec2 mod289(vec2 x){return x-floor(x*(1.0/289.0))*289.0;}
   vec3 permute(vec3 x){return mod289(((x*34.0)+1.0)*x);}
@@ -831,46 +831,41 @@ function start() {
     return s;
   }
   float band(float v, float at, float w){ float d = (v - at) / w; return exp(-d * d); }
+  /* what lies behind the fluted glass: a dark green room, two slow ambient glows and the light that follows the cursor */
+  vec3 lightAt(vec2 q, float m){
+    vec3 col = vec3(0.006, 0.032, 0.014);
+    vec2 a1 = uRes * vec2(0.2 + 0.08 * sin(uTime * 0.11), 0.72 + 0.08 * cos(uTime * 0.09) + uScroll);
+    vec2 a2 = uRes * vec2(0.82 + 0.07 * cos(uTime * 0.07), 0.26 + 0.1 * sin(uTime * 0.1) + uScroll);
+    col += vec3(0.02, 0.17, 0.055) * exp(-dot(q - a1, q - a1) / (m * m * 0.2));
+    col += vec3(0.016, 0.13, 0.045) * exp(-dot(q - a2, q - a2) / (m * m * 0.16));
+    vec2 d = q - uLight.xy; float r2 = dot(d, d);
+    col += uLight.z * (vec3(0.06, 0.52, 0.15) * exp(-r2 / (m * m * 0.1)) + vec3(0.3, 0.95, 0.32) * exp(-r2 / (m * m * 0.014)));
+    return col;
+  }
   void main(){
-    vec2 uv = gl_FragCoord.xy / uRes;
-    vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
-    p.y -= uScroll;
-    float t = uTime;
-    /* satin: parallel folds running from upper left to lower right, bent by slow noise */
-    vec2 dir = normalize(vec2(0.62, 0.78));
-    float bend = 0.2 * snoise(p * 0.38 + vec2(0.0, t * 0.03)) + 0.05 * snoise(p * 0.9 + vec2(t * 0.04, 3.0));
-    float u = (dot(p, dir) + bend) * (1.0 + 0.28 * snoise(p * 0.3 + vec2(2.0, t * 0.02)));
-    float freq = 30.0;
-    float ph = u * freq - t * 0.6;
-    /* fold profile: a steep lit flank, a soft shadowed back */
-    float s = sin(ph + 0.35 * sin(ph));
-    float c = cos(ph + 0.35 * sin(ph));
-    float diff = 0.5 + 0.5 * s;
-    float spec = pow(max(s, 0.0), 14.0) * (0.6 + 0.4 * c);
-    float sheen = pow(max(sin(ph * 0.21 + 1.3), 0.0), 4.0);
-    /* where the cloth catches light: a broad diagonal band, darker corners and top */
-    float field = snoise(p * vec2(0.7, 0.45) + vec2(4.0 - t * 0.02, 1.0)) * 0.5 + 0.5;
-    float band = smoothstep(0.95, 0.05, abs(dot(p, vec2(-0.8, 0.6)) + 0.08 + 0.25 * snoise(p * 0.4 + 7.0)));
-    float lightAmt = clamp(0.3 + 0.5 * band + 0.35 * field, 0.0, 1.0);
-
-    vec3 deep  = vec3(0.004, 0.035, 0.012);
-    vec3 base  = vec3(0.03, 0.24, 0.07);
-    vec3 lime  = vec3(0.30, 0.78, 0.16);
-    vec3 glow  = vec3(0.78, 1.0, 0.55);
-    /* satin: most of the cloth is lit green, only the creases fall to near black */
-    float crease = pow(1.0 - diff, 3.0);
-    vec3 col = mix(base, lime, pow(diff, 1.6) * lightAmt * 0.9);
-    col = mix(col, deep, crease * (0.75 - 0.35 * lightAmt));
-    col += glow * spec * lightAmt * 0.55;
-    col += lime * sheen * 0.08 * lightAmt;
-    /* a second, finer ripple so the folds are not machine-even */
-    float fine = sin(dot(p, vec2(0.55, 0.83)) * 95.0 + bend * 20.0 - t * 0.5);
-    col *= 0.93 + 0.07 * fine;
-    /* dark top and edges, as in the reference */
-    float top = smoothstep(1.05, 0.55, uv.y);
-    float edge = smoothstep(1.25, 0.35, length((uv - vec2(0.55, 0.45)) * vec2(1.1, 1.0)));
-    col *= mix(0.45, 1.0, top) * mix(0.6, 1.0, edge);
-    gl_FragColor = vec4(col, 1.0);
+    vec2 px = gl_FragCoord.xy;
+    float m = min(uRes.x, uRes.y);
+    /* fluted glass: vertical ribs, each a little cylinder lens, cut into tall cells */
+    float fw = 15.0 * uPx, rh = 58.0 * uPx;
+    float fx = px.x / fw, ci = floor(fx), u = fract(fx) * 2.0 - 1.0;
+    float v = fract(px.y / rh) * 2.0 - 1.0;
+    float hx = sqrt(max(1.0 - u * u, 0.0));
+    /* each rib shows a mirrored, squeezed slice of the light behind it */
+    vec2 q = vec2((ci + 0.5) * fw - u * fw * 2.4, px.y - v * rh * 0.16);
+    vec3 c = lightAt(q, m) * (0.5 + 0.65 * hx);
+    /* the side of each rib that faces the light catches it */
+    vec3 n = normalize(vec3(u * 0.9, v * 0.22, hx + 0.05));
+    vec2 dl = uLight.xy - px;
+    vec3 tl = normalize(vec3(dl, 240.0 * uPx));
+    float near = exp(-dot(dl, dl) / (m * m * 0.06));
+    c += vec3(0.45, 1.0, 0.5) * pow(max(dot(n, tl), 0.0), 16.0) * near * uLight.z * 0.42;
+    c += vec3(0.04, 0.12, 0.06) * pow(max(dot(n, normalize(vec3(-0.45, 0.25, 1.0))), 0.0), 22.0) * 0.7;
+    /* dark grooves between ribs and thin seams between cells */
+    c *= mix(0.22, 1.0, smoothstep(1.0, 0.78, abs(u)));
+    c *= mix(0.45, 1.0, smoothstep(1.0, 0.9, abs(v)));
+    vec2 uv = px / uRes;
+    c *= mix(0.6, 1.0, smoothstep(1.25, 0.3, length((uv - 0.5) * vec2(1.2, 1.0))));
+    gl_FragColor = vec4(c, 1.0);
   }`;
 
   const GLASSFS = `
@@ -1406,7 +1401,7 @@ function start() {
     cw = cr.width || innerWidth; ch = cr.height || innerHeight; cx = cr.left; cy = cr.top;
     W = Math.round(cw * dpr); H = Math.round(ch * dpr);
     canvas.width = W; canvas.height = H;
-    const ls = small ? 0.5 : 0.62;                /* the liquid is soft; half resolution is plenty */
+    const ls = small ? 0.75 : 0.8;                /* enough to keep the ribs and seams crisp */
     w2 = Math.max(2, Math.round(W * ls)); h2 = Math.max(2, Math.round(H * ls));
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w2, h2, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
@@ -1458,6 +1453,24 @@ function start() {
     const on = fling > 0.25;
     if (on !== flingOn) { flingOn = on; root.classList.toggle('fling', on); }
   }
+  /* the light behind the fluted glass follows the cursor (or a finger), a little late, and glows brighter
+     while it moves; with no pointer for a while it wanders on its own */
+  const light = { x: innerWidth * 0.62, y: innerHeight * 0.4, a: 0.85, tx: innerWidth * 0.62, ty: innerHeight * 0.4, speed: 0, seen: -1e9 };
+  addEventListener('pointermove', e => {
+    const n = performance.now(), d = Math.hypot(e.clientX - light.tx, e.clientY - light.ty);
+    light.speed = Math.max(light.speed, d / Math.max(8, n - (light.lastT || n)) * 1000); light.lastT = n;
+    light.tx = e.clientX; light.ty = e.clientY; light.seen = n;
+  }, { passive: true });
+  addEventListener('pointerdown', e => { light.tx = e.clientX; light.ty = e.clientY; light.seen = performance.now(); }, { passive: true });
+  function trackLight(dt) {
+    const idle = performance.now() - light.seen > 4000;
+    if (idle) { light.tx = cw * (0.55 + 0.3 * Math.sin(t * 0.21)) + cx; light.ty = ch * (0.42 + 0.22 * Math.sin(t * 0.29 + 1.0)) + cy; }
+    const f = 1 - Math.exp(-dt * (idle ? 1.2 : 6));
+    light.x += (light.tx - light.x) * f; light.y += (light.ty - light.y) * f;
+    light.speed *= Math.exp(-dt * 3);
+    const want = (idle ? 0.8 : 0.95) + Math.min(0.4, light.speed / 3000);
+    light.a += (want - light.a) * (1 - Math.exp(-dt * 4));
+  }
   let t = 0, last = performance.now(), visible = true;
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) { last = performance.now(); requestAnimationFrame(frame); } });
 
@@ -1474,7 +1487,10 @@ function start() {
     gl.useProgram(liquid.p);
     gl.uniform2f(liquid.u.uRes, w2, h2);
     gl.uniform1f(liquid.u.uTime, t + 40.0);
-    gl.uniform1f(liquid.u.uScroll, bgScroll * 0.2);
+    gl.uniform1f(liquid.u.uScroll, bgScroll * 0.12);
+    gl.uniform1f(liquid.u.uPx, w2 / cw);
+    trackLight(dt);
+    gl.uniform3f(liquid.u.uLight, (light.x - cx) * w2 / cw, h2 - (light.y - cy) * h2 / ch, light.a);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);

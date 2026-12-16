@@ -56,17 +56,18 @@ layout:
   sectionPadding: "clamp(80px, 12vw, 160px) 24px"
 ---
 
-# preispodev.xyz: Satin
+# preispodev.xyz: Fluted glass
 
 ## World
 
 A fixed full-viewport WebGL canvas (raw WebGL1, no libraries) is the backdrop. It draws in three passes.
 
-**Pass 1: green satin**, at half resolution into a texture. It follows the background of the liquid-glass reference video:
-- Parallel diagonal folds, gently bent by slow simplex noise, with fold spacing that widens and narrows across the screen.
-- Each fold has a lit flank and a soft shadowed back, and only the creases fall to near black.
-- Glossy lime ridges get a specular highlight; a broad diagonal light band and a dark top and edges shape the cloth.
-- The folds drift slowly, and scrolling shifts the field a little.
+**Pass 1: green fluted glass**, at 0.8 resolution (0.75 on small screens) into a texture. It follows the fluted glass reference:
+- Vertical ribs 15px wide, cut into cells 58px tall. Each rib is a small cylinder lens that shows a mirrored, squeezed slice of the light behind it. Dark grooves separate the ribs and thin seams separate the cells.
+- Behind the glass is a dark green room with two slow ambient glows and a light that follows the cursor (a finger on touch screens). The light is a broad saturated green glow with a hot lime core, so the glass is lighter and more saturated where the cursor is.
+- The side of each rib that faces the light catches a highlight near it. The light trails the pointer a little and glows brighter while the pointer moves.
+- With no pointer for 4s the light wanders on its own. The ambient glows drift slightly with scroll.
+- Without WebGL the body shows a CSS fluted pattern (stripe gradients over green radial glows).
 
 **Pass 2: real glass**, at full resolution:
 - Every glass element (cards, work panel, FAQ, contact card, stats, footer, outline and ghost buttons, the language switch) is sent each frame as a rounded rect.
