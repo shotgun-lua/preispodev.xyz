@@ -32,6 +32,13 @@
 html{scroll-behavior:smooth}
 body{font-family:var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
+/* loading screen: the mark in pulsing dots that fill up from the bottom as the page loads */
+.loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 45%, #06260f 0%, #020c05 70%);transition:opacity .9s cubic-bezier(.4,0,.2,1),visibility 0s .9s}
+.loader canvas{width:min(46vw,300px);height:min(56vw,366px)}
+.loader-pct{position:absolute;left:0;right:0;bottom:12vh;text-align:center;font:600 12px/1 var(--font);letter-spacing:.3em;color:#8eab95;font-variant-numeric:tabular-nums}
+.loader.out{opacity:0;visibility:hidden}
+html.loading{overflow:hidden}
+html.loading [data-reveal]{opacity:0 !important;transform:translate3d(0,18px,0) !important;transition:none !important}
 /* Lenis */
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto !important}
@@ -237,10 +244,61 @@ body{background:var(--bg)}
   .marquee-set[aria-hidden]{display:none}
   .logos-row{-webkit-mask-image:none;mask-image:none}
   .dash-fill,.dash-shot img,.faq-p,.card{transition:none}
+  .card[data-reveal]:not(.done){transition:none}
 }
 </style>
 </head>
 <body>
+<div class="loader" id="loader" aria-hidden="true"><canvas id="loaderDots"></canvas><div class="loader-pct" id="loaderPct">0%</div></div>
+<script>
+/* runs at once, before anything else loads: draw the mark as a field of dots and pulse it */
+(() => {
+  const root = document.documentElement; root.classList.add('loading');
+  const cv = document.getElementById('loaderDots'), ctx = cv.getContext('2d'), pct = document.getElementById('loaderPct');
+  const POLY = [[[125,81],[199,81],[199,630],[159,590],[34,245]], [[232,81],[442,81],[531,249],[232,396],[232,315],[429,230],[381,158],[232,158]], [[232,445],[525,302],[285,697],[232,631]]];
+  const inside = (x, y, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const dots = [], STEP = 15;
+  for (let y = 73; y < 705; y += STEP * 0.866) for (let x = 26 + ((Math.round((y - 73) / (STEP * 0.866)) % 2) ? STEP / 2 : 0); x < 539; x += STEP)
+    if (POLY.some(p => inside(x, y, p))) dots.push([x, y, Math.hypot(x - 282, y - 389)]);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let shown = 0, W = 0, H = 0, dpr = 1, burst = -1;
+  const L = window.__loader = { target: 0, done: false, set(p) { this.target = Math.max(this.target, p); } };
+  function size() { dpr = Math.min(devicePixelRatio || 1, 2); const b = cv.getBoundingClientRect(); W = b.width; H = b.height; cv.width = W * dpr; cv.height = H * dpr; }
+  size(); addEventListener('resize', size);
+  const t0 = performance.now();
+  function draw(now) {
+    const t = (now - t0) / 1000;
+    shown += (L.target - shown) * 0.08;
+    pct.textContent = Math.round(shown * 100) + '%';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const k = Math.min(W / 513, H / 632), ox = (W - 513 * k) / 2 - 26 * k, oy = (H - 632 * k) / 2 - 73 * k;
+    const fill = 705 - shown * 640;                      /* the lit level rises like water */
+    const b = burst < 0 ? 0 : Math.min(1, (now - burst) / 700);
+    for (const [x, y, d] of dots) {
+      const s = calm ? 0.7 : 0.5 + 0.5 * Math.sin(t * 3.2 - d * 0.035);
+      const lit = y > fill ? 1 : 0.16;
+      const wave = lit === 1 && Math.abs(y - fill) < 22 ? 1.35 : 1;
+      let r = STEP * k * (0.16 + 0.2 * s) * wave * (1 + b * 1.4);
+      ctx.globalAlpha = (lit === 1 ? 0.45 + 0.55 * s : lit) * (1 - b);
+      ctx.fillStyle = lit === 1 ? (s > 0.8 ? '#ffb27a' : '#ff6a2b') : '#a6ff86';
+      ctx.beginPath(); ctx.arc(ox + (x + (x - 282) * b * 0.25) * k, oy + (y + (y - 389) * b * 0.25) * k, r, 0, 6.2832); ctx.fill();
+    }
+    if (!L.gone) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+  L.finish = () => {
+    if (L.done) return; L.done = true; L.target = 1;
+    setTimeout(() => {
+      burst = performance.now();
+      const el = document.getElementById('loader'); el.classList.add('out');
+      root.classList.remove('loading');
+      window.__markGo = performance.now();
+      dispatchEvent(new Event('loaderdone'));
+      setTimeout(() => { L.gone = true; el.remove(); }, 1000);
+    }, calm ? 0 : 450);
+  };
+})();
+</script>
 <canvas class="liquid-canvas" aria-hidden="true"></canvas>
 <div class="page" id="top">
 
@@ -682,6 +740,7 @@ if (!calm) {
     const { default: Lenis } = await import('https://unpkg.com/lenis@1.3.23/dist/lenis.mjs');
     const lenis = new Lenis({ lerp: 0.11, smoothWheel: true, wheelMultiplier: 0.9 });
     window.__lenis = lenis;
+    if (document.documentElement.classList.contains('loading')) { lenis.stop(); addEventListener('loaderdone', () => lenis.start(), { once: true }); }
     /* the liquid backdrop drives lenis from its own frame when it runs, so glass and DOM stay in step */
     const raf = t => { if (!window.__bgLoop) lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
@@ -693,6 +752,36 @@ if (!calm) {
     });
   } catch (e) { /* native scroll still works */ }
 }
+</script>
+
+<!-- ================= LOADING: wait until everything is really there ================= -->
+<script>
+(() => {
+  const L = window.__loader; if (!L) return;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  scrollTo(0, 0);
+  const start = performance.now(), MIN = matchMedia('(prefers-reduced-motion: reduce)').matches ? 300 : 1800, MAX = 12000;
+  const parts = { load: 0, fonts: 0, imgs: 0, gl: 0 };
+  const W = { load: 0.25, fonts: 0.15, imgs: 0.35, gl: 0.25 };
+  const update = () => L.set(Object.keys(parts).reduce((a, k) => a + parts[k] * W[k], 0));
+  addEventListener('load', () => { parts.load = 1; update(); }, { once: true });
+  if (document.readyState === 'complete') parts.load = 1;
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { parts.fonts = 1; update(); });
+  /* the other work screenshots too, so switching tabs later is instant */
+  const extra = ['img/varka.webp', 'img/myata.webp'].map(src => { const i = new Image(); i.src = src; return i; });
+  const imgs = () => [...document.images, ...extra];
+  function poll() {
+    const all = imgs(), ok = all.filter(i => i.complete).length;
+    parts.imgs = all.length ? ok / all.length : 1;
+    /* the backdrop counts once its shaders are built and it has drawn a few frames, or when there is no WebGL */
+    const root = document.documentElement;
+    parts.gl = root.classList.contains('no-gl') ? 1 : (window.__liquid && window.__liquid.frames > 8 ? 1 : Math.min(0.9, ((window.__liquid && window.__liquid.frames) || 0) / 10));
+    update();
+    const t = performance.now() - start;
+    if ((L.target >= 0.999 && t > MIN) || t > MAX) L.finish(); else setTimeout(poll, 80);
+  }
+  poll();
+})();
 </script>
 
 <!-- ================= LIQUID + GLASS ================= -->
@@ -789,6 +878,7 @@ function start() {
   uniform sampler2D uTex; uniform vec2 uRes; uniform float uDpr; uniform int uCount;
   uniform vec4 uRect[${MAX}]; uniform vec4 uParam[${MAX}];
   uniform vec4 uBub[8]; uniform int uBubN; uniform float uBubA;
+  uniform vec4 uRip[4]; uniform vec4 uBulge; uniform float uTime;
   float sdRound(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
   void main(){
     vec2 frag = gl_FragCoord.xy;
@@ -818,8 +908,21 @@ function start() {
       inside = max(inside, cover);
       rimZone = max(rimZone, (1.0 - smoothstep(0.0, 0.85, depth)) * cover);
     }
+    /* water: rings running out from where the mark broke the surface, and the swell just before */
+    vec2 wd = vec2(0.0); float wl = 0.0;
+    for (int i = 0; i < 4; i++) {
+      vec4 Q = uRip[i];
+      float age = uTime - Q.z;
+      if (age < 0.0 || age > 7.0 || Q.w <= 0.0) continue;
+      vec2 dv = css - Q.xy; float r = length(dv) + 1e-3;
+      float x = r - age * 240.0;
+      float env = exp(-x * x / 6000.0) * exp(-age * 0.55) * smoothstep(0.0, 0.12, age) / (1.0 + r / 420.0) * Q.w;
+      wd += dv / r * sin(x * 0.075) * env * 16.0;
+      wl += -cos(x * 0.075) * env;
+    }
+    if (uBulge.z > 0.0) { vec2 dv = css - uBulge.xy; float g = exp(-dot(dv, dv) / (uBulge.w * uBulge.w)); wd += -dv * g * 0.32 * uBulge.z; wl += g * uBulge.z * 0.5; }
     vec2 px = disp * uDpr;
-    vec2 base = frag / uRes;
+    vec2 base = frag / uRes + vec2(wd.x, -wd.y) * uDpr / uRes;
     vec2 off = vec2(px.x, -px.y) / uRes;
     vec3 c;
     if (inside > 0.0) {
@@ -833,6 +936,8 @@ function start() {
     } else {
       c = texture2D(uTex, base).rgb;
     }
+    c += vec3(0.65, 1.0, 0.7) * max(wl, 0.0) * 0.22;
+    c *= 1.0 - max(-wl, 0.0) * 0.14;
     /* green gel bubbles around the mark: a ball lens that flips the satin behind it */
     for (int i = 0; i < 8; i++) {
       if (i >= uBubN) break;
@@ -905,26 +1010,7 @@ function start() {
       void main(){ vec3 p = aPos; if (p.z > 0.0) p.z -= (1.0 - uExt) * 1.95;   /* the face slides out of the green */
         vP = p; vON = aNor; vW = (uModel * vec4(p, 1.0)).xyz; gl_Position = uMVP * vec4(p, 1.0); }`;
     const fs = `precision highp float; uniform vec3 uCam; uniform float uAlpha, uTime; uniform mat4 uModel; varying vec3 vON, vW, vP;
-      float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-      /* water drops on the face: one per cell at most, random size and place; returns cap normal (xy) and cover */
-      vec3 drops(vec2 p){
-        vec3 best = vec3(0.0);
-        for (int k = 0; k < 2; k++) {
-          float sc = k == 0 ? 0.34 : 0.15;
-          vec2 g = floor(p / sc), f = p / sc - g;
-          for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
-            vec2 cell = g + vec2(float(i), float(j)) + float(k) * 17.0;
-            float on = h21(cell + 3.1);
-            if (on < (k == 0 ? 0.72 : 0.66)) continue;
-            vec2 ctr = vec2(float(i), float(j)) + 0.2 + 0.6 * vec2(h21(cell), h21(cell + 7.7));
-            float r = (k == 0 ? 0.16 : 0.13) + 0.16 * h21(cell + 1.3);
-            vec2 dq = (f - ctr) * vec2(1.0, 0.88);
-            float l = length(dq) / r;
-            if (l < 1.0 && 1.0 - l > best.z) best = vec3(dq / r, 1.0 - l);
-          }
-        }
-        return best;
-      }
+      uniform float uFilm;   /* y of the drying line: the face below it is still wet */
       /* studio around the mark: bright sky, dark horizon line, green satin floor, two softboxes */
       vec3 env(vec3 R){
         float y = R.y;
@@ -941,12 +1027,8 @@ function start() {
       void main(){
         /* glowing orange: lit from within, never dark, with a hot gold rim and a soft gloss */
         vec3 on = vON;
-        bool face = vON.z > 0.5;
-        if (face) on = normalize(on + vec3(vP.xy * 0.22, 0.0));
-        vec3 dr = face ? drops(vP.xy) : vec3(0.0);
-        float inDrop = smoothstep(0.0, 0.06, dr.z);
-        float cap = sqrt(max(1.0 - dot(dr.xy, dr.xy), 0.0));
-        if (inDrop > 0.0) on = normalize(mix(on, vec3(dr.xy * 0.95, cap), inDrop));
+        float face = step(0.5, vON.z);
+        if (face > 0.5) on = normalize(on + vec3(vP.xy * 0.22, 0.0));
         vec3 N = normalize((uModel * vec4(on, 0.0)).xyz);
         vec3 V = normalize(uCam - vW);
         if (dot(N, V) < 0.0) N = -N;
@@ -969,21 +1051,21 @@ function start() {
         /* a faint oil-slick tint that drifts with angle and time */
         vec3 pearl = 0.5 + 0.5 * cos(6.2832 * (dot(N, V) * 1.3 + uTime * 0.07) + vec3(0.0, 2.1, 4.2));
         c = mix(c, c * (0.85 + 0.35 * pearl), 0.1);
-        /* drops: the orange seen through them, a dark refracting rim, a hard highlight and a caustic on the lit side's far edge */
-        if (inDrop > 0.0) {
-          vec3 dc = c * (0.92 + 0.18 * cap);
-          float lit = dot(normalize(dr.xy + 1e-4), normalize(vec2(-0.55, 0.7)));
-          dc *= mix(1.0, mix(0.55, 0.9, 0.5 + 0.5 * lit), smoothstep(0.45, 0.0, cap));   /* darker edge where it bends light away */
-          dc += vec3(1.0) * pow(max(dot(N, normalize(L + V)), 0.0), 160.0) * 1.8;
-          dc += vec3(1.0, 0.85, 0.55) * smoothstep(0.35, 0.9, dot(normalize(dr.xy + 1e-4), normalize(vec2(0.55, -0.7)))) * smoothstep(0.75, 0.35, cap) * 0.45;
-          c = mix(c, dc, inDrop);
-        }
-        /* deeper along the extrusion the mark turns into the green ground and fades into it */
-        float k = smoothstep(0.1, -0.75, vP.z);
-        vec3 green = vec3(0.03, 0.26, 0.08) * (0.7 + 0.6 * d) + vec3(0.35, 0.95, 0.3) * rim * 0.5;
-        c = mix(c, green, smoothstep(0.0, 0.75, k));
-        c += vec3(0.5, 1.0, 0.35) * exp(-pow((k - 0.32) / 0.12, 2.0)) * 0.18;
-        float a = uAlpha * (1.0 - smoothstep(0.55, 1.0, smoothstep(0.1, -1.4, vP.z) * 1.15));
+        /* the water: the ground is a water surface at z = S; below it the mark is seen through green water */
+        const float S = -0.2;
+        float wet = face * smoothstep(uFilm + 0.04, uFilm - 0.06, vP.y);
+        vec3 wc = c * vec3(0.86, 0.78, 0.7) + (env(R) - 0.25) * 0.3;          /* a wet sheet: deeper colour, mirror gloss */
+        wc += vec3(1.0) * pow(max(dot(N, normalize(L + V)), 0.0), 260.0) * 1.6;
+        c = mix(c, wc, wet);
+        c += vec3(1.0, 0.92, 0.78) * face * exp(-pow((vP.y - uFilm) / 0.022, 2.0)) * 0.45 * step(-1.2, uFilm) * step(uFilm, 1.1);
+        float under = smoothstep(S + 0.01, S - 0.3, vP.z);
+        float caus = pow(0.5 + 0.5 * sin(vP.x * 15.0 + uTime * 1.3 + sin(vP.y * 9.0 - uTime)) * sin(vP.y * 13.0 - uTime * 1.1 + vP.x * 4.0), 3.0);
+        vec3 water = vec3(0.03, 0.28, 0.09) * (0.65 + 0.6 * d) + vec3(0.45, 1.0, 0.4) * caus * 0.28;
+        c = mix(c, water, under * 0.82);
+        float k = smoothstep(S, S - 0.7, vP.z);
+        c = mix(c, vec3(0.03, 0.22, 0.07) + vec3(0.35, 0.95, 0.3) * rim * 0.35, k);
+        c += vec3(0.8, 1.0, 0.75) * (1.0 - face) * exp(-pow((vP.z - S) / 0.03, 2.0)) * 0.9;   /* meniscus where the sides leave the water */
+        float a = uAlpha * (1.0 - smoothstep(0.45, 1.0, smoothstep(S, S - 1.3, vP.z) * 1.1));
         gl_FragColor = vec4(c * a, a);
       }`;
     const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x);
@@ -992,8 +1074,99 @@ function start() {
     gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
     gl.bindAttribLocation(p, 0, 'aPos'); gl.bindAttribLocation(p, 1, 'aNor'); gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
-    return { p, u: { mvp: gl.getUniformLocation(p, 'uMVP'), model: gl.getUniformLocation(p, 'uModel'), cam: gl.getUniformLocation(p, 'uCam'), alpha: gl.getUniformLocation(p, 'uAlpha'), ext: gl.getUniformLocation(p, 'uExt'), time: gl.getUniformLocation(p, 'uTime') } };
+    return { p, u: { mvp: gl.getUniformLocation(p, 'uMVP'), model: gl.getUniformLocation(p, 'uModel'), cam: gl.getUniformLocation(p, 'uCam'), alpha: gl.getUniformLocation(p, 'uAlpha'), film: gl.getUniformLocation(p, 'uFilm'), ext: gl.getUniformLocation(p, 'uExt'), time: gl.getUniformLocation(p, 'uTime') } };
   })();
+
+
+  /* ---------- water drops: real little lens caps sitting on the face ---------- */
+  const DROPN = 44;
+  const dropMesh = (() => {
+    const TH = 1.25, RINGS = 7, SEG = 22, out = [];        /* contact angle ~72 degrees */
+    const vtx = (th, ph) => {
+      const st = Math.sin(th), ct = Math.cos(th), rr = st / Math.sin(TH), z = (ct - Math.cos(TH)) / (1 - Math.cos(TH));
+      return [rr * Math.cos(ph), rr * Math.sin(ph) - 0.1 * z, z, st * Math.cos(ph), st * Math.sin(ph), ct];   /* top sags a little */
+    };
+    for (let k = 0; k < DROPN; k++) for (let r = 0; r < RINGS; r++) for (let g = 0; g < SEG; g++) {
+      const t0 = TH * r / RINGS, t1 = TH * (r + 1) / RINGS, p0 = 6.2832 * g / SEG, p1 = 6.2832 * (g + 1) / SEG;
+      const A = vtx(t0, p0), B = vtx(t1, p0), C = vtx(t1, p1), D = vtx(t0, p1);
+      for (const q of (r === 0 ? [A, B, C] : [A, B, C, A, C, D])) out.push(...q, k);
+    }
+    return new Float32Array(out);
+  })();
+  const dropBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, dropBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, dropMesh, gl.STATIC_DRAW);
+  const dropCount = dropMesh.length / 7;
+  const dropProg = (() => {
+    const vs = `attribute vec3 aPos; attribute vec3 aNor; attribute float aIdx;
+      uniform mat4 uMVP, uModel; uniform float uExt; uniform vec4 uDrop[${DROPN}];
+      varying vec3 vN, vW, vL;
+      void main(){
+        vec4 D = uDrop[int(aIdx + 0.5)];
+        float s = D.w, h = 0.767 * D.z * s;                 /* the cap's height grows as it beads up */
+        vec3 p = vec3(D.xy + aPos.xy * D.z, 0.15 - (1.0 - uExt) * 1.95 + 0.002 + aPos.z * h);
+        vec3 n = aNor.z > 0.999 ? vec3(0.0, 0.0, 1.0) : normalize(vec3(s * aNor.xy / max(aNor.z, 0.2), 1.0));
+        vN = (uModel * vec4(n, 0.0)).xyz; vW = (uModel * vec4(p, 1.0)).xyz; vL = aPos;
+        gl_Position = s < 0.02 ? vec4(2.0, 2.0, 2.0, 1.0) : uMVP * vec4(p, 1.0);
+      }`;
+    const fs = `precision highp float; uniform vec3 uCam; uniform float uAlpha, uTime; varying vec3 vN, vW, vL;
+      vec3 env(vec3 R){
+        float y = R.y;
+        vec3 sky = mix(vec3(0.62, 0.68, 0.66), vec3(0.97, 1.0, 0.98), smoothstep(0.0, 0.75, y));
+        vec3 floor_ = mix(vec3(0.004, 0.012, 0.007), vec3(0.06, 0.17, 0.08), smoothstep(-1.0, -0.12, y));
+        vec3 c = mix(floor_, sky, smoothstep(-0.06, 0.05, y));
+        c *= 1.0 - 0.8 * exp(-pow(y / 0.045, 2.0));
+        float folds = 0.5 + 0.5 * sin((R.x * 0.62 + R.y * 0.78) * 13.0 + uTime * 0.6);
+        c += vec3(0.45, 1.0, 0.45) * pow(folds, 6.0) * 0.5 * smoothstep(0.15, -0.7, y);
+        c += vec3(1.0) * smoothstep(0.9, 0.985, dot(R, normalize(vec3(-0.55, 0.6, 0.6)))) * 1.8;
+        c += vec3(1.0, 0.97, 0.92) * smoothstep(0.94, 0.995, dot(R, normalize(vec3(0.75, 0.15, 0.65)))) * 1.3;
+        return c;
+      }
+      void main(){
+        vec3 N = normalize(vN), V = normalize(uCam - vW);
+        float nv = max(dot(N, V), 0.0);
+        vec3 R = reflect(-V, N);
+        float fres = 0.02 + 0.98 * pow(1.0 - nv, 5.0);
+        /* the orange face seen through the drop: magnified and brighter in the middle, dark where the edge bends the view away */
+        vec3 under = vec3(1.0, 0.45, 0.14) * (0.95 + 0.45 * vL.z);
+        under *= mix(0.3, 1.0, smoothstep(0.12, 0.62, nv));
+        under *= mix(0.55, 1.0, smoothstep(0.0, 0.14, vL.z));
+        vec2 q = vL.xy - vec2(0.34, -0.42);
+        under += vec3(1.0, 0.86, 0.6) * exp(-dot(q, q) / 0.05) * 0.85;          /* caustic: light focused through it, opposite the lamp */
+        vec3 c = mix(under, env(R), fres);
+        c += vec3(1.0) * pow(max(dot(R, normalize(vec3(-0.55, 0.6, 0.6))), 0.0), 220.0) * 3.0;   /* the softboxes, mirrored */
+        c += vec3(1.0, 0.97, 0.92) * pow(max(dot(R, normalize(vec3(0.75, 0.15, 0.65))), 0.0), 140.0) * 1.1;
+        c += vec3(1.0) * pow(max(dot(N, normalize(normalize(vec3(-0.5, 0.7, 0.9)) + V)), 0.0), 500.0) * 2.0;
+        gl_FragColor = vec4(c * uAlpha, uAlpha);
+      }`;
+    const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x);
+      if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
+    const p = gl.createProgram();
+    gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
+    gl.bindAttribLocation(p, 0, 'aPos'); gl.bindAttribLocation(p, 1, 'aNor'); gl.bindAttribLocation(p, 2, 'aIdx'); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = n => gl.getUniformLocation(p, n);
+    return { p, mvp: u('uMVP'), model: u('uModel'), cam: u('uCam'), alpha: u('uAlpha'), time: u('uTime'), ext: u('uExt'), drop: u('uDrop') };
+  })();
+  /* where the drops sit: random but fixed, inside the shards, clear of the edges and of each other.
+     The bigger ones slide down a little after they form, then stick. */
+  const dropSet = (() => {
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const segDist = (x, y, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy))); return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); };
+    const room = (x, y) => { for (const { v } of MARK) { let c = false; for (let i = 0, j = v.length - 1; i < v.length; j = i++) if ((v[i][1] > y) !== (v[j][1] > y) && x < (v[j][0] - v[i][0]) * (y - v[i][1]) / (v[j][1] - v[i][1]) + v[i][0]) c = !c;
+      if (c) return Math.min(...v.map((p, i) => segDist(x, y, p, v[(i + 1) % v.length]))); } return -1; };
+    const out = [];
+    for (let tries = 0; out.length < DROPN && tries < 6000; tries++) {
+      const r = 0.014 + 0.062 * Math.pow(rnd(), 2.4), x = -0.85 + 1.7 * rnd(), y = -0.95 + 1.95 * rnd();
+      if (room(x, y) < r * 1.25) continue;
+      if (out.some(d => Math.hypot(d.x - x, d.y - y) < d.r + r + 0.02)) continue;
+      let slide = 0;
+      if (r > 0.042) for (const want of [0.42, 0.3, 0.18]) { if (room(x, y - want) > r * 1.25 && !out.some(d => Math.abs(d.x - x) < d.r + r && d.y < y && d.y > y - want - r)) { slide = want * (0.6 + 0.4 * rnd()); break; } }
+      out.push({ x, y, r, slide, dur: 3.5 + 3 * rnd() });
+    }
+    return out;
+  })();
+  const dropU = new Float32Array(DROPN * 4);
 
   /* rotation state: drag to spin (mouse: both axes; touch: sideways only, so the page still scrolls) */
   const stage = document.getElementById('markStage'), hint = document.getElementById('markHint');
@@ -1100,14 +1273,36 @@ function start() {
   }
 
   /* the mark slides out of the green when the hero comes into view, and sinks back when it leaves */
-  let ext = 0;
+  let ext = 0, lastExtE = 0, crossT = -1, nextDrip = 0, tipX = 0, tipY = 0;
+  const CROSS = 1 - 0.35 / 1.95;                           /* ext at which the face breaks the surface */
+  const rip = [[0, 0, -99, 0], [0, 0, -99, 0], [0, 0, -99, 0], [0, 0, -99, 0]], ripU = new Float32Array(16), bulgeU = new Float32Array(4);
+  const addRip = (ox, oy, t0, amp) => { let k = 0; rip.forEach((r, i) => { if (r[2] < rip[k][2]) k = i; }); rip[k] = [ox, oy, t0, amp]; };
+  function water(extE) {
+    /* screen-space waves for the glass pass, placed relative to the stage centre so they scroll with it */
+    const r = stage ? stage.getBoundingClientRect() : null;
+    if (!r) return;
+    const sx = r.left + r.width / 2 - cx, sy = r.top + r.height / 2 - cy;
+    if (crossT < 0 && extE >= CROSS) {
+      crossT = t; addRip(0, 0, t, 1); addRip(0, 0, t + 0.32, 0.7); addRip(0, 0, t + 0.8, 0.45); nextDrip = t + 3.2;
+    }
+    if (crossT >= 0 && extE < 0.3) crossT = -1;            /* sunk again: the next rise starts wet */
+    if (crossT >= 0 && t > nextDrip && !calm) { addRip(tipX, tipY, t, 0.28); nextDrip = t + 2.6 + 2.4 * Math.random(); }
+    rip.forEach(([ox, oy, t0, amp], i) => ripU.set([sx + ox, sy + oy, t0, amp], i * 4));
+    /* before it breaks through, the surface swells over it like a lens */
+    const swell = crossT < 0 ? Math.max(0, (extE - 0.45) / (CROSS - 0.45)) : Math.max(0, 1 - (t - crossT) / 0.35);
+    bulgeU.set([sx, sy, swell * swell, Math.min(r.width, r.height) * 0.36]);
+  }
   function drawMark(dt, now) {
     if (!stage) return;
     const r = stage.getBoundingClientRect();
     const seen = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / Math.max(1, r.height);
-    const want = seen > 0.35 ? 1 : 0;
-    ext = calm ? 1 : Math.max(0, Math.min(1, ext + (want ? dt / 1.8 : -dt / 0.9)));
+    const go = !window.__loader || window.__markGo;
+    const want = go && seen > 0.35 ? 1 : 0;
+    const riseTime = window.__risenOnce ? 2.2 : 3.4;          /* the first rise, after the loader, is the slow one */
+    ext = calm ? (go ? 1 : 0) : Math.max(0, Math.min(1, ext + (want ? dt / riseTime : -dt / 0.9)));
+    if (ext >= 1) window.__risenOnce = true;
     const extE = ext < 0.5 ? 4 * ext * ext * ext : 1 - Math.pow(2 - 2 * ext, 3) / 2;   /* ease in-out */
+    lastExtE = extE;
     if (r.bottom < 0 || r.top > innerHeight || r.width < 8) return;
     const S = spinState;
     if (!S.drag) {
@@ -1123,7 +1318,8 @@ function start() {
     for (const [a, v, lim] of [['ry', 'vy', 1.05], ['rx', 'vx', 0.6]]) {
       if (Math.abs(S[a]) > lim) { const over = S[a] - Math.sign(S[a]) * lim; S[a] -= over * (S.drag ? 0.6 : 1 - Math.exp(-dt * 8)); if (Math.sign(S[v]) === Math.sign(over)) S[v] *= 0.5; }
     }
-    if (markBorn < 0) markBorn = now;
+    if (markBorn < 0 && (!window.__loader || window.__markGo)) markBorn = now;
+    if (markBorn < 0) return;
     const life = calm ? 1 : Math.min(1, (now - markBorn) / 1100);
     const grow = 1 - Math.pow(1 - life, 3);
     const k = W / cw;
@@ -1143,13 +1339,42 @@ function start() {
     gl.uniform3f(markProg.u.cam, 0, 0, dist);
     gl.uniform1f(markProg.u.alpha, life);
     gl.uniform1f(markProg.u.ext, extE);
+    const filmLine = crossT < 0 ? 1.2 : 1.2 - Math.max(0, t - crossT - 0.25) / 2.6 * 2.5;
+    gl.uniform1f(markProg.u.film, calm ? -1.5 : filmLine);
     gl.uniform1f(markProg.u.time, t);
     gl.bindBuffer(gl.ARRAY_BUFFER, markBuf);
     gl.enableVertexAttribArray(1);
     gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
     gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
     gl.drawArrays(gl.TRIANGLES, 0, markCount);
+    /* the drops bead up where the sheet has drained, then the big ones slide and stick */
+    dropSet.forEach((d, i) => {
+      let sc = 0, y = d.y;
+      if (calm) sc = 1;
+      else if (crossT >= 0) {
+        const age = t - (crossT + 0.25 + (1.2 - d.y) / 2.5 * 2.6);
+        sc = Math.max(0, Math.min(1, age / 0.45)); sc = 1 - Math.pow(1 - sc, 3);
+        if (d.slide && age > 0.6) { const f = Math.min(1, (age - 0.6) / d.dur); y -= d.slide * (1 - Math.pow(1 - f, 2.2)); }
+      }
+      dropU.set([d.x, y, d.r, sc], i * 4);
+    });
+    gl.useProgram(dropProg.p);
+    gl.uniformMatrix4fv(dropProg.mvp, false, new Float32Array(mvp));
+    gl.uniformMatrix4fv(dropProg.model, false, new Float32Array(model));
+    gl.uniform3f(dropProg.cam, 0, 0, dist);
+    gl.uniform1f(dropProg.alpha, life); gl.uniform1f(dropProg.time, t); gl.uniform1f(dropProg.ext, extE);
+    gl.uniform4fv(dropProg.drop, dropU);
+    gl.bindBuffer(gl.ARRAY_BUFFER, dropBuf);
+    gl.enableVertexAttribArray(2);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28, 0);
+    gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 28, 12);
+    gl.vertexAttribPointer(2, 1, gl.FLOAT, false, 28, 24);
+    gl.drawArrays(gl.TRIANGLES, 0, dropCount);
+    gl.disableVertexAttribArray(2);
     gl.disableVertexAttribArray(1);
+    /* drips fall off the bottom tip back into the water */
+    { const x = 0.0, y = -1.0, z = 0.15, w_ = mvp[3] * x + mvp[7] * y + mvp[11] * z + mvp[15];
+      tipX = ((mvp[0] * x + mvp[4] * y + mvp[8] * z + mvp[12]) / w_) * r.width / 2; tipY = -((mvp[1] * x + mvp[5] * y + mvp[9] * z + mvp[13]) / w_) * r.height / 2 + 6; }
     /* glints ride the corners as the mark turns */
     sparkSrc.forEach(([x, y, z0, ph], i) => {
       const z = z0 - (1 - extE) * 1.95;
@@ -1263,11 +1488,16 @@ function start() {
     gl.uniform4fv(glass.u.uBub, bubU);
     gl.uniform1i(glass.u.uBubN, nb);
     gl.uniform1f(glass.u.uBubA, bubA);
+    water(lastExtE);
+    gl.uniform4fv(glass.u.uRip, ripU);
+    gl.uniform4fv(glass.u.uBulge, bulgeU);
+    gl.uniform1f(glass.u.uTime, t);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     drawMark(dt, now);
 
-    if (!window.__liquid) window.__liquid = { ready: true };
+    if (!window.__liquid) window.__liquid = { ready: true, frames: 0 };
+    window.__liquid.frames++;
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
