@@ -1,6 +1,6 @@
 ---
 name: preispodev.xyz
-description: Portfolio and price list of Arsen Vasiuta, laid over live green satin with real refracting glass.
+description: Portfolio and price list of Arsen Vasiuta, laid over live green fluted glass lit by the cursor, with real refracting glass panels.
 colors:
   bg: "#03140a"
   bg-2: "#052010"
