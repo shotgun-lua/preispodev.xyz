@@ -7,7 +7,17 @@
 <meta name="theme-color" content="#03140a">
 <meta name="robots" content="noindex, nofollow">
 <title>Shard — парсер клиентов</title>
-<script>try{if(!localStorage.getItem('preispodev-leads-access'))document.documentElement.classList.add('locked')}catch(e){document.documentElement.classList.add('locked')}</script>
+<script>
+/* доступ: ключ навсегда или пробный день */
+window.SHARD = {DAY:864e5, MAX:20,
+  get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} },
+  full(){ return !!this.get('preispodev-leads-access'); },
+  left(){ const t = +this.get('shard-trial'); return t ? Math.max(0, Math.min(this.DAY, t + this.DAY - Date.now())) : 0; },
+  used(){ return +this.get('shard-trial-used') || 0; },
+  trial(){ return !this.full() && this.left() > 0; }};
+if (!SHARD.full() && (!SHARD.trial() || location.hash === '#buy')) document.documentElement.classList.add('locked');
+</script>
 <link rel="icon" type="image/svg+xml" href="/img/mark.svg?v=2">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap" rel="stylesheet">
@@ -200,6 +210,12 @@ html.locked .gate{display:block;position:relative;min-height:100dvh}
 .offer .buy{font-size:15px;width:100%}
 .pmsg{font-size:14px;min-height:21px;color:var(--live)}
 .pmsg.bad{color:#ffb38a}
+.trial .sub{margin-top:8px;text-align:center}
+.trialbar{display:none;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px 10px 18px;border-radius:18px;font-size:14px;color:var(--text)}
+.trialbar.on{display:flex}
+.trialbar b{color:var(--ink);font-variant-numeric:tabular-nums}
+.trialbar .btn{margin-left:auto}
+.app:has(.trialbar.on){grid-template-rows:auto auto 1fr}
 .pay{font-size:14px;color:var(--text);line-height:1.55;border-top:1px solid var(--line);padding-top:16px}
 .pay button{margin-top:10px}
 .offer .lbl{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px}
@@ -316,6 +332,7 @@ dialog.find[open]{animation:dlgIn .22s ease-out}
       <div class="promo"><input id="promo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" aria-describedby="promoMsg"><button class="btn" type="submit" id="promoGo">Применить</button></div>
       <p class="pmsg" id="promoMsg" role="status" style="margin-top:8px"></p>
     </form>
+    <div class="trial" id="trialBox" hidden><button class="btn buy" type="button" id="trialGo">Попробовать бесплатно</button><p class="sub">1 день и 20 любых заведений, оплата не нужна.</p></div>
     <button class="btn btn-primary buy" type="button" id="buy">Купить за $6</button>
     <div class="pay" id="pay" hidden></div>
   </section>
@@ -339,6 +356,8 @@ dialog.find[open]{animation:dlgIn .22s ease-out}
       <label class="btn btn-sm" title="Открыть другой leads.json">JSON<input type="file" id="fileIn" accept=".json,application/json" class="sr"></label>
     </div>
   </header>
+
+  <div class="trialbar glass" id="trialBar" role="status"><span id="trialTxt"></span><button class="btn btn-primary btn-sm" type="button" id="trialBuy">Купить за $5.40</button></div>
 
   <div class="main">
     <aside class="filters glass" id="filters" aria-label="Фильтры">
@@ -427,27 +446,40 @@ if (root.classList.contains('locked')) {
   const say = (t, bad) => { const p = $('#promoMsg'); p.textContent = t; p.classList.toggle('bad', !!bad); };
   const hash = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('preispodev-leads:' + t)))].map(b => b.toString(16).padStart(2, '0')).join('');
   let code = '';
+  function promo(c, pct){
+    off = pct; code = c;
+    $('#price').innerHTML = `<b>${cost()}</b><s>$${PRICE}</s><span>один раз и навсегда</span>`;
+    $('#buy').textContent = 'Купить за ' + cost(); $('#pay').hidden = true; $('#promo').value = c;
+    const began = SHARD.get('shard-trial'), left = SHARD.left();
+    $('#trialBox').hidden = !!began && !left;
+    $('#trialGo').textContent = left ? 'Вернуться к пробному периоду' : 'Попробовать бесплатно';
+    say(began && !left ? `Пробный день закончился, но скидка ${pct}% осталась. Список и заметки сохранились` : left ? `Скидка ${pct}% применена` : `Скидка ${pct}% и бесплатный день твои`);
+  }
+  const saved = SHARD.get('shard-promo');
+  if (saved) hash(saved).then(h => { if (typeof CODES[h] === 'number') promo(saved, CODES[h]); });
+  $('#trialGo').addEventListener('click', () => {
+    if (!SHARD.get('shard-trial')) SHARD.set('shard-trial', Date.now());
+    if (!SHARD.trial()) return location.reload();
+    history.replaceState(null, '', location.pathname);
+    root.classList.remove('locked'); if (show) show.stop();
+    dispatchEvent(new CustomEvent('unlocked', {detail:'trial'}));
+  });
   $('#promoForm').addEventListener('submit', async e => {
     e.preventDefault();
     const c = $('#promo').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (!c) return say('Введи промокод или ключ', true);
     const hit = CODES[await hash(c)];
     if (!hit) return say('Такого кода нет. Проверь, нет ли опечатки', true);
-    if (typeof hit === 'number') {
-      off = hit; code = c;
-      $('#price').innerHTML = `<b>${cost()}</b><s>$${PRICE}</s><span>один раз и навсегда</span>`;
-      $('#buy').textContent = 'Купить за ' + cost(); $('#pay').hidden = true;
-      return say(`Скидка ${hit}% применена`);
-    }
+    if (typeof hit === 'number') { SHARD.set('shard-promo', c); return promo(c, hit); }
     try { localStorage.setItem('preispodev-leads-access', hit); } catch (x) {}
     root.classList.remove('locked'); if (show) show.stop();
     dispatchEvent(new CustomEvent('unlocked', {detail:hit}));
   });
   $('#buy').addEventListener('click', () => {
-    const text = `Привет! Хочу купить Shard, парсер клиентов, за ${cost()}${code ? ` (промокод ${code})` : ''}. Как оплатить?`;
+    const text = `Привет! Хочу купить Shard, парсер клиентов, за ${cost()}${code ? ` со скидкой, промокод ${code}` : ''}. Как оплатить?`;
     const p = $('#pay'); p.hidden = false;
     const tg = `https://t.me/${TG}?text=${encodeURIComponent(text)}`;
-    p.innerHTML = `Напиши в Telegram <b>@${TG}</b>. В ответ придёт, как оплатить, а после оплаты — ключ. Его вводишь в поле выше.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn btn-sm" href="${tg}" target="_blank" rel="noopener noreferrer">Открыть Telegram</a><a class="btn btn-sm" href="mailto:${MAIL}?subject=${encodeURIComponent('Shard')}&body=${encodeURIComponent(text)}">Написать на почту</a></div>`;
+    p.innerHTML = `Напиши в Telegram <b>@${TG}</b>. ${code ? `В сообщении уже есть промокод <b>${code}</b>, не удаляй его: по нему скидка.` : ''} В ответ придёт, как оплатить, а после оплаты — ключ. Его вводишь в поле выше.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn btn-sm" href="${tg}" target="_blank" rel="noopener noreferrer">Открыть Telegram</a><a class="btn btn-sm" href="mailto:${MAIL}?subject=${encodeURIComponent('Shard')}&body=${encodeURIComponent(text)}">Написать на почту</a></div>`;
     p.scrollIntoView({block:'nearest'});
     window.open(tg, '_blank', 'noopener');
   });
@@ -832,7 +864,22 @@ function applyMe(rewrite){
   if (rewrite) { LEADS.forEach(l => { if (!('kind' in l)) ENG.refresh(l); }); persist(); if (sel) renderDetail(); }
 }
 applyMe();
-addEventListener('unlocked', () => { applyMe(); quizOpen(); });
+addEventListener('unlocked', () => { applyMe(); trialPaint(); if (!(S.me && S.me.done)) quizOpen(); });
+
+/* ───── пробный период ───── */
+const goBuy = () => { location.hash = 'buy'; location.reload(); };
+function trialPaint(){
+  const on = SHARD.trial(), bar = $('#trialBar');
+  bar.classList.toggle('on', on); if (!on) return;
+  const m = Math.ceil(SHARD.left() / 6e4), h = Math.floor(m / 60), n = Math.max(0, SHARD.MAX - SHARD.used());
+  $('#trialTxt').innerHTML = `Пробный период: ещё <b>${h ? h + ' ч ' : ''}${m % 60} мин</b>, ${n ? `осталось <b>${n}</b> из ${SHARD.MAX} заведений` : `все <b>${SHARD.MAX}</b> заведений найдены`}`;
+}
+$('#trialBuy').addEventListener('click', goBuy);
+setInterval(() => {
+  if (document.documentElement.classList.contains('locked') || SHARD.full()) return;
+  if (SHARD.trial()) trialPaint(); else if (!(job && job.running)) goBuy();
+}, 2e4);
+trialPaint();
 
 /* ───── анкета: ответы идут в сообщения и в поиск ───── */
 const QZ = $('#quizDlg'), Qt = [
@@ -924,7 +971,7 @@ function paintFindBtn(st){
   } else { FB.textContent = 'Найти клиентов'; FB.removeAttribute('aria-busy'); }
 }
 
-FB.addEventListener('click', () => { if (!myData().name) return quizOpen(); paintFind(job); DLG.showModal(); const c = $('#fCity'); if (c) c.select(); });
+FB.addEventListener('click', () => { if (!SHARD.full() && SHARD.used() >= SHARD.MAX && !(job && job.running)) { toast('Пробные 20 заведений закончились', {label:'Купить', fn:goBuy}); return; } if (!myData().name) return quizOpen(); paintFind(job); DLG.showModal(); const c = $('#fCity'); if (c) c.select(); });
 DLG.addEventListener('click', e => {
   if (e.target === DLG || e.target.closest('[data-close]')) { DLG.close(); return; }
   if (e.target.id === 'fStop') { if (stopper) stopper.abort(); return; }
@@ -956,7 +1003,9 @@ $('#findForm').addEventListener('submit', async e => {
   store.save();
   err.hidden = true;
   if (!req.cats.length) { err.textContent = 'Выбери хотя бы одну категорию'; err.hidden = false; return; }
-  runSearch({...req, limit:+req.limit || 0});
+  let limit = +req.limit || 0;
+  if (!SHARD.full()) { const n = SHARD.MAX - SHARD.used(); if (n <= 0 || !SHARD.trial()) return goBuy(); limit = Math.min(limit || n, n); }
+  runSearch({...req, limit});
 });
 
 async function runSearch(req){
@@ -976,6 +1025,7 @@ async function runSearch(req){
       progress:p => { job = {running:true, ...p}; paint(); },
       onLeads:fresh => {
         shownLeads = fresh.length;
+        if (!SHARD.full()) { SHARD.set('shard-trial-used', SHARD.used() + fresh.length); trialPaint(); }
         if (!fresh.length) return;
         const keep = sel;
         load({meta:{city:req.city}, leads:[...LEADS, ...fresh]});
