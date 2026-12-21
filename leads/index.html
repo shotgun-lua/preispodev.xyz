@@ -381,7 +381,7 @@ dialog.find[open]{animation:dlgIn .22s ease-out}
 const root = document.documentElement, $ = s => document.querySelector(s);
 if (root.classList.contains('locked')) {
   const CODES = {"5e8915a2896d9ce6f6f1cd3fc503be5d987c5e3f5b8c6454c2aeea2f92d84044":10,"7bebfca352e9018252d650cf95c3c0341681abac6e7d146db2c156e6c5760c51":"dev","91d6b4b7c34625959fc9d2664f94fad1705b6cb610ea59f921a8689b154eaefa":"key","b149108b30c1cbdfffb7677f1206dd72efe5b94ea2c712dac3ec6b609ab6887a":"key","1bda4936b2bf5668b4e5cc4c647965a3ca75150b5db037562b97e273bc27e8e8":"key","2d5723451b3dc7195b9cf3fbbc7b6cfc9becd353f74d7003eed41ddb53dc7623":"key","273b93e80513a44e9b334572526846374661e10f0c1eb4bcb016b5bb0aecd62d":"key","53aed65c822d6393893b89ce94a5bbd16063b967681169995bcc18bbf84a51b9":"key","2c82b051ff0caffce76f44c28c5a9df395b4c69bba3210d0225b30c757876f18":"key","9fa4c97ddd4ddde3d1ee999adc7e9c60fc16bbf0d01020e95f421eb3989de084":"key","ac39c9993f5e6d4ed1a5f22bf320701e0521320806b2c10754a509e3fe36039b":"key","641e72779e8c3dc8b417528e158a29ec1f3185229db7bf07f2a69429301a4db7":"key","a55f42fba3c5e543cf5ca3aba29e6af403f95fcfe232932c1eecd4c7ee820ded":"key","bf220e3028070b81f9da9bac2f86d56015a5d02d7d1cfc0d4b38d77aed52787a":"key","881bfd0da12025257bd5409b663a968eb0f88cb2e4f2bb98a1562571318bd06e":"key","97a4b6808ef0daad146eeec724a10e531eab1b0dbe6d758c49989ffdc14c5b6a":"key","50e88e72c2954bd8f8bbcee028621a13cc942af1005a00dd59007deb7e9f2f4a":"key","2f18d788a2e89bfe0aedbd9e4e0cddeb4287236c6417464af49891f996a7967e":"key","696ae39e96618674dec496bd929ac0d7bfe5d03111b0b09d5f17ece9c838d022":"key","ce24e72fe65bef7b6736e3843304e3be889be76efa4555bdd46c324b547f8840":"key","39ec6d8709c00953ad9b339ae4d8ac4005106dd4cb3ce39eaaebd1b764024c45":"key","27ba064aa9b3ce0c599452ee83ad9ec8bee76d73f202cce4001bbbef77312040":"key","5379e8e09b2ed1474520d73b18bf570edbb2a5e3aa52e25ab57abdedd274e4c1":"key","4ac41d5fc86b8f29fbf90555f88ba28b6690af92adeeb0971e249dda1b92689f":"key","c2b0d75758d1837c94dbffd6310ec13b0c96a6d692864cc5873d44c157b7be03":"key","eaaf07dbd9d59504b3e5751ecb9cc71c4a97039f7a2e380f0d3fc29685671d97":"key","c97e7a73ccc70326cfaad87dc4e8666c83db4b69c0252997ed7ddc53d8c96dc7":"key","4ba2070ca2da0f9776cb84d583aa45393973fb085a9611d5354690e0330625c0":"key","d426a0a917eb84a409f40800fd9b1264739edf63031757c7c787f9b8ecffcf12":"key","42aeb2b61896fe0e2d21ff71e77fd3cd1a9accf3ab59a8da85744976d858fb1e":"key","34abb9e75d931717ecbf173a9907ecb822b0a23d737f1d883ad4d8aa2cf3f185":"key","438c314e4afde830bc6ad92e0b4db6b3bd22ee140b45fdff4d3ec422df5bfd69":"key","8aaacb37b7d397db53f5dfe5f160ba287f3e5cc3cf12ac8abf3efa36ca1adfc6":"key","0f9984ca618d68c1e6bc3218bd3ccc1e23faf0385f621e7bed40ea7477693692":"key","db70925045b96b595425efa146c4ee12d52c9a07e69b37122ab5d6cf7783a4cc":"key","e35b633176ebe22d10ca617866121ca21e17b0cb47e2736e4a30568b1ddd502c":"key","95f341b5800168f0c37c479102f788a959d699f0bbc107e3d1c0a1c6daa91751":"key","e5c7177a8ca4b365cdc8ac2a259813fbb6428152fcb799a68809cd362cbc00b0":"key","aaab4384ea34be86b02f09b7059de8a62ee53e7e4bfbfb6eb275e2b98d51829d":"key","ea749edb9f9efe5379e5fafb9e439b6f3be13c41c986be70323d5934198eb890":"key","76fda58b4b670340104ada903a8f8bbb78b6e9c233e71551d91ec672c2d3dc73":"key","b53485e4abf95161228d83279d5cbf886c8d69ba6059d39a29ce6598b38334d6":"key"};
-  const PRICE = 6, MAIL = 'preispodev@gmail.com';
+  const PRICE = 6, MAIL = 'preispodev@gmail.com', TG = 'Goreliyy';
   let show = null, off = 0;
   const cap = $('#stageCap'), pause = $('#stagePause');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -393,7 +393,7 @@ if (root.classList.contains('locked')) {
       if (!root.classList.contains('locked')) return;
       show = m.start($('#stage'), {still, onCaption:c => { cap.style.opacity = c ? 1 : 0; if (c) cap.textContent = c; }});
       window.__show = show;
-    } catch (e) { pause.hidden = true; $('#stage').style.display = 'none'; }
+    } catch (e) { pause.hidden = true; $('#stage').style.display = 'none'; cap.parentNode.hidden = true; $('#gate').style.paddingTop = '76px'; }
   })();
   pause.onclick = () => { if (!show) return; const p = show.toggle(); pause.setAttribute('aria-label', p ? 'Запустить анимацию' : 'Остановить анимацию');
     pause.querySelector('path').setAttribute('d', p ? 'M8 5l11 7-11 7z' : 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'); };
@@ -420,10 +420,10 @@ if (root.classList.contains('locked')) {
   $('#buy').addEventListener('click', () => {
     const text = `Привет! Хочу купить парсер клиентов за ${cost()}${code ? ` (промокод ${code})` : ''}. Как оплатить?`;
     const p = $('#pay'); p.hidden = false;
-    p.innerHTML = `Напиши на <b>${MAIL}</b>. В ответ придёт, как оплатить, а после оплаты — ключ. Его вводишь в поле выше.<br><button class="btn btn-sm" type="button">Скопировать почту</button>`;
-    p.querySelector('button').onclick = async ev => { try { await navigator.clipboard.writeText(MAIL); ev.target.textContent = 'Скопировано'; } catch (x) { ev.target.textContent = MAIL; } };
+    const tg = `https://t.me/${TG}?text=${encodeURIComponent(text)}`;
+    p.innerHTML = `Напиши в Telegram <b>@${TG}</b>. В ответ придёт, как оплатить, а после оплаты — ключ. Его вводишь в поле выше.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn btn-sm" href="${tg}" target="_blank" rel="noopener noreferrer">Открыть Telegram</a><a class="btn btn-sm" href="mailto:${MAIL}?subject=${encodeURIComponent('Парсер клиентов')}&body=${encodeURIComponent(text)}">Написать на почту</a></div>`;
     p.scrollIntoView({block:'nearest'});
-    location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Парсер клиентов')}&body=${encodeURIComponent(text)}`;
+    window.open(tg, '_blank', 'noopener');
   });
 }
 </script>
