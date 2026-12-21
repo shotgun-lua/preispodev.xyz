@@ -1,6 +1,9 @@
 /* Поиск клиентов прямо в браузере: OpenStreetMap → контакты → первое сообщение. Без сервера. */
 window.LeadEngine = (() => {
-const ME = {name:'', site:'', price:''};
+const ME = {name:'', site:'', price:'', days:'', fem:false};
+// «нашёл» → «нашла», если пишет девушка
+const FEM = [['Натрапив','Натрапила'],['знайшов','знайшла'],['побачив','побачила'],['Подивився','Подивилася'],['помітив','помітила'],['Хотів ','Хотіла '],
+  ['Наткнулся','Наткнулась'],['нашёл','нашла'],['увидел','увидела'],['Посмотрел','Посмотрела'],['заметил','заметила'],['Хотел ','Хотела ']];
 // ключ: [фильтры OSM, UA, RU, слово UA, слово RU]
 const CATS = {
   dentist:[['amenity=dentist'],'Стоматологія','Стоматология','стоматології','стоматологии'],
@@ -152,7 +155,7 @@ function score(l){
 }
 
 function message(l, lang){
-  const ua = lang === 'ua', c = CATS[l.cat] || CATS.shop, w = ua ? c[3] : c[4], n = l.name, st = l.site.status;
+  const ua = lang === 'ua', c = CATS[l.cat] || CATS.shop, w = ua ? c[3] : c[4], n = '\u0001', st = l.site.status;
   const pts = ISSUES.filter(i => (l.marks || []).includes(i[0]) && i[0] !== 'dead').map(i => ua ? i[2] : i[3]);
   let b;
   if (st === 'none') {
@@ -171,7 +174,15 @@ function message(l, lang){
     b = ua ? `Бачу, що у «${n}» вже є сайт. Якщо думаєте його оновити, можу зробити сучасний і зручний з телефону.`
            : `Вижу, что у «${n}» уже есть сайт. Если думаете его обновить, могу сделать современный и удобный с телефона.`;
   }
-  const works = !ME.site ? '' : ua ? `Мої роботи${ME.price ? ` й ціни (від ${ME.price})` : ''} — на ${ME.site}. ` : `Мои работы${ME.price ? ` и цены (от ${ME.price})` : ''} — на ${ME.site}. `;
+  if (ME.fem) for (const [m, f] of FEM) b = b.split(m).join(f);
+  b = b.split('\u0001').join(l.name);
+  const cost = ME.price ? (ua ? `від ${ME.price}` : `от ${ME.price}`) : '';
+  let days = ME.days;
+  for (const [u, r] of [['днів','дней'],['дні','дня'],['тижнів','недель'],['тижні','недели'],['тиждень','неделю'],['місяць','месяц']]) days = ua ? days.split(r).join(u) : days.split(u).join(r);
+  const facts = [ME.site && (ua ? `Мої роботи: ${ME.site}.` : `Мои работы: ${ME.site}.`),
+    cost && (ua ? `Сайт коштує ${cost}${days ? `, роблю за ${days}` : ''}.` : `Сайт стоит ${cost}${days ? `, делаю за ${days}` : ''}.`),
+    !cost && ME.days && (ua ? `Роблю за ${days}.` : `Делаю за ${days}.`)].filter(Boolean).join(' ');
+  const works = facts ? facts + '\n\n' : '';
   return ua
     ? `Добрий день! Мене звати ${ME.name}, я роблю сайти для малого бізнесу.\n\n${b}\n\n${works}Якщо цікаво, можу показати, як міг би виглядати ваш сайт. Кому краще про це написати?`
     : `Добрый день! Меня зовут ${ME.name}, я делаю сайты для малого бизнеса.\n\n${b}\n\n${works}Если интересно, могу показать, как мог бы выглядеть ваш сайт. Кому лучше об этом написать?`;
@@ -233,5 +244,5 @@ async function search({city, cats, limit, check}, {known, progress, signal, onLe
   return {found:all.length, added:fresh.length};
 }
 
-return {CATS, ISSUES, search, mark, query, refresh:finalize, setMe:m => Object.assign(ME, m)};
+return {CATS, ISSUES, search, mark, query, refresh:finalize, sample:lang => message({name:lang === 'ua' ? 'Назва бізнесу' : 'Название бизнеса', cat:'beauty', ig:1, site:{status:'none'}}, lang), setMe:m => Object.assign(ME, m)};
 })();

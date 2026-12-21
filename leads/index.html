@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#03140a">
 <meta name="robots" content="noindex, nofollow">
-<title>Парсер клиентов — preispodev</title>
+<title>Shard — парсер клиентов</title>
 <script>try{if(!localStorage.getItem('preispodev-leads-access'))document.documentElement.classList.add('locked')}catch(e){document.documentElement.classList.add('locked')}</script>
 <link rel="icon" type="image/svg+xml" href="/img/mark.svg?v=2">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -241,8 +241,21 @@ dialog.find[open]{animation:dlgIn .22s ease-out}
 .err{color:#ffb38a;font-size:14px}
 .howto{display:flex;flex-direction:column;gap:12px;color:var(--text);font-size:15px}
 .howto code{font-family:'SFMono-Regular',ui-monospace,Menlo,monospace;font-size:14px;background:rgba(0,0,0,.35);padding:10px 12px;border-radius:10px;display:block;color:var(--ink)}
-.me3{display:grid;grid-template-columns:1fr 1.3fr .7fr;gap:12px;margin-bottom:14px}
-@media (max-width:520px){.me3{grid-template-columns:1fr 1fr}.me3 .field:nth-child(2){grid-column:1/-1;grid-row:2}.cats{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+@media (max-width:520px){.cats{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+
+/* анкета */
+.quiz .field+.field,.quiz fieldset+.field,.quiz .field+fieldset{margin-top:18px}
+.quiz .hint{font-size:13px;color:var(--muted-2);margin-top:6px}
+.quiz .step{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.quiz .bar{margin-top:10px}
+.quiz .bar i{width:100%;transform-origin:left;transition:transform .25s ease-out}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{position:relative;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0}
+.pick span{display:flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,.04);font-size:14px;font-weight:600;transition:background .15s ease-out,border-color .15s ease-out}
+.pick input:checked+span{background:rgba(255,106,43,.18);border-color:var(--accent);color:#ffb48c}
+.pick input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.quiz .sample{white-space:pre-wrap;font-size:14px;line-height:1.55;color:var(--text);background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:18px}
 
 /* тост */
 .toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:var(--glass-2);border:1px solid var(--line-strong);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:14px;font-weight:600;box-shadow:0 20px 50px -20px rgba(0,0,0,.9);transition:opacity .2s ease-out,transform .25s ease-out;z-index:50;max-width:calc(100vw - 24px)}
@@ -259,6 +272,7 @@ dialog.find[open]{animation:dlgIn .22s ease-out}
 @media (max-width:760px){
   body{overflow:auto}
   .app{height:auto;min-height:100dvh;padding:10px}
+  .top-actions{flex-wrap:wrap;margin-left:0!important;width:100%}
   header.top{border-radius:22px;flex-wrap:wrap;padding:12px 14px;gap:10px}
   .summary{order:3;width:100%;gap:12px}
   .main{grid-template-columns:1fr}
@@ -290,12 +304,12 @@ dialog.find[open]{animation:dlgIn .22s ease-out}
 </svg>
 
 <main class="gate" id="gate">
-  <canvas id="stage" role="img" aria-label="3D-показ парсера: кристалл сканирует город, находит бизнесы без сайта, собирает их в список и пишет сообщение"></canvas>
+  <canvas id="stage" role="img" aria-label="3D-показ Shard: кристалл сканирует город, находит бизнесы без сайта, собирает их в список и пишет сообщение"></canvas>
   <a class="brand gate-brand" href="/"><svg viewBox="120 77 324 624" aria-hidden="true"><path fill="#ffd9b0" d="M259 88 L169 179 L145 220 L204 223 L241 232 L270 88 Z"/><path fill="#ffb27a" d="M283 88 L256 223 L321 170 L394 189 L292 88 Z"/><path fill="#ff6a2b" d="M140 232 L137 303 L147 349 L172 436 L220 549 L255 640 L277 679 L257 408 L240 245 L202 236 Z"/><path fill="#ff8f4d" d="M253 242 L270 407 L288 650 L343 381 L353 192 L324 184 Z"/><path fill="#ef4d12" d="M366 196 L356 382 L294 684 L308 677 L380 532 L409 437 L422 320 L426 223 L400 205 Z"/></svg>PREISPODEV</a>
   <div class="gate-cap"><button class="btn" type="button" id="stagePause" aria-label="Остановить анимацию"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><p id="stageCap"></p></div>
   <section class="offer glass" aria-labelledby="offerT">
-    <h1 id="offerT">Парсер, который ищет клиентов на сайты</h1>
-    <p class="lead">Находит бизнесы в любом городе Украины, показывает, у кого на карте нет сайта и куда им писать, и готовит первое сообщение. Работает в браузере, даже с телефона.</p>
+    <h1 id="offerT">Shard ищет клиентов на сайты</h1>
+    <p class="lead">Это парсер для веб-разработчиков. Находит бизнесы в любом городе Украины, показывает, у кого на карте нет сайта и куда им писать, и готовит первое сообщение. Работает в браузере, даже с телефона.</p>
     <p class="price" id="price" aria-live="polite"><b>$6</b><span>один раз и навсегда</span></p>
     <form id="promoForm" novalidate>
       <label class="lbl" for="promo">Промокод или ключ доступа</label>
@@ -311,7 +325,7 @@ dialog.find[open]{animation:dlgIn .22s ease-out}
   <header class="top glass">
     <div class="brand">
       <svg viewBox="120 77 324 624" aria-hidden="true"><path fill="#ffd9b0" d="M259 88 L169 179 L145 220 L204 223 L241 232 L270 88 Z"/><path fill="#ffb27a" d="M283 88 L256 223 L321 170 L394 189 L292 88 Z"/><path fill="#ff6a2b" d="M140 232 L137 303 L147 349 L172 436 L220 549 L255 640 L277 679 L257 408 L240 245 L202 236 Z"/><path fill="#ff8f4d" d="M253 242 L270 407 L288 650 L343 381 L353 192 L324 184 Z"/><path fill="#ef4d12" d="M366 196 L356 382 L294 684 L308 677 L380 532 L409 437 L422 320 L426 223 L400 205 Z"/></svg>
-      PREISPODEV <span>лиды</span>
+      SHARD
     </div>
     <div class="summary" id="summary" aria-live="polite"></div>
     <div class="top-actions">
@@ -320,6 +334,7 @@ dialog.find[open]{animation:dlgIn .22s ease-out}
         <button type="button" data-lang="ua" aria-pressed="true">UA</button>
         <button type="button" data-lang="ru" aria-pressed="false">RU</button>
       </div>
+      <button class="btn btn-sm" type="button" id="meBtn">Мои данные</button>
       <button class="btn btn-sm" type="button" id="exportBtn" title="Скачать отфильтрованных в CSV">CSV</button>
       <label class="btn btn-sm" title="Открыть другой leads.json">JSON<input type="file" id="fileIn" accept=".json,application/json" class="sr"></label>
     </div>
@@ -363,6 +378,17 @@ dialog.find[open]{animation:dlgIn .22s ease-out}
     <aside class="detail glass" id="detail" aria-label="Лид"><div class="placeholder">Выбери бизнес слева</div></aside>
   </div>
 </div>
+
+<dialog class="find quiz" id="quizDlg" aria-labelledby="quizTitle">
+  <form id="quizForm" novalidate>
+    <div class="find-head"><div><h2 id="quizTitle"></h2><p id="quizSub"></p></div>
+      <button class="btn btn-sm" type="button" id="quizX" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div><span class="step" id="quizStep"></span><div class="bar"><i id="quizBar"></i></div></div>
+    <div id="quizBody"></div>
+    <p class="err" id="quizErr" role="alert" hidden></p>
+    <div class="find-foot"><button class="btn btn-primary" type="submit" id="quizNext"></button><button class="btn" type="button" id="quizBack">Назад</button></div>
+  </form>
+</dialog>
 
 <dialog class="find" id="findDlg" aria-labelledby="findTitle">
   <form method="dialog" id="findForm" novalidate>
@@ -418,16 +444,16 @@ if (root.classList.contains('locked')) {
     dispatchEvent(new CustomEvent('unlocked', {detail:hit}));
   });
   $('#buy').addEventListener('click', () => {
-    const text = `Привет! Хочу купить парсер клиентов за ${cost()}${code ? ` (промокод ${code})` : ''}. Как оплатить?`;
+    const text = `Привет! Хочу купить Shard, парсер клиентов, за ${cost()}${code ? ` (промокод ${code})` : ''}. Как оплатить?`;
     const p = $('#pay'); p.hidden = false;
     const tg = `https://t.me/${TG}?text=${encodeURIComponent(text)}`;
-    p.innerHTML = `Напиши в Telegram <b>@${TG}</b>. В ответ придёт, как оплатить, а после оплаты — ключ. Его вводишь в поле выше.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn btn-sm" href="${tg}" target="_blank" rel="noopener noreferrer">Открыть Telegram</a><a class="btn btn-sm" href="mailto:${MAIL}?subject=${encodeURIComponent('Парсер клиентов')}&body=${encodeURIComponent(text)}">Написать на почту</a></div>`;
+    p.innerHTML = `Напиши в Telegram <b>@${TG}</b>. В ответ придёт, как оплатить, а после оплаты — ключ. Его вводишь в поле выше.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn btn-sm" href="${tg}" target="_blank" rel="noopener noreferrer">Открыть Telegram</a><a class="btn btn-sm" href="mailto:${MAIL}?subject=${encodeURIComponent('Shard')}&body=${encodeURIComponent(text)}">Написать на почту</a></div>`;
     p.scrollIntoView({block:'nearest'});
     window.open(tg, '_blank', 'noopener');
   });
 }
 </script>
-<script src="engine.js?v=4"></script>
+<script src="engine.js?v=5"></script>
 <script>
 (() => {
 const ENG = window.LeadEngine;
@@ -800,22 +826,63 @@ S.find = S.find || {city:'Київ', cats:['dentist','clinic','beauty','auto'], 
 const catsAll = () => Object.entries(ENG.CATS).map(([k,c]) => [k, c[2]]);
 
 const access = () => { try { return localStorage.getItem('preispodev-leads-access'); } catch (e) { return null; } };
-const myData = () => S.me || (access() === 'dev' ? {name:'Арсен', site:'preispodev.xyz', price:'$40'} : {name:'', site:'', price:''});
+const myData = () => S.me || (access() === 'dev' ? {name:'Арсен', site:'preispodev.xyz', price:'$40', days:'3–4 дня'} : {name:'', site:'', price:''});
 function applyMe(rewrite){
   ENG.setMe(myData());
   if (rewrite) { LEADS.forEach(l => { if (!('kind' in l)) ENG.refresh(l); }); persist(); if (sel) renderDetail(); }
 }
 applyMe();
-addEventListener('unlocked', () => { applyMe(); toast('Доступ открыт навсегда'); });
+addEventListener('unlocked', () => { applyMe(); quizOpen(); });
+
+/* ───── анкета: ответы идут в сообщения и в поиск ───── */
+const QZ = $('#quizDlg'), Qt = [
+  ['Давай знакомиться', 'Это попадёт в сообщения, которые Shard пишет за тебя.'],
+  ['Про твою работу', 'Можно заполнить не всё: чего нет, того не будет в сообщении.'],
+  ['Кого ищем', 'Поменять ответы можно в любой момент кнопкой «Мои данные».'],
+];
+let qs = 0, qd = null;
+const qField = (k, label, ph, hint, attr = '') => `<div class="field"><label class="lbl" for="q_${k}">${label}</label><input type="text" id="q_${k}" data-q="${k}" value="${esc(qd[k] || '')}" placeholder="${esc(ph)}" autocomplete="off" ${attr}>${hint ? `<p class="hint">${hint}</p>` : ''}</div>`;
+const qPick = (k, label, opts) => `<fieldset class="field"><legend class="lbl">${label}</legend><div class="pick">${opts.map(([v, t]) => `<label><input type="radio" name="q_${k}" data-q="${k}" value="${v}" ${String(qd[k]) === v ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div></fieldset>`;
+function quizPaint(){
+  $('#quizTitle').textContent = Qt[qs][0]; $('#quizSub').textContent = Qt[qs][1];
+  $('#quizStep').textContent = `Шаг ${qs + 1} из 3`; $('#quizBar').style.transform = `scaleX(${(qs + 1) / 3})`;
+  $('#quizErr').hidden = true; $('#quizBack').hidden = !qs; $('#quizBack').style.display = qs ? '' : 'none';
+  $('#quizNext').textContent = qs < 2 ? 'Дальше' : 'Сохранить и искать';
+  $('#quizBody').innerHTML = qs === 0
+    ? qField('name', 'Как тебя зовут?', 'Имя', '', 'maxlength="40"') + qPick('fem', 'Как писать о тебе?', [['false', 'Нашёл, посмотрел'], ['true', 'Нашла, посмотрела']])
+    : qs === 1
+    ? qField('price', 'Сколько стоит сайт, от?', '$100 или 4000 грн', '', 'maxlength="20"') + qField('days', 'За сколько делаешь?', '5 дней', '', 'maxlength="24"') + qField('site', 'Где посмотреть твои работы?', 'Сайт, Instagram или Behance', '', 'maxlength="80" spellcheck="false" autocapitalize="off"')
+    : qField('city', 'В каком городе искать клиентов?', 'Київ', '', 'maxlength="60"') + qPick('lang', 'На каком языке писать?', [['ua', 'Українська'], ['ru', 'Русский']]) + '<p class="sample" id="quizSample"></p>';
+  quizSample();
+  const i = $('#quizBody input[type=text]'); if (i && matchMedia('(min-width:761px)').matches) i.focus();
+}
+function quizMe(){ return {name:qd.name.trim(), site:qd.site.trim(), price:qd.price.trim(), days:qd.days.trim(), fem:String(qd.fem) === 'true', done:true}; }
+function quizSample(){
+  const p = $('#quizSample'); if (!p) return;
+  ENG.setMe(quizMe());
+  p.textContent = ENG.sample(qd.lang);
+}
+function quizOpen(){
+  qd = {name:'', site:'', price:'', days:'', fem:false, ...myData(), city:(S.find && S.find.city) || 'Київ', lang:S.lang}; qs = 0;
+  quizPaint(); if (!QZ.open) QZ.showModal();
+}
+$('#quizBody').addEventListener('input', e => { const k = e.target.dataset.q; if (k) { qd[k] = e.target.value; quizSample(); if (k === 'name') $('#quizErr').hidden = true; } });
+$('#quizBack').addEventListener('click', () => { qs--; quizPaint(); });
+$('#quizX').addEventListener('click', () => QZ.close());
+QZ.addEventListener('close', () => applyMe());
+$('#quizForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (qs === 0 && !qd.name.trim()) { const er = $('#quizErr'); er.textContent = 'Напиши имя, без него сообщение не подписать'; er.hidden = false; $('#q_name').focus(); return; }
+  if (qs < 2) { qs++; quizPaint(); return; }
+  S.me = quizMe(); S.find.city = qd.city.trim() || 'Київ'; store.save();
+  applyMe(true); setLang(qd.lang); QZ.close();
+  $('#findBody').innerHTML = ''; FB.click();
+});
+$('#meBtn').addEventListener('click', quizOpen);
 
 function findForm(){
-  const f = S.find, me = myData();
+  const f = S.find;
   return `
-    <div class="me3">
-      <div class="field"><label class="lbl" for="mName">Твоё имя</label><input type="text" id="mName" value="${esc(me.name)}" autocomplete="given-name" maxlength="40"></div>
-      <div class="field"><label class="lbl" for="mSite">Ссылка на работы</label><input type="text" id="mSite" value="${esc(me.site)}" autocomplete="off" spellcheck="false" maxlength="80"></div>
-      <div class="field"><label class="lbl" for="mPrice">Цена от</label><input type="text" id="mPrice" value="${esc(me.price)}" placeholder="$40" autocomplete="off" maxlength="20"></div>
-    </div>
     <div class="row2">
       <div class="field"><label class="lbl" for="fCity">Город</label><input type="text" id="fCity" value="${esc(f.city)}" autocomplete="off" spellcheck="false"></div>
       <div class="field"><label class="lbl" for="fLimit">Максимум</label><input type="number" id="fLimit" min="0" step="50" inputmode="numeric" placeholder="все" value="${esc(f.limit)}"></div>
@@ -857,7 +924,7 @@ function paintFindBtn(st){
   } else { FB.textContent = 'Найти клиентов'; FB.removeAttribute('aria-busy'); }
 }
 
-FB.addEventListener('click', () => { paintFind(job); DLG.showModal(); const c = $('#fCity'), n = $('#mName'); if (n && !n.value) n.focus(); else if (c) c.select(); });
+FB.addEventListener('click', () => { if (!myData().name) return quizOpen(); paintFind(job); DLG.showModal(); const c = $('#fCity'); if (c) c.select(); });
 DLG.addEventListener('click', e => {
   if (e.target === DLG || e.target.closest('[data-close]')) { DLG.close(); return; }
   if (e.target.id === 'fStop') { if (stopper) stopper.abort(); return; }
@@ -886,10 +953,7 @@ $('#findForm').addEventListener('submit', async e => {
     limit: $('#fLimit').value.trim(),
   };
   S.find = req;
-  const me = {name:$('#mName').value.trim(), site:$('#mSite').value.trim(), price:$('#mPrice').value.trim()};
-  if (!me.name) { err.textContent = 'Напиши своё имя: оно будет в сообщениях'; err.hidden = false; $('#mName').focus(); return; }
-  const changed = JSON.stringify(me) !== JSON.stringify(myData());
-  S.me = me; store.save(); applyMe(changed);
+  store.save();
   err.hidden = true;
   if (!req.cats.length) { err.textContent = 'Выбери хотя бы одну категорию'; err.hidden = false; return; }
   runSearch({...req, limit:+req.limit || 0});
@@ -956,7 +1020,7 @@ async function restore(){
 
 /* ───── клавиатура ───── */
 document.addEventListener('keydown', e => {
-  if (DLG.open || document.documentElement.classList.contains('locked')) return;
+  if (DLG.open || QZ.open || document.documentElement.classList.contains('locked')) return;
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
   if (e.key === '/' && !typing) { e.preventDefault(); $('#q').focus(); return; }
   if (e.key === 'Escape') { if (typing) document.activeElement.blur(); else $('#detail').classList.remove('open'); return; }
@@ -1024,6 +1088,7 @@ if (!reduce) {
 $('#q').value = F.q || '';
 load(DATA);
 restore();
+if (!document.documentElement.classList.contains('locked') && !(S.me && S.me.done)) quizOpen();
 })();
 </script>
 </body>
