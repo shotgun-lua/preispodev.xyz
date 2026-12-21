@@ -17,7 +17,7 @@ const CATS = {
   study:[['amenity=language_school','amenity=driving_school','amenity=music_school','amenity=prep_school'],'Навчання','Обучение','школи','школы'],
   hotel:[['tourism=hotel','tourism=hostel','tourism=guest_house'],'Житло','Жильё','готелю','отеля'],
 };
-const MIRRORS = ['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+const MIRRORS = ['https://ovp.dresel.systems/api/interpreter','https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter'];
 const MOBILE = new Set('39 50 63 66 67 68 73 91 92 93 94 95 96 97 98 99'.split(' '));
 const RX_SOCIAL = /^https?:\/\/([^/]*\.)?(instagram\.com|facebook\.com|fb\.com|t\.me|telegram\.me|tiktok\.com|linktr\.ee|taplink\.(cc|at|ws)|goo\.gl|g\.page|youtube\.com|olx\.ua|google\.com\/maps)/i;
 const RX_TG = /(?:t\.me|telegram\.me)\/(?!share|joinchat|addstickers|s\/)([A-Za-z0-9_+]{4,64})/i;
@@ -57,13 +57,21 @@ function normUrl(u){
   try { return new URL(u).href; } catch (e) { return null; }
 }
 
-function query(city, cats){
-  const c = city.replace(/["\\\[\];]/g, '').trim();
-  const area = /^(київ|киев|kyiv|kiev)$/i.test(c)
-    ? 'area["wikidata"="Q1899"]->.a;'
-    : `(${['name','name:ru','name:uk','name:en'].map(k => `area["${k}"="${c}"]["boundary"="administrative"];`).join('')})->.a;`;
-  const parts = cats.flatMap(k => CATS[k][0]).map(f => { const [k, v] = f.split('='); return `nwr["${k}"="${v}"]["name"](area.a);`; });
-  return `[out:json][timeout:90];${area}(${parts.join('')});out center tags;`;
+function query(box, cats){
+  const parts = cats.flatMap(k => CATS[k][0]).map(f => { const [k, v] = f.split('='); return `nwr["${k}"="${v}"]["name"];`; });
+  return `[out:json][timeout:90][bbox:${box.join(',')}];(${parts.join('')});out center tags;`;
+}
+
+/* границы города прямоугольником: юг, запад, север, восток */
+async function cityBox(city, signal){
+  if (/^(київ|киев|kyiv|kiev)$/i.test(city.trim())) return [50.21, 30.23, 50.59, 30.83];
+  const q = new URLSearchParams({q:city, format:'json', limit:1, countrycodes:'ua', featureType:'settlement'});
+  let d;
+  try { d = await timed('https://nominatim.openstreetmap.org/search?' + q, {json:true}, 20000, signal); }
+  catch (e) { if (signal.aborted) throw e; throw new Error('не смог найти город на карте'); }
+  if (!d.length) throw new Error(`не нашёл город «${city}» в Украине`);
+  const [s, n, w, e] = d[0].boundingbox.map(Number);
+  return [s, w, n, e];
 }
 
 async function timed(url, opt, ms, signal){
@@ -81,7 +89,8 @@ async function handleJson(r){
 }
 
 async function osm(city, cats, progress, signal){
-  const body = new URLSearchParams({data:query(city, cats)});
+  progress({stage:'osm', msg:'Ищу город…'});
+  const body = new URLSearchParams({data:query(await cityBox(city, signal), cats)});
   for (let i = 0; i < MIRRORS.length; i++) {
     progress({stage:'osm', msg:i ? `Карта занята, пробую запасной сервер (${i + 1} из ${MIRRORS.length})…` : 'Ищу бизнесы на карте, это до минуты…'});
     try { return (await timed(MIRRORS[i], {method:'POST', body, json:true}, 100000, signal)).elements || []; }

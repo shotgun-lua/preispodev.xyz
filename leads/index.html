@@ -282,6 +282,7 @@ dialog.find[open]{animation:dlgIn .22s ease-out}
       <fieldset id="f-cat"><legend>Категория</legend></fieldset>
       <button class="btn btn-sm reset" type="button" id="resetBtn">Сбросить фильтры</button>
       <p class="kbd"><kbd>↑</kbd> <kbd>↓</kbd> листать · <kbd>C</kbd> скопировать · <kbd>O</kbd> скопировать и открыть · <kbd>/</kbd> поиск</p>
+      <p class="sub">Данные: © участники OpenStreetMap</p>
     </aside>
 
     <section class="listwrap glass" aria-label="Список">
@@ -314,7 +315,7 @@ dialog.find[open]{animation:dlgIn .22s ease-out}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="engine.js"></script>
+<script src="engine.js?v=3"></script>
 <script>
 (() => {
 const ENG = window.LeadEngine;
@@ -794,7 +795,7 @@ async function runSearch(req){
     if (stopper.signal.aborted) return finish(shownLeads ? 'Остановил, найденные остались в списке' : 'Поиск остановлен');
     job = null; stopper = null; paintFindBtn(null);
     $('#findBody').innerHTML = findForm();
-    const err = $('#fErr'); err.textContent = 'Не получилось: ' + x.message + '. Попробуй через минуту или выбери меньше категорий.'; err.hidden = false;
+    const err = $('#fErr'); err.textContent = 'Не получилось: ' + x.message + (/город/.test(x.message) ? '. Проверь название.' : '. Попробуй через минуту или выбери меньше категорий.'); err.hidden = false;
     if (!DLG.open) toast('Поиск не удался — открой «Найти клиентов»');
   }
 }
