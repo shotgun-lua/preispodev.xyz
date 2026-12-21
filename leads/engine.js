@@ -1,0 +1,227 @@
+/* Поиск клиентов прямо в браузере: OpenStreetMap → контакты → первое сообщение. Без сервера. */
+window.LeadEngine = (() => {
+const ME = {ua:'Арсен', ru:'Арсен', site:'preispodev.xyz', price:'$40'};
+// ключ: [фильтры OSM, UA, RU, слово UA, слово RU]
+const CATS = {
+  dentist:[['amenity=dentist'],'Стоматологія','Стоматология','стоматології','стоматологии'],
+  clinic:[['amenity=clinic','amenity=doctors'],'Клініка','Клиника','клініки','клиники'],
+  beauty:[['shop=beauty','shop=hairdresser','shop=cosmetics'],'Краса','Красота','салону','салона'],
+  cafe:[['amenity=cafe'],"Кав'ярня",'Кофейня',"кав'ярні",'кофейни'],
+  food:[['amenity=restaurant','amenity=fast_food','shop=bakery','shop=confectionery'],'Їжа','Еда','закладу','заведения'],
+  fitness:[['leisure=fitness_centre','leisure=sports_centre'],'Спорт','Спорт','залу','зала'],
+  auto:[['shop=car_repair','shop=tyres','amenity=car_wash'],'Авто','Авто','автосервісу','автосервиса'],
+  flowers:[['shop=florist'],'Квіти','Цветы','квіткового магазину','цветочного магазина'],
+  vet:[['amenity=veterinary','shop=pet','shop=pet_grooming'],'Тварини','Животные','бізнесу для тварин','бизнеса для животных'],
+  shop:[['shop=clothes','shop=shoes','shop=jewelry','shop=gift','shop=furniture'],'Магазин','Магазин','магазину','магазина'],
+  repair:[['craft=electronics_repair','shop=mobile_phone','shop=computer','craft=shoemaker','shop=dry_cleaning'],'Ремонт','Ремонт','сервісу','сервиса'],
+  study:[['amenity=language_school','amenity=driving_school','amenity=music_school','amenity=prep_school'],'Навчання','Обучение','школи','школы'],
+  hotel:[['tourism=hotel','tourism=hostel','tourism=guest_house'],'Житло','Жильё','готелю','отеля'],
+};
+const MIRRORS = ['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+const MOBILE = new Set('39 50 63 66 67 68 73 91 92 93 94 95 96 97 98 99'.split(' '));
+const RX_SOCIAL = /^https?:\/\/([^/]*\.)?(instagram\.com|facebook\.com|fb\.com|t\.me|telegram\.me|tiktok\.com|linktr\.ee|taplink\.(cc|at|ws)|goo\.gl|g\.page|youtube\.com|olx\.ua|google\.com\/maps)/i;
+const RX_TG = /(?:t\.me|telegram\.me)\/(?!share|joinchat|addstickers|s\/)([A-Za-z0-9_+]{4,64})/i;
+const RX_IG = /instagram\.com\/(?!p\/|reel\/|explore|accounts|stories)([A-Za-z0-9_.]{2,30})/i;
+const RX_FB = /(?:facebook|fb)\.com\/(?!sharer|plugins|profile\.php|groups|pages|share)([A-Za-z0-9_.\-]{3,60})/i;
+
+// недостатки, которые отмечаются кнопками: [ключ, кнопка, UA, RU]
+const ISSUES = [
+  ['dead','Не открывается','сайт зараз не відкривається','сайт сейчас не открывается'],
+  ['mobile','Плохо на телефоне','з телефону сайтом незручно користуватися','с телефона сайтом неудобно пользоваться'],
+  ['old','Старый дизайн','дизайн виглядає застарілим','дизайн выглядит устаревшим'],
+  ['slow','Долго грузится','сайт довго вантажиться','сайт долго грузится'],
+  ['contact','Трудно написать','складно знайти, як швидко подзвонити чи написати','сложно найти, как быстро позвонить или написать'],
+  ['price','Нет цен','не видно цін на послуги','не видно цен на услуги'],
+];
+
+function phone(raw){
+  const d = String(raw || '').replace(/\D/g, '');
+  if (/^380\d{9}$/.test(d)) return '+' + d;
+  if (/^80\d{9}$/.test(d)) return '+3' + d;
+  if (/^0\d{9}$/.test(d)) return '+38' + d;
+  return null;
+}
+const isMobile = p => MOBILE.has(p.slice(4, 6));
+function handle(v, rx){
+  if (!v) return null;
+  v = v.split(';')[0].trim();
+  const m = rx.exec(v);
+  if (m) return m[1].replace(/^\.+|\.+$/g, '');
+  v = v.replace(/^@/, '').replace(/\/$/, '');
+  return /^[A-Za-z0-9_.]{2,64}$/.test(v) ? v : null;
+}
+function normUrl(u){
+  if (!u) return null;
+  u = u.split(';')[0].trim();
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  try { return new URL(u).href; } catch (e) { return null; }
+}
+
+function query(city, cats){
+  const c = city.replace(/["\\\[\];]/g, '').trim();
+  const area = /^(київ|киев|kyiv|kiev)$/i.test(c)
+    ? 'area["wikidata"="Q1899"]->.a;'
+    : `(${['name','name:ru','name:uk','name:en'].map(k => `area["${k}"="${c}"]["boundary"="administrative"];`).join('')})->.a;`;
+  const parts = cats.flatMap(k => CATS[k][0]).map(f => { const [k, v] = f.split('='); return `nwr["${k}"="${v}"]["name"](area.a);`; });
+  return `[out:json][timeout:90];${area}(${parts.join('')});out center tags;`;
+}
+
+async function timed(url, opt, ms, signal){
+  const c = new AbortController(), stop = () => c.abort();
+  if (signal) { if (signal.aborted) stop(); signal.addEventListener('abort', stop); }
+  const t = setTimeout(stop, ms);
+  try { const r = await fetch(url, {...opt, signal:c.signal}); return opt.json ? await handleJson(r) : r; }
+  finally { clearTimeout(t); if (signal) signal.removeEventListener('abort', stop); }
+}
+async function handleJson(r){
+  if (!r.ok) throw new Error('код ' + r.status);
+  const d = await r.json();
+  if (d.remark && /error|timed out/i.test(d.remark) && !(d.elements || []).length) throw new Error('карта перегружена');
+  return d;
+}
+
+async function osm(city, cats, progress, signal){
+  const body = new URLSearchParams({data:query(city, cats)});
+  for (let i = 0; i < MIRRORS.length; i++) {
+    progress({stage:'osm', msg:i ? `Карта занята, пробую запасной сервер (${i + 1} из ${MIRRORS.length})…` : 'Ищу бизнесы на карте, это до минуты…'});
+    try { return (await timed(MIRRORS[i], {method:'POST', body, json:true}, 100000, signal)).elements || []; }
+    catch (e) { if (signal.aborted) throw e; }
+  }
+  throw new Error('серверы карты сейчас не отвечают');
+}
+
+function catOf(t, cats){
+  for (const k of [...cats, ...Object.keys(CATS)])
+    if (CATS[k][0].some(f => { const [a, b] = f.split('='); return t[a] === b; })) return k;
+  return cats[0];
+}
+function fromOsm(el, cats){
+  const t = el.tags || {}, g = (...ks) => { for (const k of ks) if (t[k]) return t[k]; return null; };
+  const phones = [...new Set([g('contact:phone','phone'), g('contact:mobile','mobile')].filter(Boolean).join(';').split(/[;,]/).map(phone).filter(Boolean))];
+  const l = {
+    id:`osm:${el.type[0]}${el.id}`, name:t.name, cat:catOf(t, cats),
+    address:[g('addr:street'), g('addr:housenumber')].filter(Boolean).join(', ') || g('addr:full'),
+    lat:el.lat ?? el.center?.lat ?? null, lon:el.lon ?? el.center?.lon ?? null,
+    hours:g('opening_hours'), phones, email:g('contact:email','email'),
+    website:g('contact:website','website','url'),
+    tg:handle(g('contact:telegram','telegram'), RX_TG), ig:handle(g('contact:instagram','instagram'), RX_IG),
+    fb:handle(g('contact:facebook','facebook'), RX_FB), viber:phone(g('contact:viber','viber')), src:{},
+  };
+  for (const k of ['tg','ig','viber']) if (l[k]) l.src[k] = 'osm';
+  const url = normUrl(l.website);
+  l.site = {status:'none', issues:[], url, final:null, builder:null, secs:null};
+  if (url && RX_SOCIAL.test(url)) {
+    l.site.status = 'social'; l.site.issues = ['вместо сайта — ссылка на соцсеть'];
+    for (const [k, rx] of [['ig',RX_IG],['tg',RX_TG],['fb',RX_FB]]) { const m = rx.exec(url); if (m && !l[k]) { l[k] = m[1]; l.src[k] = 'osm'; } }
+  } else if (url) l.site.status = 'unk';
+  return l;
+}
+
+function channels(l){
+  const ch = [], mob = l.phones.filter(isMobile), src = l.src || {};
+  const add = (type, label, url, sure, s) => ch.push({type, label, url, sure, src:s});
+  if (l.tg) add('tg', l.tg[0] === '+' ? l.tg : '@' + l.tg, 'https://t.me/' + l.tg, true, src.tg);
+  else if (mob[0]) add('tg', mob[0], 'https://t.me/' + mob[0], false, 'phone');
+  if (l.ig) add('ig', '@' + l.ig, 'https://ig.me/m/' + l.ig, true, src.ig);
+  if (l.viber) add('viber', l.viber, 'viber://chat?number=' + encodeURIComponent(l.viber), true, src.viber);
+  else if (mob[0]) add('viber', mob[0], 'viber://chat?number=' + encodeURIComponent(mob[0]), false, 'phone');
+  if (l.email) add('email', l.email, 'mailto:' + l.email, true, 'osm');
+  if (l.fb) add('fb', l.fb, 'https://m.me/' + l.fb, true, 'osm');
+  for (const p of l.phones) add('phone', p, 'tel:' + p, true, 'osm');
+  const o = {tg:0, ig:1, viber:2, email:3, fb:4, phone:5};
+  return ch.sort((a, b) => (a.type === 'phone') - (b.type === 'phone') || b.sure - a.sure || o[a.type] - o[b.type]);
+}
+
+function score(l){
+  let s = {none:60, social:60, broken:55, weak:40, meh:20, unk:20, ok:0}[l.site.status];
+  const ch = l.channels, m = c => ['tg','ig','viber'].includes(c.type);
+  s += ch.some(c => c.sure && m(c)) ? 25 : ch.some(m) ? 15 : ch.length ? 5 : -40;
+  if (l.ig) s += 5;
+  if (['dentist','clinic','beauty','auto','hotel','study'].includes(l.cat)) s += 8;
+  if (l.hours) s += 2;
+  return s;
+}
+
+function message(l, lang){
+  const ua = lang === 'ua', c = CATS[l.cat] || CATS.shop, w = ua ? c[3] : c[4], n = l.name, st = l.site.status;
+  const pts = ISSUES.filter(i => (l.marks || []).includes(i[0]) && i[0] !== 'dead').map(i => ua ? i[2] : i[3]);
+  let b;
+  if (st === 'none') {
+    b = ua ? `Натрапив на «${n}» на карті й ${l.ig ? 'знайшов тільки ваш Instagram, а сайту не побачив' : 'не знайшов у вас сайту'}. Сайт для ${w} — це місце, де людина з Google одразу бачить послуги, ціни, адресу і може записатися чи написати в один клік.`
+           : `Наткнулся на «${n}» на карте и ${l.ig ? 'нашёл только ваш Instagram, а сайта не увидел' : 'не нашёл у вас сайта'}. Сайт для ${w} — это место, где человек из Google сразу видит услуги, цены, адрес и может записаться или написать в один клик.`;
+  } else if (st === 'social') {
+    b = ua ? `Подивився «${n}»: замість сайту на карті стоїть посилання на соцмережу. Людям, які шукають у Google, зручніше, коли є нормальна сторінка з цінами й контактами.`
+           : `Посмотрел «${n}»: вместо сайта на карте стоит ссылка на соцсеть. Людям, которые ищут в Google, удобнее, когда есть нормальная страница с ценами и контактами.`;
+  } else if (st === 'broken') {
+    b = ua ? `Хотів подивитися сайт «${n}», але він у мене не відкрився. Якщо так і в інших, люди з карти чи Google можуть іти до конкурентів. Можу зробити новий.`
+           : `Хотел посмотреть сайт «${n}», но он у меня не открылся. Если так и у других, люди с карты или из Google могут уходить к конкурентам. Могу сделать новый.`;
+  } else if (pts.length) {
+    b = ua ? `Подивився сайт «${n}» і помітив: ${pts.join('; ')}. Через це можна втрачати частину заявок. Можу це виправити або зробити новий сайт.`
+           : `Посмотрел сайт «${n}» и заметил: ${pts.join('; ')}. Из-за этого можно терять часть заявок. Могу это исправить или сделать новый сайт.`;
+  } else {
+    b = ua ? `Бачу, що у «${n}» вже є сайт. Якщо думаєте його оновити, можу зробити сучасний і зручний з телефону.`
+           : `Вижу, что у «${n}» уже есть сайт. Если думаете его обновить, могу сделать современный и удобный с телефона.`;
+  }
+  return ua
+    ? `Добрий день! Мене звати ${ME.ua}, я роблю сайти для малого бізнесу.\n\n${b}\n\nМої роботи й ціни (від ${ME.price}) — на ${ME.site}. Якщо цікаво, можу показати, як міг би виглядати ваш сайт. Кому краще про це написати?`
+    : `Добрый день! Меня зовут ${ME.ru}, я делаю сайты для малого бизнеса.\n\n${b}\n\nМои работы и цены (от ${ME.price}) — на ${ME.site}. Если интересно, могу показать, как мог бы выглядеть ваш сайт. Кому лучше об этом написать?`;
+}
+
+function finalize(l){
+  l.channels = channels(l); l.score = score(l);
+  l.prio = l.score >= 70 ? 'high' : l.score >= 40 ? 'mid' : 'low';
+  l.msg = {ua:message(l, 'ua'), ru:message(l, 'ru')};
+  const c = CATS[l.cat] || CATS.shop; l.catName = {ua:c[1], ru:c[2]};
+  const has = t => l.channels.some(x => x.type === t);
+  l.has = {tg:has('tg'), tgSure:!!l.tg, ig:!!l.ig, viber:has('viber'), viberSure:!!(l.viber || l.viber_link), email:!!l.email, phone:l.phones.length > 0};
+  return l;
+}
+
+/* отметка недостатка кнопкой: 'ok' — сайт нормальный */
+function mark(l, key){
+  let m = l.marks || [];
+  if (key === 'ok') m = m.includes('ok') ? [] : ['ok'];
+  else m = m.includes(key) ? m.filter(k => k !== key) : [...m.filter(k => k !== 'ok'), key];
+  l.marks = m;
+  l.site.issues = ISSUES.filter(i => m.includes(i[0])).map(i => i[1].toLowerCase());
+  l.site.status = m.includes('ok') ? 'ok' : m.includes('dead') ? 'broken' : m.length > 1 || m.includes('mobile') || m.includes('old') ? 'weak' : m.length ? 'meh' : 'unk';
+  return finalize(l);
+}
+
+function dedupe(list){
+  const seen = new Map();
+  for (const l of list) {
+    // одинаковое имя без адреса — это могут быть разные точки, их не склеиваем
+    const k = l.address ? l.name.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '') + '|' + l.address.toLowerCase() : l.id;
+    if (!seen.has(k)) seen.set(k, l);
+  }
+  return [...seen.values()];
+}
+
+/* known: Set уже найденных id; onLeads вызывается сразу, как только карта ответила */
+async function search({city, cats, limit, check}, {known, progress, signal, onLeads}){
+  const els = await osm(city, cats, progress, signal);
+  const all = dedupe(els.filter(e => e.tags && e.tags.name).map(e => fromOsm(e, cats))).map(finalize);
+  let fresh = all.filter(l => !known.has(l.id)).sort((a, b) => b.score - a.score);
+  if (limit > 0) fresh = fresh.slice(0, limit);
+  onLeads(fresh);
+  if (check) {
+    const q = fresh.filter(l => l.site.status === 'unk'), total = q.length;
+    let done = 0;
+    const work = async () => {
+      while (q.length && !signal.aborted) {
+        const l = q.shift(), t0 = performance.now();
+        // содержимое чужого сайта браузер не отдаёт, но видно, ответил он по HTTPS или нет
+        try { await timed(l.site.url.replace(/^http:/i, 'https:'), {mode:'no-cors', credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store'}, 12000, signal); l.site.alive = true; l.site.secs = Math.round((performance.now() - t0) / 100) / 10; }
+        catch (e) { if (!signal.aborted) l.site.alive = false; }
+        progress({stage:'sites', done:++done, total});
+      }
+    };
+    progress({stage:'sites', done:0, total});
+    await Promise.all(Array.from({length:8}, work));
+  }
+  return {found:all.length, added:fresh.length};
+}
+
+return {CATS, ISSUES, search, mark, query};
+})();

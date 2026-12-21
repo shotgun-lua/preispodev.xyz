@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#03140a">
+<meta name="robots" content="noindex, nofollow">
+<title>Лиды — preispodev</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='26 73 513 632'%3E%3Cpath fill='%23ff6a2b' d='M125 81 L199 81 L199 630 L159 590 L34 245 Z M232 81 L442 81 L531 249 L232 396 L232 315 L429 230 L381 158 L232 158 Z M232 445 L525 302 L285 697 L232 631 Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#03140a;--bg-2:#052010;--ink:#f4fff6;--text:#dcebdf;--muted:#b9d0be;--muted-2:#8eab95;
+  --line:rgba(205,255,215,.13);--line-strong:rgba(205,255,215,.24);
+  --accent:#ff6a2b;--accent-2:#ef4d12;--accent-ink:#1c0700;--accent-soft:#ff9a66;
+  --live:#a6ff86;--glass:rgba(3,26,11,.62);--glass-2:rgba(3,26,11,.8);
+  --r:18px;--r-lg:26px;--font:'Switzer',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --mx:30%;--my:20%;
+  --tg:#5fb8ff;--ig:#ff7ab8;--vb:#b28cff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.5;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+::selection{background:var(--accent);color:var(--accent-ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* фон: рифлёное зелёное стекло + свет за курсором (как на сайте без WebGL) */
+.backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.38) 0 1px,rgba(255,255,255,.035) 1px 3px,rgba(255,255,255,0) 3px 11px,rgba(0,0,0,.18) 11px 14px,rgba(0,0,0,.42) 14px 15px),
+    radial-gradient(38% 42% at var(--mx) var(--my),rgba(160,255,110,.30),rgba(79,165,42,.14) 40%,transparent 72%),
+    radial-gradient(60% 55% at 85% 90%,rgba(8,56,15,.9),transparent 70%),
+    radial-gradient(70% 60% at 10% 100%,rgba(5,32,16,.9),transparent 70%),
+    linear-gradient(180deg,#041a0c,#03140a);
+  transition:background-position .4s ease-out}
+@media (prefers-reduced-motion:reduce){.backdrop{transition:none}}
+
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);box-shadow:inset 0 1px 0 rgba(220,255,225,.07),0 30px 80px -40px rgba(0,0,0,.8)}
+
+/* каркас */
+.app{height:100dvh;display:grid;grid-template-rows:auto 1fr;gap:14px;padding:14px;padding-top:max(14px,env(safe-area-inset-top))}
+header.top{display:flex;align-items:center;gap:18px;padding:10px 12px 10px 18px;border-radius:999px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px;white-space:nowrap}
+.brand svg{width:19px;height:24px}
+.brand span{color:var(--muted-2);font-weight:600;letter-spacing:.02em}
+.summary{display:flex;gap:16px;color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums;flex-wrap:wrap;min-width:0}
+.summary b{color:var(--ink);font-weight:700}
+.summary .hot b{color:var(--accent-soft)}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.seg{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.18)}
+.seg button{border:0;background:none;padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--muted-2);transition:color .15s ease-out,background .15s ease-out}
+.seg button[aria-pressed="true"]{background:rgba(255,106,43,.16);color:var(--accent-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:8px 16px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);font-size:13.5px;font-weight:600;white-space:nowrap;transition:transform .15s ease-out,background .15s ease-out,border-color .15s ease-out}
+a.btn{text-decoration:none;color:var(--ink)}
+.btn:hover{background:rgba(255,255,255,.1);transform:scale(1.02)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-primary{color:var(--accent-ink);border-color:transparent;background:linear-gradient(180deg,var(--accent),var(--accent-2));box-shadow:0 10px 26px -10px rgba(255,106,43,.65),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-primary:hover{background:linear-gradient(180deg,#ff7a40,var(--accent-2))}
+.btn-sm{min-height:32px;padding:5px 12px;font-size:12.5px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+.main{display:grid;grid-template-columns:260px minmax(340px,1fr) minmax(380px,460px);gap:14px;min-height:0}
+
+/* фильтры */
+.filters{border-radius:var(--r-lg);padding:16px;overflow:auto;display:flex;flex-direction:column;gap:18px;scrollbar-width:thin;scrollbar-color:rgba(205,255,215,.2) transparent}
+.search{position:relative}
+.search svg{position:absolute;left:12px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:var(--muted-2)}
+.search input{width:100%;min-height:40px;padding:9px 12px 9px 36px;border-radius:12px;border:1px solid var(--line-strong);background:rgba(0,0,0,.25);outline:none;font-size:14px}
+.search input::placeholder{color:var(--muted-2)}
+.search input:focus{border-color:var(--accent)}
+fieldset{border:0;display:flex;flex-direction:column;gap:6px}
+legend{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.check{display:flex;align-items:center;gap:10px;min-height:34px;padding:4px 8px;margin:0 -8px;border-radius:10px;font-size:14px;color:var(--text);cursor:pointer;transition:background .15s ease-out}
+.check:hover{background:rgba(255,255,255,.05)}
+.check input{appearance:none;width:18px;height:18px;border-radius:6px;border:1.5px solid var(--line-strong);background:rgba(0,0,0,.25);display:grid;place-items:center;flex:none;transition:background .15s ease-out,border-color .15s ease-out}
+.check input[type=radio]{border-radius:50%}
+.check input:checked{background:var(--accent);border-color:var(--accent)}
+.check input:checked::after{content:"";width:8px;height:5px;border:2px solid var(--accent-ink);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.check input[type=radio]:checked::after{width:6px;height:6px;border:0;border-radius:50%;background:var(--accent-ink);transform:none}
+.check .n{margin-left:auto;color:var(--muted-2);font-size:12.5px;font-variant-numeric:tabular-nums}
+.check .ch-ico{width:16px;height:16px;flex:none}
+.sub{font-size:12.5px;color:var(--muted-2);line-height:1.4}
+.filters .reset{align-self:flex-start}
+
+/* список */
+.listwrap{border-radius:var(--r-lg);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.listbar{display:flex;align-items:center;gap:10px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+.listbar h1{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.listbar .count{color:var(--muted-2);font-size:13px;font-variant-numeric:tabular-nums}
+.listbar select{margin-left:auto;min-height:34px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(0,0,0,.25);padding:4px 12px;font-size:13px;font-weight:600;color:var(--text)}
+.listbar select option{background:#052010}
+.list{overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:rgba(205,255,215,.2) transparent;overscroll-behavior:contain}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;width:100%;text-align:left;padding:13px 18px;border:0;border-bottom:1px solid var(--line);background:none;transition:background .15s ease-out;content-visibility:auto;contain-intrinsic-size:auto 78px}
+.row:hover{background:rgba(255,255,255,.04)}
+.row[aria-selected="true"]{background:rgba(255,106,43,.1)}
+.row.done .r-name{color:var(--muted-2)}
+.r-name{font-weight:650;font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.r-meta{grid-column:1;color:var(--muted-2);font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r-side{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.chs{display:flex;gap:5px}
+.chs i{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;font-style:normal;border:1px solid var(--line)}
+.chs i svg{width:14px;height:14px}
+.chs i.on.tg{color:var(--tg);background:rgba(95,184,255,.12);border-color:rgba(95,184,255,.3)}
+.chs i.on.ig{color:var(--ig);background:rgba(255,122,184,.12);border-color:rgba(255,122,184,.3)}
+.chs i.on.viber{color:var(--vb);background:rgba(178,140,255,.12);border-color:rgba(178,140,255,.3)}
+.chs i.maybe{color:var(--muted-2);border-style:dashed}
+.chs i.off{opacity:.18}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:650;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.none,.tag.social{color:var(--accent-soft);border-color:rgba(255,154,102,.35)}
+.tag.broken{color:#ffb38a;border-color:rgba(255,179,138,.35)}
+.tag.weak{color:#ffd9a3;border-color:rgba(255,217,163,.3)}
+.tag.ok,.tag.meh,.tag.unk{color:var(--muted-2)}
+.st{font-size:11.5px;font-weight:650;color:var(--live)}
+.st.no{color:var(--muted-2)}
+.prio{display:inline-block;width:7px;height:7px;border-radius:2px;flex:none}
+.prio.high{background:var(--accent)}
+.prio.mid{background:#c98a5c}
+.prio.low{background:rgba(205,255,215,.22)}
+.more{margin:14px auto 18px;display:flex}
+.empty{padding:48px 24px;text-align:center;color:var(--muted);display:flex;flex-direction:column;gap:14px;align-items:center}
+.empty h2{font-size:20px;color:var(--ink)}
+.empty code{font-family:'SFMono-Regular',ui-monospace,Menlo,monospace;font-size:13px;background:rgba(0,0,0,.3);padding:3px 8px;border-radius:6px;color:var(--text)}
+
+/* карточка лида */
+.detail{border-radius:var(--r-lg);overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(205,255,215,.2) transparent}
+.d-in{padding:22px;display:flex;flex-direction:column;gap:22px}
+.d-head h2{font-size:clamp(22px,2vw,27px);font-weight:800;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
+.d-head p{color:var(--muted);font-size:14px;margin-top:8px}
+.d-head .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.d-close{display:none}
+section h3{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px}
+.contacts{display:flex;flex-direction:column;gap:6px}
+.contact{display:flex;align-items:center;gap:12px;min-height:46px;padding:7px 8px 7px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.16)}
+.contact .ci{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;border:1px solid var(--line)}
+.contact .ci svg{width:16px;height:16px}
+.contact.tg .ci{color:var(--tg);background:rgba(95,184,255,.12)}
+.contact.ig .ci{color:var(--ig);background:rgba(255,122,184,.12)}
+.contact.viber .ci{color:var(--vb);background:rgba(178,140,255,.12)}
+.contact .cl{min-width:0;flex:1}
+.contact .cl b{display:block;font-size:14px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.contact .cl small{color:var(--muted-2);font-size:12px}
+.contact.best{border-color:rgba(255,106,43,.45);background:rgba(255,106,43,.07)}
+.contact .cact{display:flex;gap:6px}
+.issues{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text)}
+.issues li{display:flex;gap:10px;align-items:baseline}
+.issues li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-soft);flex:none;transform:translateY(-2px)}
+.site-url{display:inline-block;margin-bottom:10px;color:var(--accent-soft);font-size:14px;font-weight:600;word-break:break-all;text-decoration:none;border-bottom:1px solid rgba(255,154,102,.3)}
+.site-url:hover{border-color:var(--accent-soft)}
+.msg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.msg-head h3{margin:0}
+textarea.msg{width:100%;min-height:230px;resize:vertical;padding:14px 16px;border-radius:14px;border:1px solid var(--line-strong);background:rgba(0,0,0,.28);font-size:14.5px;line-height:1.6;color:var(--ink);outline:none;field-sizing:content}
+textarea.msg:focus{border-color:var(--accent)}
+.msg-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.msg-foot .edited{font-size:12px;color:var(--muted-2)}
+.linkbtn{background:none;border:0;color:var(--muted-2);font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
+.linkbtn:hover{color:var(--ink)}
+.status-seg{display:flex;flex-wrap:wrap;gap:6px}
+.status-seg button{min-height:36px;padding:6px 13px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,.04);font-size:13px;font-weight:600;color:var(--text);transition:background .15s ease-out,border-color .15s ease-out,transform .15s ease-out}
+.status-seg button:hover{background:rgba(255,255,255,.09)}
+.status-seg button:active{transform:scale(.97)}
+.status-seg button[aria-pressed="true"]{background:rgba(166,255,134,.13);border-color:rgba(166,255,134,.45);color:var(--live)}
+.status-seg button[data-s="no"][aria-pressed="true"]{background:rgba(255,255,255,.08);border-color:var(--line-strong);color:var(--muted)}
+.note{width:100%;min-height:40px;margin-top:8px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.2);outline:none;font-size:14px;resize:vertical}
+.note:focus{border-color:var(--accent)}
+.kbd{color:var(--muted-2);font-size:12px;line-height:1.7}
+.kbd kbd{font-family:inherit;font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;border:1px solid var(--line-strong);color:var(--text)}
+.placeholder{height:100%;display:grid;place-items:center;color:var(--muted-2);padding:30px;text-align:center}
+
+/* окно поиска */
+dialog.find{margin:auto;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:var(--r-lg);padding:0;color:var(--ink);background:var(--glass-2);border:1px solid var(--line-strong);backdrop-filter:blur(20px) saturate(1.15);-webkit-backdrop-filter:blur(20px) saturate(1.15);box-shadow:0 40px 100px -30px rgba(0,0,0,.9);overflow:auto}
+dialog.find::backdrop{background:rgba(1,8,4,.55);backdrop-filter:blur(3px)}
+dialog.find[open]{animation:dlgIn .22s ease-out}
+@keyframes dlgIn{from{opacity:0;transform:translateY(10px) scale(.99)}}
+@media (prefers-reduced-motion:reduce){dialog.find[open]{animation:none}}
+.find form{padding:24px;display:flex;flex-direction:column;gap:20px}
+.find-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.find-head h2{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.find-head p{color:var(--muted);font-size:14px;margin-top:4px}
+.field label.lbl{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.field input[type=text],.field input[type=number]{width:100%;min-height:42px;padding:9px 12px;border-radius:12px;border:1px solid var(--line-strong);background:rgba(0,0,0,.25);outline:none;font-size:15px}
+.field input:focus{border-color:var(--accent)}
+.row2{display:grid;grid-template-columns:1fr 140px;gap:12px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.cats-head{display:flex;justify-content:space-between;align-items:baseline}
+.find-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.progress{display:flex;flex-direction:column;gap:8px}
+.bar{height:6px;border-radius:999px;background:rgba(205,255,215,.1);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--accent-2),var(--accent));transition:width .3s ease-out}
+.bar.indet i{width:30%;animation:indet 1.3s ease-in-out infinite}
+@keyframes indet{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+@media (prefers-reduced-motion:reduce){.bar.indet i{animation:none;width:100%;opacity:.5}}
+.progress p{font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}
+.err{color:#ffb38a;font-size:14px}
+.howto{display:flex;flex-direction:column;gap:12px;color:var(--text);font-size:15px}
+.howto code{font-family:'SFMono-Regular',ui-monospace,Menlo,monospace;font-size:14px;background:rgba(0,0,0,.35);padding:10px 12px;border-radius:10px;display:block;color:var(--ink)}
+@media (max-width:520px){.cats{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+
+/* тост */
+.toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:var(--glass-2);border:1px solid var(--line-strong);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:14px;font-weight:600;box-shadow:0 20px 50px -20px rgba(0,0,0,.9);transition:opacity .2s ease-out,transform .25s ease-out;z-index:50;max-width:calc(100vw - 24px)}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.toast{transition:opacity .15s}}
+
+/* адаптив */
+@media (max-width:1180px){
+  .main{grid-template-columns:230px 1fr}
+  .detail{position:fixed;right:14px;top:14px;bottom:14px;width:min(460px,calc(100vw - 28px));z-index:30;background:var(--glass-2);transform:translateX(calc(100% + 30px));transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+  .detail.open{transform:none}
+  .d-close{display:inline-flex}
+}
+@media (max-width:760px){
+  body{overflow:auto}
+  .app{height:auto;min-height:100dvh;padding:10px}
+  header.top{border-radius:22px;flex-wrap:wrap;padding:12px 14px;gap:10px}
+  .summary{order:3;width:100%;gap:12px}
+  .main{grid-template-columns:1fr}
+  .filters{max-height:none}
+  .filters.collapsed > :not(.f-toggle):not(.search){display:none}
+  .f-toggle{display:inline-flex!important}
+  .listwrap{min-height:60vh}
+  .list{overflow:visible}
+  .detail{inset:0;width:auto;top:auto;height:92dvh;border-radius:26px 26px 0 0;transform:translateY(100%)}
+}
+.f-toggle{display:none}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.4 4.1 2.9 11.2c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.5c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.5c.6.4 1.4.1 1.6-.6l3.2-15.4c.2-1-.7-1.8-1.6-1.5Zm-3.6 4-7.6 6.9-.3 3.2-1.4-4.4 9-5.9c.3-.2.6.1.3.2Z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/></g><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-viber" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 3c5 0 8.5 2.2 8.5 7.6S17 18 12 18c-.8 0-1.6 0-2.3-.2L6.5 20.6V17c-2-1.3-3-3.4-3-6.4C3.5 5.2 7 3 12 3Z"/><path fill="currentColor" d="M9.2 7.3c.3-.2.8-.2 1 .2l.8 1.3c.2.4.1.8-.2 1l-.4.4c.4.9 1.1 1.7 2 2.1l.4-.4c.3-.3.7-.3 1-.1l1.3.8c.4.2.5.7.2 1l-.6.7c-.5.5-1.2.6-1.9.4-2.1-.8-3.6-2.4-4.4-4.4-.2-.6 0-1.4.4-1.8Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4 7.5 8 5.5 8-5.5"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M6.6 3.8 9 3.5l1.6 4-2 1.4a11 11 0 0 0 6.5 6.5l1.4-2 4 1.6-.3 2.4A2.6 2.6 0 0 1 17.6 20 14.6 14.6 0 0 1 4 6.4a2.6 2.6 0 0 1 2.6-2.6Z"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></g></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></g></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <header class="top glass">
+    <div class="brand">
+      <svg viewBox="26 73 513 632" aria-hidden="true"><defs><linearGradient id="mk" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#ffd48a"/><stop offset=".45" stop-color="#ff8a3a"/><stop offset="1" stop-color="#ef4d12"/></linearGradient></defs><path fill="url(#mk)" d="M125 81 L199 81 L199 630 L159 590 L34 245 Z M232 81 L442 81 L531 249 L232 396 L232 315 L429 230 L381 158 L232 158 Z M232 445 L525 302 L285 697 L232 631 Z"/></svg>
+      PREISPODEV <span>лиды</span>
+    </div>
+    <div class="summary" id="summary" aria-live="polite"></div>
+    <div class="top-actions">
+      <button class="btn btn-primary btn-sm" type="button" id="findBtn">Найти клиентов</button>
+      <div class="seg" role="group" aria-label="Язык сообщений">
+        <button type="button" data-lang="ua" aria-pressed="true">UA</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <button class="btn btn-sm" type="button" id="exportBtn" title="Скачать отфильтрованных в CSV">CSV</button>
+      <label class="btn btn-sm" title="Открыть другой leads.json">JSON<input type="file" id="fileIn" accept=".json,application/json" class="sr"></label>
+    </div>
+  </header>
+
+  <div class="main">
+    <aside class="filters glass" id="filters" aria-label="Фильтры">
+      <div class="search">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <label for="q" class="sr">Поиск</label>
+        <input id="q" type="search" placeholder="Название, адрес, @ник…" autocomplete="off" spellcheck="false">
+      </div>
+      <button class="btn btn-sm f-toggle" type="button" id="fToggle" aria-expanded="false">Фильтры</button>
+
+      <fieldset id="f-prio"><legend>Приоритет</legend></fieldset>
+      <fieldset id="f-ch">
+        <legend>Куда можно написать</legend>
+      </fieldset>
+      <fieldset id="f-site"><legend>Сайт</legend></fieldset>
+      <fieldset id="f-status"><legend>Мой статус</legend></fieldset>
+      <fieldset id="f-cat"><legend>Категория</legend></fieldset>
+      <button class="btn btn-sm reset" type="button" id="resetBtn">Сбросить фильтры</button>
+      <p class="kbd"><kbd>↑</kbd> <kbd>↓</kbd> листать · <kbd>C</kbd> скопировать · <kbd>O</kbd> скопировать и открыть · <kbd>/</kbd> поиск</p>
+    </aside>
+
+    <section class="listwrap glass" aria-label="Список">
+      <div class="listbar">
+        <h1>Кому писать</h1>
+        <span class="count" id="count"></span>
+        <label for="sort" class="sr">Сортировка</label>
+        <select id="sort">
+          <option value="score">Сначала горячие</option>
+          <option value="name">По названию</option>
+          <option value="cat">По категории</option>
+        </select>
+      </div>
+      <div class="list" id="list" role="listbox" aria-label="Лиды" tabindex="0"></div>
+    </section>
+
+    <aside class="detail glass" id="detail" aria-label="Лид"><div class="placeholder">Выбери бизнес слева</div></aside>
+  </div>
+</div>
+
+<dialog class="find" id="findDlg" aria-labelledby="findTitle">
+  <form method="dialog" id="findForm" novalidate>
+    <div class="find-head">
+      <div><h2 id="findTitle">Найти клиентов</h2><p>Новые бизнесы добавятся к списку, твои статусы и заметки останутся.</p></div>
+      <button class="btn btn-sm" type="button" data-close aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="findBody"></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="engine.js"></script>
+<script>
+(() => {
+const ENG = window.LeadEngine;
+const INITIAL = /*__DATA__*/null;
+const KEY = 'preispodev-leads-v1';
+const PAGE = 150;
+
+/* ───── хранилище ───── */
+const store = (() => {
+  let s = {status:{}, notes:{}, msgs:{}, lang:'ua', f:null};
+  try { s = Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  return {
+    s,
+    save(){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  };
+})();
+const S = store.s;
+
+/* ───── справочники ───── */
+const SITE = {
+  none:   ['Нет сайта', 'нет сайта'],
+  social: ['Соцсеть вместо сайта', 'соцсеть вместо сайта'],
+  broken: ['Не работает', 'сайт не работает'],
+  weak:   ['Слабый', 'слабый сайт'],
+  unk:    ['Есть, глянь сам', 'есть сайт'],
+  meh:    ['Есть мелкие проблемы', 'мелкие проблемы'],
+  ok:     ['Нормальный', 'норм сайт'],
+};
+const PRIO = {high:'Горячие', mid:'Средние', low:'Слабые'};
+const STATUS = {new:'Ещё не писал', sent:'Написал', reply:'Ответили', deal:'Договорились', no:'Не интересно'};
+const CH = {
+  tg:{name:'Telegram', ico:'i-tg', open:'Открыть Telegram'},
+  ig:{name:'Instagram', ico:'i-ig', open:'Открыть Direct'},
+  viber:{name:'Viber', ico:'i-viber', open:'Открыть Viber'},
+  email:{name:'Почта', ico:'i-mail', open:'Написать письмо'},
+  fb:{name:'Facebook', ico:'i-fb', open:'Открыть Messenger'},
+  phone:{name:'Телефон', ico:'i-phone', open:'Позвонить'},
+};
+const SRC = {osm:'с карты', site:'с их сайта', csv:'из твоего списка', phone:'по номеру — может не быть'};
+
+const $ = (s, r=document) => r.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico = (id, cls='') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? b : c); };
+
+let DATA = INITIAL, LEADS = [], VIEW = [], shown = PAGE, sel = null;
+
+const defaults = () => ({q:'', prio:[], ch:[], sure:false, site:[], status:['new'], cat:[], sort:'score'});
+let F = Object.assign(defaults(), S.f || {});
+
+const statusOf = l => S.status[l.id] || 'new';
+
+/* ───── фильтрация ───── */
+function match(l, skip){
+  if (F.q) {
+    const hay = (l.name + ' ' + (l.address||'') + ' ' + (l.tg||'') + ' ' + (l.ig||'') + ' ' + (l.phones||[]).join(' ') + ' ' + (l.website||'')).toLowerCase();
+    if (!F.q.toLowerCase().split(/\s+/).every(w => hay.includes(w.replace(/^@/, '')))) return false;
+  }
+  if (skip !== 'prio' && F.prio.length && !F.prio.includes(l.prio)) return false;
+  if (skip !== 'site' && F.site.length && !F.site.includes(l.site.status)) return false;
+  if (skip !== 'status' && F.status.length && !F.status.includes(statusOf(l))) return false;
+  if (skip !== 'cat' && F.cat.length && !F.cat.includes(l.cat)) return false;
+  if (skip !== 'ch' && F.ch.length) {
+    const ok = F.ch.some(c => {
+      if (c === 'tg') return F.sure ? l.has.tgSure : l.has.tg;
+      if (c === 'viber') return F.sure ? l.has.viberSure : l.has.viber;
+      return l.has[c];
+    });
+    if (!ok) return false;
+  }
+  return true;
+}
+
+function apply(){
+  VIEW = LEADS.filter(l => match(l));
+  const by = {
+    score:(a,b)=> (statusRank(a)-statusRank(b)) || b.score-a.score || a.name.localeCompare(b.name,'uk'),
+    name:(a,b)=> a.name.localeCompare(b.name,'uk'),
+    cat:(a,b)=> a.cat.localeCompare(b.cat) || b.score-a.score,
+  }[F.sort];
+  VIEW.sort(by);
+  shown = PAGE;
+  S.f = F; store.save();
+  renderFilters(); renderList(); renderSummary();
+  if (sel && !VIEW.some(l => l.id === sel)) { /* выбранный ушёл из списка — оставляем карточку открытой */ }
+}
+const statusRank = l => ({new:0, reply:1, sent:2, deal:3, no:4}[statusOf(l)]);
+
+/* ───── фильтры ───── */
+function countFor(group, test){ return LEADS.filter(l => match(l, group) && test(l)).length; }
+
+function checkbox(group, value, label, n, extra=''){
+  const arr = F[group];
+  const on = arr.includes(value);
+  return `<label class="check"><input type="checkbox" data-g="${group}" value="${esc(value)}" ${on?'checked':''}>${extra}<span>${esc(label)}</span><span class="n">${n}</span></label>`;
+}
+
+function renderFilters(){
+  $('#f-prio').innerHTML = '<legend>Приоритет</legend>' + Object.entries(PRIO).map(([k,v]) =>
+    checkbox('prio', k, v, countFor('prio', l => l.prio === k), `<span class="prio ${k}" aria-hidden="true"></span>`)).join('');
+
+  const chCount = c => countFor('ch', l => c==='tg' ? (F.sure?l.has.tgSure:l.has.tg) : c==='viber' ? (F.sure?l.has.viberSure:l.has.viber) : l.has[c]);
+  $('#f-ch').innerHTML = '<legend>Куда можно написать</legend>' +
+    ['tg','ig','viber','email','phone'].map(c => checkbox('ch', c, CH[c].name, chCount(c), ico(CH[c].ico,'ch-ico'))).join('') +
+    `<label class="check"><input type="checkbox" id="sureBox" ${F.sure?'checked':''}><span>Только найденные</span></label>
+     <p class="sub">Без галочки Telegram и Viber угадываются по мобильному номеру — аккаунта может не оказаться.</p>`;
+
+  $('#f-site').innerHTML = '<legend>Сайт</legend>' + Object.entries(SITE).map(([k,v]) =>
+    checkbox('site', k, v[0], countFor('site', l => l.site.status === k))).join('');
+
+  $('#f-status').innerHTML = '<legend>Мой статус</legend>' + Object.entries(STATUS).map(([k,v]) =>
+    checkbox('status', k, v, countFor('status', l => statusOf(l) === k))).join('');
+
+  const cats = {};
+  LEADS.forEach(l => { cats[l.cat] = cats[l.cat] || (l.catName && l.catName.ru) || l.cat; });
+  $('#f-cat').innerHTML = '<legend>Категория</legend>' + Object.entries(cats)
+    .map(([k,name]) => [k, name, countFor('cat', l => l.cat === k)])
+    .sort((a,b) => b[2]-a[2])
+    .map(([k,name,n]) => checkbox('cat', k, name, n)).join('');
+  $('#sort').value = F.sort;
+}
+
+$('#filters').addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'sureBox') { F.sure = t.checked; return apply(); }
+  const g = t.dataset.g; if (!g) return;
+  F[g] = t.checked ? [...new Set([...F[g], t.value])] : F[g].filter(v => v !== t.value);
+  apply();
+});
+let qT; $('#q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { F.q = e.target.value.trim(); apply(); }, 120); });
+$('#sort').addEventListener('change', e => { F.sort = e.target.value; apply(); });
+$('#resetBtn').addEventListener('click', () => { F = defaults(); F.status = []; $('#q').value=''; apply(); });
+$('#fToggle').addEventListener('click', e => {
+  const c = $('#filters').classList.toggle('collapsed');
+  e.currentTarget.setAttribute('aria-expanded', String(!c));
+});
+if (matchMedia('(max-width:760px)').matches) $('#filters').classList.add('collapsed');
+
+/* ───── сводка ───── */
+function renderSummary(){
+  const n = LEADS.length;
+  const noSite = LEADS.filter(l => ['none','social','broken'].includes(l.site.status)).length;
+  const hot = LEADS.filter(l => l.prio === 'high' && statusOf(l) === 'new').length;
+  const sent = LEADS.filter(l => ['sent','reply','deal'].includes(statusOf(l))).length;
+  const rep = LEADS.filter(l => ['reply','deal'].includes(statusOf(l))).length;
+  const m = DATA && DATA.meta || {};
+  $('#summary').innerHTML = n ? `
+    <span><b>${n}</b> ${plural(n,'бизнес','бизнеса','бизнесов')}${m.city ? ' · ' + esc(m.city) : ''}</span>
+    <span><b>${noSite}</b> без рабочего сайта</span>
+    <span class="hot"><b>${hot}</b> горячих ждут</span>
+    <span><b>${sent}</b> написал · <b>${rep}</b> ответили</span>` : '';
+}
+
+/* ───── список ───── */
+function chIcons(l){
+  const c = (t) => {
+    const sure = t==='tg' ? l.has.tgSure : t==='viber' ? l.has.viberSure : l.has[t];
+    const any = l.has[t];
+    const cls = sure ? 'on '+t : any ? 'maybe' : 'off';
+    const tip = sure ? CH[t].name + ' найден' : any ? CH[t].name + ' — возможно, по номеру' : 'нет ' + CH[t].name;
+    return `<i class="${cls}" title="${tip}">${ico(CH[t].ico)}<span class="sr">${tip}</span></i>`;
+  };
+  return `<span class="chs">${c('tg')}${c('ig')}${c('viber')}</span>`;
+}
+
+function renderList(){
+  const list = $('#list');
+  $('#count').textContent = VIEW.length === LEADS.length ? `${VIEW.length}` : `${VIEW.length} из ${LEADS.length}`;
+  if (!LEADS.length) {
+    list.innerHTML = `<div class="empty"><h2>Тут пока пусто</h2>
+      <p>Нажми «Найти клиентов» — выбери, кого искать, и парсер соберёт список.</p>
+      <button class="btn btn-primary" type="button" id="emptyFind">Найти клиентов</button></div>`;
+    $('#emptyFind').onclick = () => FB.click();
+    return;
+  }
+  if (!VIEW.length) {
+    list.innerHTML = `<div class="empty"><h2>Никого под эти фильтры</h2><button class="btn" type="button" id="emptyReset">Сбросить фильтры</button></div>`;
+    $('#emptyReset').onclick = () => $('#resetBtn').click();
+    return;
+  }
+  const rows = VIEW.slice(0, shown).map(l => {
+    const st = statusOf(l);
+    return `<button type="button" class="row ${st!=='new'?'done':''}" role="option" data-id="${esc(l.id)}" aria-selected="${l.id===sel}">
+      <span class="r-name"><span class="prio ${l.prio}" title="${PRIO[l.prio]}"></span>${esc(l.name)}</span>
+      <span class="r-side">${chIcons(l)}<span class="tag ${l.site.status}">${SITE[l.site.status][1]}</span></span>
+      <span class="r-meta">${esc((l.catName && l.catName.ru) || l.cat)}${l.address ? ' · ' + esc(l.address) : ''}${st!=='new' ? ` · <span class="st ${st==='no'?'no':''}">${STATUS[st].toLowerCase()}</span>` : ''}</span>
+    </button>`;
+  }).join('');
+  list.innerHTML = rows + (VIEW.length > shown ? `<button class="btn more" type="button" id="moreBtn">Показать ещё ${Math.min(PAGE, VIEW.length - shown)}</button>` : '');
+  const mb = $('#moreBtn'); if (mb) mb.onclick = () => { shown += PAGE; renderList(); };
+}
+
+$('#list').addEventListener('click', e => {
+  const r = e.target.closest('.row'); if (r) select(r.dataset.id, true);
+});
+
+/* ───── карточка ───── */
+const byId = id => LEADS.find(l => l.id === id);
+const msgOf = (l, lang) => (S.msgs[l.id] && S.msgs[l.id][lang]) ?? l.msg[lang];
+
+function select(id, fromClick){
+  sel = id;
+  document.querySelectorAll('.row').forEach(r => r.setAttribute('aria-selected', String(r.dataset.id === id)));
+  const r = document.querySelector(`.row[data-id="${CSS.escape(id)}"]`);
+  if (r && !fromClick) r.scrollIntoView({block:'nearest'});
+  renderDetail();
+}
+
+function renderDetail(){
+  const box = $('#detail');
+  const l = byId(sel);
+  if (!l) { box.innerHTML = '<div class="placeholder">Выбери бизнес слева</div>'; box.classList.remove('open'); return; }
+  const lang = S.lang;
+  const best = l.channels.find(c => ['tg','ig','viber','email','fb'].includes(c.type));
+  const st = statusOf(l);
+  const edited = S.msgs[l.id] && S.msgs[l.id][lang] != null;
+  const site = l.site;
+
+  const contacts = l.channels.map(c => `
+    <div class="contact ${c.type} ${c===best?'best':''}">
+      <span class="ci">${ico(CH[c.type].ico)}</span>
+      <span class="cl"><b>${esc(c.label)}</b><small>${CH[c.type].name} · ${SRC[c.src] || ''}${c===best ? ' · <span style="color:var(--accent-soft)">лучше сюда</span>' : ''}</small></span>
+      <span class="cact">
+        ${c.type==='phone' ? `<button class="btn btn-sm" type="button" data-copytext="${esc(c.label)}" aria-label="Скопировать номер">${ico('i-copy')}</button>` : ''}
+        <a class="btn btn-sm" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${c.type==='phone'?'Позвонить':'Открыть'}</a>
+      </span>
+    </div>`).join('') || '<p class="sub">Контактов не нашлось — только искать вручную.</p>';
+
+  const siteBlock = site.status === 'none'
+    ? '<p class="sub">Сайта на карте нет.</p>'
+    : `${site.url ? `<a class="site-url" href="${esc(site.final || site.url)}" target="_blank" rel="noopener noreferrer">${esc((site.final || site.url).replace(/^https?:\/\//,'').replace(/\/$/,''))}</a>` : ''}
+       ${site.issues.length ? `<ul class="issues">${site.issues.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : site.alive === false ? '<p class="sub">Из браузера не открылся. Зайди сам: бывает, что сайт просто блокирует проверку.</p>' : site.status === 'unk' ? '<p class="sub">Открой сайт и отметь, что в нём плохо.</p>' : ''}
+       ${site.builder ? `<p class="sub" style="margin-top:8px">Сделан на ${esc(site.builder)}${site.secs ? ` · открылся за ${site.secs} с` : ''}</p>` : ''}`;
+
+  const marks = l.marks || [];
+  const markBlock = !['none','social'].includes(site.status) ? `<p class="sub" style="margin:12px 0 8px">Отметь, что не так, и текст сообщения поменяется:</p>
+    <div class="status-seg" role="group" aria-label="Что не так с сайтом">${[...ENG.ISSUES.map(i => [i[0], i[1]]), ['ok','Сайт нормальный']].map(([k,v]) => `<button type="button" data-mark="${k}" aria-pressed="${marks.includes(k)}">${v}</button>`).join('')}</div>` : '';
+
+  box.innerHTML = `<div class="d-in">
+    <div class="d-head">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+        <h2>${esc(l.name)}</h2>
+        <button class="btn btn-sm d-close" type="button" id="dClose" aria-label="Закрыть">${ico('i-x')}</button>
+      </div>
+      <p>${esc((l.catName && l.catName.ru) || l.cat)}${l.address ? ' · ' + esc(l.address) : ''}${l.hours ? ' · ' + esc(l.hours) : ''}</p>
+      <div class="tags"><span class="tag"><span class="prio ${l.prio}" aria-hidden="true"></span>${({high:'Горячий',mid:'Средний',low:'Слабый лид'})[l.prio]}</span><span class="tag ${site.status}">${SITE[site.status][1][0].toUpperCase() + SITE[site.status][1].slice(1)}</span>
+      ${l.lat ? `<a class="tag" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.name + ' ' + (l.address||''))}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">на карте</a>` : ''}</div>
+    </div>
+
+    <section>
+      <div class="msg-head"><h3 id="msgLbl">Что написать</h3>
+        <div class="seg" role="group" aria-label="Язык">
+          <button type="button" data-lang="ua" aria-pressed="${lang==='ua'}">UA</button>
+          <button type="button" data-lang="ru" aria-pressed="${lang==='ru'}">RU</button>
+        </div>
+      </div>
+      <textarea class="msg" id="msg" aria-labelledby="msgLbl" spellcheck="true">${esc(msgOf(l, lang))}</textarea>
+      <div class="msg-foot">
+        ${best ? `<button class="btn btn-primary" type="button" id="copyOpen">${ico(CH[best.type].ico)}Скопировать и открыть ${CH[best.type].name}</button>` : ''}
+        <button class="btn" type="button" id="copyBtn">${ico('i-copy')}Скопировать</button>
+        ${edited ? '<button class="linkbtn" type="button" id="resetMsg">Вернуть исходный текст</button>' : ''}
+      </div>
+    </section>
+
+    <section><h3>Куда писать</h3><div class="contacts">${contacts}</div></section>
+
+    <section><h3>Что с сайтом</h3>${siteBlock}${markBlock}</section>
+
+    <section><h3>Статус</h3>
+      <div class="status-seg" role="group" aria-label="Статус">
+        ${Object.entries(STATUS).map(([k,v]) => `<button type="button" data-s="${k}" aria-pressed="${st===k}">${v}</button>`).join('')}
+      </div>
+      <label for="note" class="sr">Заметка</label>
+      <textarea class="note" id="note" rows="1" placeholder="Заметка: кто ответил, когда напомнить…">${esc(S.notes[l.id] || '')}</textarea>
+    </section>
+  </div>`;
+  box.classList.add('open');
+  box.scrollTop = 0;
+}
+
+$('#detail').addEventListener('input', e => {
+  const l = byId(sel); if (!l) return;
+  if (e.target.id === 'msg') {
+    S.msgs[l.id] = S.msgs[l.id] || {};
+    S.msgs[l.id][S.lang] = e.target.value; store.save();
+  }
+  if (e.target.id === 'note') { S.notes[l.id] = e.target.value; store.save(); }
+});
+$('#detail').addEventListener('click', e => {
+  const l = byId(sel); if (!l) return;
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.id === 'dClose') { $('#detail').classList.remove('open'); return; }
+  if (t.dataset.lang) return setLang(t.dataset.lang);
+  if (t.id === 'copyBtn') return copyMsg(l, false);
+  if (t.id === 'copyOpen') return copyMsg(l, true);
+  if (t.id === 'resetMsg') { delete S.msgs[l.id][S.lang]; store.save(); return renderDetail(); }
+  if (t.dataset.copytext) { copy(t.dataset.copytext).then(() => toast('Номер скопирован')); return; }
+  if (t.dataset.mark) {
+    ENG.mark(l, t.dataset.mark); persist();
+    const y = $('#detail').scrollTop, k = t.dataset.mark;
+    renderFilters(); renderList(); renderSummary(); renderDetail();
+    $('#detail').scrollTop = y;
+    const nb = document.querySelector(`[data-mark="${k}"]`); if (nb) nb.focus({preventScroll:true});
+    toast(S.msgs[l.id] && S.msgs[l.id][S.lang] != null ? 'Отметил, но твой исправленный текст не трогал' : 'Текст сообщения обновлён');
+    return;
+  }
+  if (t.dataset.s) return setStatus(l, t.dataset.s);
+});
+
+function setStatus(l, s){
+  if (s === 'new') delete S.status[l.id]; else S.status[l.id] = s;
+  store.save();
+  renderDetail(); renderFilters(); renderSummary();
+  const r = document.querySelector(`.row[data-id="${CSS.escape(l.id)}"]`);
+  if (r) { // обновляем строку на месте, чтобы список не прыгал
+    r.classList.toggle('done', s !== 'new');
+    const meta = r.querySelector('.r-meta');
+    meta.innerHTML = `${esc((l.catName && l.catName.ru) || l.cat)}${l.address ? ' · ' + esc(l.address) : ''}${s!=='new' ? ` · <span class="st ${s==='no'?'no':''}">${STATUS[s].toLowerCase()}</span>` : ''}`;
+  }
+}
+
+function setLang(lang){
+  S.lang = lang; store.save();
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  renderDetail();
+}
+document.querySelectorAll('header [data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+async function copy(text){
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok;
+  }
+}
+
+async function copyMsg(l, open){
+  const text = $('#msg') ? $('#msg').value : msgOf(l, S.lang);
+  const best = l.channels.find(c => ['tg','ig','viber','email','fb'].includes(c.type));
+  let url = best && best.url;
+  if (open && best && best.type === 'email') {
+    const subj = S.lang === 'ua' ? 'Сайт для ' + l.name : 'Сайт для ' + l.name;
+    url = `${best.url}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(text)}`;
+  }
+  const ok = await copy(text);
+  if (open && url) window.open(url, '_blank', 'noopener');
+  toast(ok ? (open ? 'Текст скопирован — вставь в чат' : 'Текст скопирован') : 'Не получилось скопировать',
+        statusOf(l) === 'new' ? {label:'Отметить «написал»', fn:() => setStatus(l, 'sent')} : null);
+}
+
+/* ───── тост: не пропадает, пока на нём курсор ───── */
+let tT, hover = false;
+const T = $('#toast');
+T.addEventListener('mouseenter', () => { hover = true; clearTimeout(tT); });
+T.addEventListener('mouseleave', () => { hover = false; tT = setTimeout(() => T.classList.remove('show'), 1800); });
+function toast(text, action){
+  T.innerHTML = `<span>${esc(text)}</span>` + (action ? `<button class="btn btn-sm" type="button">${esc(action.label)}</button>` : '');
+  if (action) T.querySelector('button').onclick = () => { action.fn(); T.classList.remove('show'); };
+  T.classList.add('show');
+  clearTimeout(tT);
+  if (!hover) tT = setTimeout(() => T.classList.remove('show'), action ? 6000 : 2600);
+}
+
+/* ───── поиск новых клиентов ───── */
+const DLG = $('#findDlg'), FB = $('#findBtn');
+let stopper = null;
+let polling = null, job = null;
+S.find = S.find || {city:'Київ', cats:['dentist','clinic','beauty','auto'], check:true, limit:''};
+
+const catsAll = () => Object.entries(ENG.CATS).map(([k,c]) => [k, c[2]]);
+
+function findForm(){
+  const f = S.find;
+  return `
+    <div class="row2">
+      <div class="field"><label class="lbl" for="fCity">Город</label><input type="text" id="fCity" value="${esc(f.city)}" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label class="lbl" for="fLimit">Максимум</label><input type="number" id="fLimit" min="0" step="50" inputmode="numeric" placeholder="все" value="${esc(f.limit)}"></div>
+    </div>
+    <fieldset class="field">
+      <div class="cats-head"><legend class="lbl" style="margin:0 0 8px">Кого искать</legend>
+        <button class="linkbtn" type="button" id="fAll">${f.cats.length === catsAll().length ? 'Снять все' : 'Выбрать все'}</button></div>
+      <div class="cats">${catsAll().map(([k,n]) => `<label class="check"><input type="checkbox" name="cat" value="${k}" ${f.cats.includes(k)?'checked':''}><span>${esc(n)}</span></label>`).join('')}</div>
+    </fieldset>
+    <label class="check"><input type="checkbox" id="fCheck" ${f.check?'checked':''}><span>Проверить, открываются ли их сайты</span></label>
+    <p class="err" id="fErr" role="alert" hidden></p>
+    <div class="find-foot">
+      <button class="btn btn-primary" type="submit" id="fGo">Искать</button>
+      <button class="btn" type="button" data-close>Отмена</button>
+    </div>`;
+}
+
+function findProgress(st){
+  const pct = st.total ? Math.round(st.done / st.total * 100) : 0;
+  const text = st.stage === 'sites' ? `Проверяю сайты: ${st.done} из ${st.total}` : (st.msg || 'Ищу…');
+  return `<div class="progress" aria-live="polite">
+      <div class="bar ${st.stage === 'sites' && st.total ? '' : 'indet'}" role="progressbar" aria-valuemin="0" aria-valuemax="100" ${st.total ? `aria-valuenow="${pct}"` : ''}><i style="${st.total ? `width:${pct}%` : ''}"></i></div>
+      <p>${esc(text)}</p>
+      <p class="sub">Окно можно свернуть, а вкладку не закрывай: поиск идёт прямо в ней.</p>
+    </div>
+    <div class="find-foot" style="margin-top:20px"><button class="btn" type="button" data-close>Свернуть</button><button class="btn" type="button" id="fStop">Остановить</button></div>`;
+}
+
+function paintFind(st){
+  const body = $('#findBody');
+  if (st && st.running) body.innerHTML = findProgress(st);
+  else if (!body.querySelector('#fCity')) body.innerHTML = findForm();
+}
+
+function paintFindBtn(st){
+  if (st && st.running) {
+    FB.textContent = st.stage === 'sites' && st.total ? `Ищу… ${st.done}/${st.total}` : 'Ищу…';
+    FB.setAttribute('aria-busy', 'true');
+  } else { FB.textContent = 'Найти клиентов'; FB.removeAttribute('aria-busy'); }
+}
+
+FB.addEventListener('click', () => { paintFind(job); DLG.showModal(); const c = $('#fCity'); if (c) c.select(); });
+DLG.addEventListener('click', e => {
+  if (e.target === DLG || e.target.closest('[data-close]')) { DLG.close(); return; }
+  if (e.target.id === 'fStop') { if (stopper) stopper.abort(); return; }
+  if (e.target.id === 'fAll') {
+    const boxes = [...DLG.querySelectorAll('input[name=cat]')];
+    const all = boxes.every(b => b.checked);
+    boxes.forEach(b => b.checked = !all);
+    e.target.textContent = all ? 'Выбрать все' : 'Снять все';
+  }
+});
+DLG.addEventListener('change', e => {
+  if (e.target.name === 'cat') {
+    const boxes = [...DLG.querySelectorAll('input[name=cat]')];
+    $('#fAll').textContent = boxes.every(b => b.checked) ? 'Снять все' : 'Выбрать все';
+  }
+});
+
+$('#findForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (job && job.running) return;
+  const err = $('#fErr');
+  const req = {
+    city: $('#fCity').value.trim() || 'Київ',
+    cats: [...DLG.querySelectorAll('input[name=cat]:checked')].map(b => b.value),
+    check: $('#fCheck').checked,
+    limit: $('#fLimit').value.trim(),
+  };
+  S.find = req; store.save();
+  err.hidden = true;
+  if (!req.cats.length) { err.textContent = 'Выбери хотя бы одну категорию'; err.hidden = false; return; }
+  runSearch({...req, limit:+req.limit || 0});
+});
+
+async function runSearch(req){
+  stopper = new AbortController();
+  job = {running:true, stage:'osm', msg:'Начинаю…'};
+  let shownLeads = 0;
+  const paint = () => { paintFindBtn(job); if (DLG.open) $('#findBody').innerHTML = findProgress(job); };
+  const finish = text => {
+    job = null; stopper = null; paintFindBtn(null); $('#findBody').innerHTML = '';
+    if (DLG.open) DLG.close();
+    toast(text);
+  };
+  paint();
+  try {
+    const res = await ENG.search(req, {
+      known:new Set(LEADS.map(l => l.id)), signal:stopper.signal,
+      progress:p => { job = {running:true, ...p}; paint(); },
+      onLeads:fresh => {
+        shownLeads = fresh.length;
+        if (!fresh.length) return;
+        const keep = sel;
+        load({meta:{city:req.city}, leads:[...LEADS, ...fresh]});
+        if (keep && byId(keep)) select(keep);
+        persist();
+      },
+    });
+    persist();
+    finish(res.added ? `Нашёл ${res.added} ${plural(res.added,'новый бизнес','новых бизнеса','новых бизнесов')}` : res.found ? 'Новых нет — все уже в списке' : 'Ничего не нашлось, проверь название города');
+  } catch (x) {
+    if (stopper.signal.aborted) return finish(shownLeads ? 'Остановил, найденные остались в списке' : 'Поиск остановлен');
+    job = null; stopper = null; paintFindBtn(null);
+    $('#findBody').innerHTML = findForm();
+    const err = $('#fErr'); err.textContent = 'Не получилось: ' + x.message + '. Попробуй через минуту или выбери меньше категорий.'; err.hidden = false;
+    if (!DLG.open) toast('Поиск не удался — открой «Найти клиентов»');
+  }
+}
+addEventListener('beforeunload', e => { if (job && job.running) e.preventDefault(); });
+
+/* ───── список хранится в браузере (IndexedDB — в localStorage столько не влезет) ───── */
+const idb = () => new Promise((ok, no) => {
+  const r = indexedDB.open('preispodev-leads', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('kv');
+  r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+});
+async function persist(){
+  try {
+    const db = await idb(), tx = db.transaction('kv', 'readwrite');
+    tx.objectStore('kv').put(JSON.stringify({meta:DATA && DATA.meta || {}, leads:LEADS}), 'data');
+    await new Promise((ok, no) => { tx.oncomplete = ok; tx.onerror = tx.onabort = () => no(tx.error); });
+    db.close();
+  } catch (e) { toast('Браузер не дал сохранить список — скачай его кнопкой CSV'); }
+}
+async function restore(){
+  try {
+    const db = await idb(), r = db.transaction('kv').objectStore('kv').get('data');
+    const v = await new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+    db.close();
+    if (v && !LEADS.length) load(JSON.parse(v));
+  } catch (e) {}
+}
+
+/* ───── клавиатура ───── */
+document.addEventListener('keydown', e => {
+  if (DLG.open) return;
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+  if (e.key === '/' && !typing) { e.preventDefault(); $('#q').focus(); return; }
+  if (e.key === 'Escape') { if (typing) document.activeElement.blur(); else $('#detail').classList.remove('open'); return; }
+  if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (['ArrowDown','ArrowUp','j','k'].includes(e.key)) {
+    e.preventDefault();
+    if (!VIEW.length) return;
+    let i = VIEW.findIndex(l => l.id === sel);
+    i = (e.key === 'ArrowDown' || e.key === 'j') ? Math.min(VIEW.length - 1, i + 1) : Math.max(0, i - 1);
+    if (i >= shown) { shown += PAGE; renderList(); }
+    select(VIEW[i].id);
+  }
+  const l = byId(sel); if (!l) return;
+  if (e.key === 'c' || e.key === 'с') copyMsg(l, false);
+  if (e.key === 'o' || e.key === 'щ') copyMsg(l, true);
+});
+
+/* ───── экспорт CSV ───── */
+$('#exportBtn').addEventListener('click', () => {
+  const cols = ['name','category','address','site','site_issues','telegram','instagram','viber','phones','email','priority','status','note','message'];
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const lines = [cols.join(',')].concat(VIEW.map(l => [
+    l.name, (l.catName && l.catName.ru) || l.cat, l.address, SITE[l.site.status][0], l.site.issues.join('; '),
+    l.tg || '', l.ig || '', l.viber || '', (l.phones||[]).join(' '), l.email || '', PRIO[l.prio], STATUS[statusOf(l)],
+    S.notes[l.id] || '', msgOf(l, S.lang)
+  ].map(q).join(',')));
+  const blob = new Blob(['\ufeff' + lines.join('\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'leads-' + new Date().toISOString().slice(0,10) + '.csv'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+
+/* ───── открыть leads.json ───── */
+function load(d){
+  DATA = d; LEADS = (d && d.leads) || [];
+  sel = null; renderDetail(); apply();
+  if (LEADS.length && matchMedia('(min-width:1181px)').matches) select(VIEW[0] ? VIEW[0].id : LEADS[0].id);
+}
+$('#fileIn').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { load(JSON.parse(await f.text())); persist(); toast('Загружено: ' + LEADS.length); }
+  catch (err) { toast('Это не leads.json'); }
+  e.target.value = '';
+});
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('drop', async e => {
+  e.preventDefault(); const f = e.dataTransfer.files[0]; if (!f) return;
+  try { load(JSON.parse(await f.text())); persist(); } catch (err) { toast('Это не leads.json'); }
+});
+
+/* ───── свет за курсором, как на сайте ───── */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduce) {
+  let raf = 0, x = 30, y = 20;
+  addEventListener('pointermove', e => {
+    x = e.clientX / innerWidth * 100; y = e.clientY / innerHeight * 100;
+    if (!raf) raf = requestAnimationFrame(() => {
+      document.documentElement.style.setProperty('--mx', x.toFixed(1) + '%');
+      document.documentElement.style.setProperty('--my', y.toFixed(1) + '%');
+      raf = 0;
+    });
+  }, {passive:true});
+}
+
+$('#q').value = F.q || '';
+load(DATA);
+restore();
+})();
+</script>
+</body>
+</html>

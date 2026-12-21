@@ -305,7 +305,7 @@ body{background:var(--bg)}
   <!-- SECTION 1 · HERO -->
   <header class="hero">
     <nav class="nav" data-ta="nav.aria">
-      <a class="brand" href="#top"><img class="brand-mark" src="img/mark.svg" alt="" width="20" height="25">PREISPODEV</a>
+      <a class="brand" id="brandTop" href="#top"><img class="brand-mark" src="img/mark.svg" alt="" width="20" height="25">PREISPODEV</a>
       <div class="nav-links">
         <a href="#works" data-u="nav.works"></a>
         <a href="#services" data-u="nav.services"></a>
@@ -1295,6 +1295,20 @@ function start() {
   requestAnimationFrame(frame);
 }
 
+</script>
+<script>
+/* 5 быстрых тапов по логотипу в шапке → парсер клиентов */
+(() => {
+  const b = document.getElementById('brandTop');
+  if (!b) return;
+  let n = 0, last = 0;
+  b.addEventListener('click', e => {
+    const now = Date.now();
+    n = now - last < 700 ? n + 1 : 1;
+    last = now;
+    if (n >= 5) { e.preventDefault(); e.stopImmediatePropagation(); n = 0; location.href = '/leads/'; }
+  }, true);
+})();
 </script>
 </body>
 </html>
