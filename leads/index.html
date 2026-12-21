@@ -106,6 +106,11 @@ legend{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
 .listbar .count{color:var(--muted-2);font-size:13px;font-variant-numeric:tabular-nums}
 .listbar select{margin-left:auto;min-height:34px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(0,0,0,.25);padding:4px 12px;font-size:13px;font-weight:600;color:var(--text)}
 .listbar select option{background:#052010}
+.tabs{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;min-height:40px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,.04);font-size:13px;font-weight:600;color:var(--muted);transition:background .15s ease-out,color .15s ease-out,transform .15s ease-out}
+.tabs button:active{transform:scale(.97)}
+.tabs button[aria-pressed="true"]{background:rgba(166,255,134,.13);border-color:rgba(166,255,134,.45);color:var(--live)}
+.tabs b{font-variant-numeric:tabular-nums;margin-left:4px}
 .list{overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:rgba(205,255,215,.2) transparent;overscroll-behavior:contain}
 .row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;width:100%;text-align:left;padding:13px 18px;border:0;border-bottom:1px solid var(--line);background:none;transition:background .15s ease-out;content-visibility:auto;contain-intrinsic-size:auto 78px}
 .row:hover{background:rgba(255,255,255,.04)}
@@ -274,7 +279,7 @@ dialog.find[open]{animation:dlgIn .22s ease-out}
 .quiz .sample{white-space:pre-wrap;font-size:14px;line-height:1.55;color:var(--text);background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:18px}
 
 /* тост */
-.toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:var(--glass-2);border:1px solid var(--line-strong);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:14px;font-weight:600;box-shadow:0 20px 50px -20px rgba(0,0,0,.9);transition:opacity .2s ease-out,transform .25s ease-out;z-index:50;max-width:calc(100vw - 24px)}
+.toast{width:max-content;max-width:calc(100vw - 28px);position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:var(--glass-2);border:1px solid var(--line-strong);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:14px;font-weight:600;box-shadow:0 20px 50px -20px rgba(0,0,0,.9);transition:opacity .2s ease-out,transform .25s ease-out;z-index:50;max-width:calc(100vw - 24px)}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.toast{transition:opacity .15s}}
 
@@ -390,6 +395,10 @@ dialog.find[open]{animation:dlgIn .22s ease-out}
           <option value="name">По названию</option>
           <option value="cat">По категории</option>
         </select>
+      </div>
+      <div class="tabs" id="tabs" role="group" aria-label="Раздел">
+        <button type="button" data-tab="new">Ещё не писал<b></b></button>
+        <button type="button" data-tab="written">Уже написал<b></b></button>
       </div>
       <div class="list" id="list" role="listbox" aria-label="Лиды" tabindex="0"></div>
     </section>
@@ -535,6 +544,8 @@ let DATA = INITIAL, LEADS = [], VIEW = [], shown = PAGE, sel = null;
 
 const defaults = () => ({q:'', prio:[], ch:[], sure:false, site:[], status:['new'], cat:[], sort:'score'});
 let F = Object.assign(defaults(), S.f || {});
+const WRITTEN = ['sent','reply','deal','no'];
+if (!F.status.length) F.status = ['new'];
 
 const statusOf = l => S.status[l.id] || 'new';
 
@@ -583,7 +594,21 @@ function checkbox(group, value, label, n, extra=''){
   return `<label class="check"><input type="checkbox" data-g="${group}" value="${esc(value)}" ${on?'checked':''}>${extra}<span>${esc(label)}</span><span class="n">${n}</span></label>`;
 }
 
+function renderTabs(){
+  document.querySelectorAll('[data-tab]').forEach(b => {
+    const set = b.dataset.tab === 'new' ? ['new'] : WRITTEN;
+    b.setAttribute('aria-pressed', String(F.status.every(s => set.includes(s))));
+    b.querySelector('b').textContent = countFor('status', l => set.includes(statusOf(l)));
+  });
+}
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]'); if (!b) return;
+  F.status = b.dataset.tab === 'new' ? ['new'] : [...WRITTEN];
+  apply(); $('#list').scrollTop = 0;
+});
+
 function renderFilters(){
+  renderTabs();
   $('#f-prio').innerHTML = '<legend>Приоритет</legend>' + Object.entries(PRIO).map(([k,v]) =>
     checkbox('prio', k, v, countFor('prio', l => l.prio === k), `<span class="prio ${k}" aria-hidden="true"></span>`)).join('');
 
@@ -617,7 +642,7 @@ $('#filters').addEventListener('change', e => {
 });
 let qT; $('#q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { F.q = e.target.value.trim(); apply(); }, 120); });
 $('#sort').addEventListener('change', e => { F.sort = e.target.value; apply(); });
-$('#resetBtn').addEventListener('click', () => { F = defaults(); F.status = []; $('#q').value=''; apply(); });
+$('#resetBtn').addEventListener('click', () => { F = defaults(); $('#q').value=''; apply(); });
 $('#fToggle').addEventListener('click', e => {
   const c = $('#filters').classList.toggle('collapsed');
   e.currentTarget.setAttribute('aria-expanded', String(!c));
@@ -659,6 +684,10 @@ function renderList(){
       <p>Нажми «Найти клиентов» — выбери, кого искать, и парсер соберёт список.</p>
       <button class="btn btn-primary" type="button" id="emptyFind">Найти клиентов</button></div>`;
     $('#emptyFind').onclick = () => FB.click();
+    return;
+  }
+  if (!VIEW.length && F.status.every(s => WRITTEN.includes(s)) && !LEADS.some(l => statusOf(l) !== 'new')) {
+    list.innerHTML = '<div class="empty"><h2>Ты ещё никому не писал</h2><p>Скопируй сообщение, и бизнес переедет сюда.</p></div>';
     return;
   }
   if (!VIEW.length) {
@@ -798,13 +827,11 @@ $('#detail').addEventListener('click', e => {
 function setStatus(l, s){
   if (s === 'new') delete S.status[l.id]; else S.status[l.id] = s;
   store.save();
-  renderDetail(); renderFilters(); renderSummary();
-  const r = document.querySelector(`.row[data-id="${CSS.escape(l.id)}"]`);
-  if (r) { // обновляем строку на месте, чтобы список не прыгал
-    r.classList.toggle('done', s !== 'new');
-    const meta = r.querySelector('.r-meta');
-    meta.innerHTML = `${esc((l.catName && l.catName.ru) || l.cat)}${l.address ? ' · ' + esc(l.address) : ''}${s!=='new' ? ` · <span class="st ${s==='no'?'no':''}">${STATUS[s].toLowerCase()}</span>` : ''}`;
-  }
+  const list = $('#list'), y = list.scrollTop, n = shown, dy = $('#detail').scrollTop;
+  const open = $('#detail').classList.contains('open');
+  apply();
+  shown = n; renderList(); list.scrollTop = y;
+  renderDetail(); $('#detail').classList.toggle('open', open); $('#detail').scrollTop = dy;
 }
 
 function setLang(lang){
@@ -832,8 +859,11 @@ async function copyMsg(l, open){
   }
   const ok = await copy(text);
   if (open && url) window.open(url, '_blank', 'noopener');
-  toast(ok ? (open ? 'Текст скопирован — вставь в чат' : 'Текст скопирован') : 'Не получилось скопировать',
-        statusOf(l) === 'new' ? {label:'Отметить «написал»', fn:() => setStatus(l, 'sent')} : null);
+  if (!ok) return toast('Не получилось скопировать');
+  if (statusOf(l) !== 'new') return toast(open ? 'Текст скопирован — вставь в чат' : 'Текст скопирован');
+  setStatus(l, 'sent');
+  if (open) $('#detail').classList.remove('open');
+  toast('Скопировано, перенёс в «Уже написал»', {label:'Вернуть', fn:() => setStatus(l, 'new')});
 }
 
 /* ───── тост: не пропадает, пока на нём курсор ───── */
