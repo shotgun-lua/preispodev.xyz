@@ -217,7 +217,9 @@ body{background:var(--bg)}
   .stats{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:720px){
-  .nav-links{display:none}
+  .nav-links a:not(.nav-parser){display:none}
+  .nav-links{margin-left:auto;margin-right:10px}
+  .nav-parser{padding:12px 6px;font-weight:600}
   .nav{padding:18px 20px}
   .section{padding:clamp(64px,16vw,110px) 20px}
 }
@@ -246,6 +248,9 @@ body{background:var(--bg)}
   .dash-fill,.dash-shot img,.faq-p,.card{transition:none}
   .card[data-reveal]:not(.done){transition:none}
 }
+@media (max-width:980px){.nav-links{gap:18px;white-space:nowrap}.nav .brand{letter-spacing:.08em}}
+@media (min-width:721px) and (max-width:860px){.nav-links{gap:14px;font-size:13.5px}.nav .brand{font-size:16px}.nav-right .btn-ghost{display:none}}
+@media (max-width:560px){.nav{gap:8px}.nav .brand{font-size:15px;letter-spacing:.05em;gap:7px}.nav-links{margin-right:2px}.nav .langs button{padding:8px 7px}}
 </style>
 </head>
 <body>
@@ -305,12 +310,13 @@ body{background:var(--bg)}
   <!-- SECTION 1 · HERO -->
   <header class="hero">
     <nav class="nav" data-ta="nav.aria">
-      <a class="brand" id="brandTop" href="#top"><img class="brand-mark" src="img/mark.svg?v=2" alt="" width="15" height="29">PREISPODEV</a>
+      <a class="brand" href="#top"><img class="brand-mark" src="img/mark.svg?v=2" alt="" width="15" height="29">PREISPODEV</a>
       <div class="nav-links">
         <a href="#works" data-u="nav.works"></a>
         <a href="#services" data-u="nav.services"></a>
         <a href="#process" data-u="nav.process"></a>
         <a href="#faq" data-u="nav.faq"></a>
+        <a class="nav-parser" href="/leads/" data-u="nav.parser"></a>
       </div>
       <div class="nav-right">
         <div class="langs" role="group" data-ta="langs.aria"><button type="button" data-lang="en">EN</button><button type="button" data-lang="uk">UA</button><button type="button" data-lang="ru">RU</button></div>
@@ -421,7 +427,7 @@ body{background:var(--bg)}
         <p data-u="ftr.tag"></p>
       </div>
       <div class="footer-cols">
-        <div><h4 data-u="ftr.sections"></h4><ul><li><a href="#works" data-u="nav.works"></a></li><li><a href="#services" data-u="nav.services"></a></li><li><a href="#faq" data-u="nav.faq"></a></li></ul></div>
+        <div><h4 data-u="ftr.sections"></h4><ul><li><a href="#works" data-u="nav.works"></a></li><li><a href="#services" data-u="nav.services"></a></li><li><a href="#faq" data-u="nav.faq"></a></li><li><a href="/leads/" data-u="nav.parser"></a></li></ul></div>
         <div><h4 data-u="ftr.contact"></h4><ul><li><a data-me="mailLink" href="#" data-u="ftr.mail"></a></li><li><a data-me="tgLink" href="#" target="_blank" rel="noopener noreferrer">Telegram</a></li></ul></div>
         <div><h4 data-t="works.h"></h4><ul><li><a href="/bsafe/" target="_blank" rel="noopener noreferrer">BSAFE</a></li><li><a href="/varka/" target="_blank" rel="noopener noreferrer" data-w="varka"></a></li><li><a href="/myata/" target="_blank" rel="noopener noreferrer" data-w="myata"></a></li></ul></div>
       </div>
@@ -563,7 +569,7 @@ const I18N = {
 /* Подписи новой вёрстки. Ключи совпадают с data-u. */
 const UI = {
   ru: {
-    "nav.works": "Работы", "nav.services": "Услуги", "nav.process": "Как работаю", "nav.faq": "Вопросы", "nav.write": "Написать",
+    "nav.works": "Работы", "nav.services": "Услуги", "nav.process": "Как работаю", "nav.faq": "Вопросы", "nav.write": "Написать", "nav.parser": "Парсер",
     heroTitle: "Сайты под ключ<br>для <em>малого бизнеса</em>", "hero.spin": "Покрути знак",
     "logos.label": "Что делаю", logos: ["Лендинги", "Визитки", "Интернет-магазины", "Редизайн", "Figma", "HTML · CSS · JS"],
     "svc.title": "Сайт под ключ: дизайн, вёрстка и запуск",
@@ -574,7 +580,7 @@ const UI = {
     "ct.mail": "Написать на почту", "ftr.tag": "Сайты под ключ для малого бизнеса и личных брендов.", "ftr.sections": "Разделы", "ftr.contact": "Связь", "ftr.mail": "Почта"
   },
   uk: {
-    "nav.works": "Роботи", "nav.services": "Послуги", "nav.process": "Як працюю", "nav.faq": "Питання", "nav.write": "Написати",
+    "nav.works": "Роботи", "nav.services": "Послуги", "nav.process": "Як працюю", "nav.faq": "Питання", "nav.write": "Написати", "nav.parser": "Парсер",
     heroTitle: "Сайти під ключ<br>для <em>малого бізнесу</em>", "hero.spin": "Покрути знак",
     "logos.label": "Що роблю", logos: ["Лендинги", "Візитки", "Інтернет-магазини", "Редизайн", "Figma", "HTML · CSS · JS"],
     "svc.title": "Сайт під ключ: дизайн, верстка й запуск",
@@ -585,7 +591,7 @@ const UI = {
     "ct.mail": "Написати на пошту", "ftr.tag": "Сайти під ключ для малого бізнесу й особистих брендів.", "ftr.sections": "Розділи", "ftr.contact": "Зв'язок", "ftr.mail": "Пошта"
   },
   en: {
-    "nav.works": "Work", "nav.services": "Services", "nav.process": "How I work", "nav.faq": "FAQ", "nav.write": "Contact",
+    "nav.works": "Work", "nav.services": "Services", "nav.process": "How I work", "nav.faq": "FAQ", "nav.write": "Contact", "nav.parser": "Parser",
     heroTitle: "Turnkey websites<br>for <em>small business</em>", "hero.spin": "Drag to spin",
     "logos.label": "What I build", logos: ["Landing pages", "Business-card sites", "Online stores", "Redesigns", "Figma", "HTML · CSS · JS"],
     "svc.title": "Turnkey websites: design, code and launch",
@@ -1295,20 +1301,6 @@ function start() {
   requestAnimationFrame(frame);
 }
 
-</script>
-<script>
-/* 5 быстрых тапов по логотипу в шапке → парсер клиентов */
-(() => {
-  const b = document.getElementById('brandTop');
-  if (!b) return;
-  let n = 0, last = 0;
-  b.addEventListener('click', e => {
-    const now = Date.now();
-    n = now - last < 700 ? n + 1 : 1;
-    last = now;
-    if (n >= 5) { e.preventDefault(); e.stopImmediatePropagation(); n = 0; location.href = '/leads/'; }
-  }, true);
-})();
 </script>
 </body>
 </html>
