@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://preispodev.xyz/og.jpg">
 <meta property="og:url" content="https://preispodev.xyz/">
 <link rel="canonical" href="https://preispodev.xyz/">
-<link rel="icon" type="image/svg+xml" href="img/mark.svg">
+<link rel="icon" type="image/svg+xml" href="img/mark.svg?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#03140a">
@@ -75,7 +75,7 @@ html.lenis,html.lenis body{height:auto}
 .hero{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(70% 60% at 30% 48%, rgba(2,14,6,.6) 0%, rgba(2,14,6,.2) 55%, transparent 78%)}
 .nav{position:relative;z-index:3;width:100%;max-width:var(--maxw);margin:0 auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:.16em}
-.brand-mark{display:block;width:20px;height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.brand-mark{display:block;width:15px;height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
 .nav-links{display:flex;gap:30px;font-size:14.5px;color:#dcebdf;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 14px rgba(0,12,4,.9)}
 .nav-links a{transition:color .2s}
 .nav-links a:hover{color:var(--ink)}
@@ -255,7 +255,7 @@ body{background:var(--bg)}
 (() => {
   const root = document.documentElement; root.classList.add('loading');
   const cv = document.getElementById('loaderDots'), ctx = cv.getContext('2d'), pct = document.getElementById('loaderPct');
-  const POLY = [[[125,81],[199,81],[199,630],[159,590],[34,245]], [[232,81],[442,81],[531,249],[232,396],[232,315],[429,230],[381,158],[232,158]], [[232,445],[525,302],[285,697],[232,631]]];
+  const POLY = [[[259,88],[169,179],[145,220],[204,223],[241,232],[270,88]],[[283,88],[256,223],[321,170],[394,189],[292,88]],[[140,232],[137,303],[147,349],[172,436],[220,549],[255,640],[277,679],[257,408],[240,245],[202,236]],[[253,242],[270,407],[288,650],[343,381],[353,192],[324,184]],[[366,196],[356,382],[294,684],[308,677],[380,532],[409,437],[422,320],[426,223],[400,205]]];
   const inside = (x, y, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
   const dots = [], STEP = 12;
   for (let y = 73; y < 705; y += STEP * 0.866) for (let x = 26 + ((Math.round((y - 73) / (STEP * 0.866)) % 2) ? STEP / 2 : 0); x < 539; x += STEP)
@@ -305,7 +305,7 @@ body{background:var(--bg)}
   <!-- SECTION 1 · HERO -->
   <header class="hero">
     <nav class="nav" data-ta="nav.aria">
-      <a class="brand" id="brandTop" href="#top"><img class="brand-mark" src="img/mark.svg" alt="" width="20" height="25">PREISPODEV</a>
+      <a class="brand" id="brandTop" href="#top"><img class="brand-mark" src="img/mark.svg?v=2" alt="" width="15" height="29">PREISPODEV</a>
       <div class="nav-links">
         <a href="#works" data-u="nav.works"></a>
         <a href="#services" data-u="nav.services"></a>
@@ -327,7 +327,7 @@ body{background:var(--bg)}
         </div>
       </div>
       <div class="mark-wrap">
-        <div class="mark-stage" id="markStage" aria-hidden="true"><img class="mark-fallback" src="img/mark.svg" alt=""></div>
+        <div class="mark-stage" id="markStage" aria-hidden="true"><img class="mark-fallback" src="img/mark.svg?v=2" alt=""></div>
         <p class="mark-hint" id="markHint" data-u="hero.spin" aria-hidden="true"></p>
       </div>
     </div>
@@ -417,7 +417,7 @@ body{background:var(--bg)}
 
     <footer class="footer">
       <div class="footer-brand">
-        <a class="brand" href="#top"><img class="brand-mark" src="img/mark.svg" alt="" width="20" height="25">PREISPODEV</a>
+        <a class="brand" href="#top"><img class="brand-mark" src="img/mark.svg?v=2" alt="" width="15" height="29">PREISPODEV</a>
         <p data-u="ftr.tag"></p>
       </div>
       <div class="footer-cols">
@@ -961,7 +961,7 @@ function start() {
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
   /* ---------- the mark: a field of dots on a hex grid inside the logo, as on the loading screen ---------- */
-  const MARK = [{"v":[[-0.5114,1.0],[-0.2711,1.0],[-0.2711,-0.7825],[-0.401,-0.6526],[-0.8068,0.4675]],"t":[[4,0,1],[4,1,2],[2,3,4]]},{"v":[[-0.164,1.0],[0.5179,1.0],[0.8068,0.4545],[-0.164,-0.0227],[-0.164,0.2403],[0.4756,0.5162],[0.3198,0.75],[-0.164,0.75]],"t":[[7,0,1],[2,3,4],[2,4,5],[1,2,5],[1,5,6],[1,6,7]]},{"v":[[-0.164,-0.1818],[0.7873,0.2825],[0.0081,-1.0],[-0.164,-0.7857]],"t":[[3,0,1],[1,2,3]]}];
+  const MARK = [{"v":[[-0.0747,0.9773],[-0.3669,0.6818],[-0.4448,0.5487],[-0.2532,0.539],[-0.1331,0.5097],[-0.039,0.9773]]},{"v":[[0.0032,0.9773],[-0.0844,0.539],[0.1266,0.711],[0.3636,0.6494],[0.0325,0.9773]]},{"v":[[-0.461,0.5097],[-0.4708,0.2792],[-0.4383,0.1299],[-0.3571,-0.1526],[-0.2013,-0.5195],[-0.0877,-0.8149],[-0.0162,-0.9416],[-0.0812,-0.0617],[-0.1364,0.4675],[-0.2597,0.4968]]},{"v":[[-0.0942,0.4773],[-0.039,-0.0584],[0.0195,-0.8474],[0.1981,0.026],[0.2305,0.6396],[0.1364,0.6656]]},{"v":[[0.2727,0.6266],[0.2403,0.0227],[0.039,-0.9578],[0.0844,-0.9351],[0.3182,-0.4643],[0.4123,-0.1558],[0.4545,0.224],[0.4675,0.539],[0.3831,0.5974]]}];
   const DOT = 0.034;                                       /* grid step in mark units (the mark is 2 tall) */
   const dotGeo = (() => {
     const inside = (x, y, v) => { let c = false; for (let i = 0, j = v.length - 1; i < v.length; j = i++) if ((v[i][1] > y) !== (v[j][1] > y) && x < (v[j][0] - v[i][0]) * (y - v[i][1]) / (v[j][1] - v[i][1]) + v[i][0]) c = !c; return c; };

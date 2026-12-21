@@ -6,8 +6,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#03140a">
 <meta name="robots" content="noindex, nofollow">
-<title>Лиды — preispodev</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='26 73 513 632'%3E%3Cpath fill='%23ff6a2b' d='M125 81 L199 81 L199 630 L159 590 L34 245 Z M232 81 L442 81 L531 249 L232 396 L232 315 L429 230 L381 158 L232 158 Z M232 445 L525 302 L285 697 L232 631 Z'/%3E%3C/svg%3E">
+<title>Парсер клиентов — preispodev</title>
+<script>try{if(!localStorage.getItem('preispodev-leads-access'))document.documentElement.classList.add('locked')}catch(e){document.documentElement.classList.add('locked')}</script>
+<link rel="icon" type="image/svg+xml" href="/img/mark.svg?v=2">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap" rel="stylesheet">
 <style>
@@ -46,7 +47,7 @@ button{cursor:pointer;touch-action:manipulation}
 .app{height:100dvh;display:grid;grid-template-rows:auto 1fr;gap:14px;padding:14px;padding-top:max(14px,env(safe-area-inset-top))}
 header.top{display:flex;align-items:center;gap:18px;padding:10px 12px 10px 18px;border-radius:999px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px;white-space:nowrap}
-.brand svg{width:19px;height:24px}
+.brand svg{width:15px;height:29px}
 .brand span{color:var(--muted-2);font-weight:600;letter-spacing:.02em}
 .summary{display:flex;gap:16px;color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums;flex-wrap:wrap;min-width:0}
 .summary b{color:var(--ink);font-weight:700}
@@ -172,6 +173,47 @@ textarea.msg:focus{border-color:var(--accent)}
 .kbd kbd{font-family:inherit;font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;border:1px solid var(--line-strong);color:var(--text)}
 .placeholder{height:100%;display:grid;place-items:center;color:var(--muted-2);padding:30px;text-align:center}
 
+/* заставка: 3D-показ и покупка */
+.gate{display:none}
+.gate [hidden]{display:none!important}
+html.locked .app{display:none}
+html.locked body{overflow:auto}
+html.locked .gate{display:block;position:relative;min-height:100dvh}
+.gate canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gate-brand{position:absolute;z-index:2;left:28px;top:max(24px,env(safe-area-inset-top));color:var(--ink);text-decoration:none}
+.gate-brand svg{width:18px;height:35px}
+.gate-cap{position:absolute;z-index:2;left:28px;bottom:28px;right:480px;display:flex;align-items:center;gap:16px;min-height:44px}
+.gate-cap p{font-size:clamp(20px,2.2vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.15;text-shadow:0 2px 12px #03140a;transition:opacity .25s ease-out}
+.gate-cap .btn{width:44px;min-height:44px;padding:0;flex:none}
+.offer{position:absolute;z-index:2;right:28px;top:50%;transform:translateY(-50%);width:404px;padding:30px;border-radius:var(--r-lg);background:var(--glass-2);display:flex;flex-direction:column;gap:20px}
+.offer h1{font-size:31px;font-weight:800;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+.offer .lead{color:var(--text);font-size:15px;line-height:1.55}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.price b{font-size:58px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--accent)}
+.price s{font-size:24px;font-weight:600;color:var(--muted-2)}
+.price span{font-size:15px;color:var(--text)}
+.promo{display:flex;gap:8px}
+.promo input{flex:1;min-width:0;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--line-strong);background:rgba(0,0,0,.3);font-size:16px;text-transform:uppercase;outline:none}
+.promo input::placeholder{text-transform:none;color:var(--muted-2)}
+.promo input:focus{border-color:var(--accent)}
+.promo .btn,.offer .buy{min-height:46px}
+.offer .buy{font-size:15px;width:100%}
+.pmsg{font-size:14px;min-height:21px;color:var(--live)}
+.pmsg.bad{color:#ffb38a}
+.pay{font-size:14px;color:var(--text);line-height:1.55;border-top:1px solid var(--line);padding-top:16px}
+.pay button{margin-top:10px}
+.offer .lbl{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px}
+@media (max-width:900px){
+  html.locked .gate{display:flex;flex-direction:column}
+  .gate canvas{position:relative;inset:auto;height:56svh;min-height:360px}
+  .gate-brand{left:18px;top:max(16px,env(safe-area-inset-top))}
+  .gate-cap{position:relative;left:auto;right:auto;bottom:auto;margin:-58px 18px 14px;min-height:44px}
+  .gate-cap p{flex:1;font-size:21px}
+  .gate-cap .btn{order:2}
+  .offer{position:relative;right:auto;top:auto;transform:none;width:auto;margin:0 10px 10px;padding:22px}
+  .offer h1{font-size:28px}
+}
+
 /* окно поиска */
 dialog.find{margin:auto;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:var(--r-lg);padding:0;color:var(--ink);background:var(--glass-2);border:1px solid var(--line-strong);backdrop-filter:blur(20px) saturate(1.15);-webkit-backdrop-filter:blur(20px) saturate(1.15);box-shadow:0 40px 100px -30px rgba(0,0,0,.9);overflow:auto}
 dialog.find::backdrop{background:rgba(1,8,4,.55);backdrop-filter:blur(3px)}
@@ -199,7 +241,8 @@ dialog.find[open]{animation:dlgIn .22s ease-out}
 .err{color:#ffb38a;font-size:14px}
 .howto{display:flex;flex-direction:column;gap:12px;color:var(--text);font-size:15px}
 .howto code{font-family:'SFMono-Regular',ui-monospace,Menlo,monospace;font-size:14px;background:rgba(0,0,0,.35);padding:10px 12px;border-radius:10px;display:block;color:var(--ink)}
-@media (max-width:520px){.cats{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+.me3{display:grid;grid-template-columns:1fr 1.3fr .7fr;gap:12px;margin-bottom:14px}
+@media (max-width:520px){.me3{grid-template-columns:1fr 1fr}.me3 .field:nth-child(2){grid-column:1/-1;grid-row:2}.cats{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
 
 /* тост */
 .toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:var(--glass-2);border:1px solid var(--line-strong);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:14px;font-weight:600;box-shadow:0 20px 50px -20px rgba(0,0,0,.9);transition:opacity .2s ease-out,transform .25s ease-out;z-index:50;max-width:calc(100vw - 24px)}
@@ -246,10 +289,28 @@ dialog.find[open]{animation:dlgIn .22s ease-out}
   </defs>
 </svg>
 
+<main class="gate" id="gate">
+  <canvas id="stage" role="img" aria-label="3D-показ парсера: кристалл сканирует город, находит бизнесы без сайта, собирает их в список и пишет сообщение"></canvas>
+  <a class="brand gate-brand" href="/"><svg viewBox="120 77 324 624" aria-hidden="true"><path fill="#ffd9b0" d="M259 88 L169 179 L145 220 L204 223 L241 232 L270 88 Z"/><path fill="#ffb27a" d="M283 88 L256 223 L321 170 L394 189 L292 88 Z"/><path fill="#ff6a2b" d="M140 232 L137 303 L147 349 L172 436 L220 549 L255 640 L277 679 L257 408 L240 245 L202 236 Z"/><path fill="#ff8f4d" d="M253 242 L270 407 L288 650 L343 381 L353 192 L324 184 Z"/><path fill="#ef4d12" d="M366 196 L356 382 L294 684 L308 677 L380 532 L409 437 L422 320 L426 223 L400 205 Z"/></svg>PREISPODEV</a>
+  <div class="gate-cap"><button class="btn" type="button" id="stagePause" aria-label="Остановить анимацию"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><p id="stageCap"></p></div>
+  <section class="offer glass" aria-labelledby="offerT">
+    <h1 id="offerT">Парсер, который ищет клиентов на сайты</h1>
+    <p class="lead">Находит бизнесы в любом городе Украины, показывает, у кого на карте нет сайта и куда им писать, и готовит первое сообщение. Работает в браузере, даже с телефона.</p>
+    <p class="price" id="price" aria-live="polite"><b>$6</b><span>один раз и навсегда</span></p>
+    <form id="promoForm" novalidate>
+      <label class="lbl" for="promo">Промокод или ключ доступа</label>
+      <div class="promo"><input id="promo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" aria-describedby="promoMsg"><button class="btn" type="submit" id="promoGo">Применить</button></div>
+      <p class="pmsg" id="promoMsg" role="status" style="margin-top:8px"></p>
+    </form>
+    <button class="btn btn-primary buy" type="button" id="buy">Купить за $6</button>
+    <div class="pay" id="pay" hidden></div>
+  </section>
+</main>
+
 <div class="app">
   <header class="top glass">
     <div class="brand">
-      <svg viewBox="26 73 513 632" aria-hidden="true"><defs><linearGradient id="mk" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#ffd48a"/><stop offset=".45" stop-color="#ff8a3a"/><stop offset="1" stop-color="#ef4d12"/></linearGradient></defs><path fill="url(#mk)" d="M125 81 L199 81 L199 630 L159 590 L34 245 Z M232 81 L442 81 L531 249 L232 396 L232 315 L429 230 L381 158 L232 158 Z M232 445 L525 302 L285 697 L232 631 Z"/></svg>
+      <svg viewBox="120 77 324 624" aria-hidden="true"><path fill="#ffd9b0" d="M259 88 L169 179 L145 220 L204 223 L241 232 L270 88 Z"/><path fill="#ffb27a" d="M283 88 L256 223 L321 170 L394 189 L292 88 Z"/><path fill="#ff6a2b" d="M140 232 L137 303 L147 349 L172 436 L220 549 L255 640 L277 679 L257 408 L240 245 L202 236 Z"/><path fill="#ff8f4d" d="M253 242 L270 407 L288 650 L343 381 L353 192 L324 184 Z"/><path fill="#ef4d12" d="M366 196 L356 382 L294 684 L308 677 L380 532 L409 437 L422 320 L426 223 L400 205 Z"/></svg>
       PREISPODEV <span>лиды</span>
     </div>
     <div class="summary" id="summary" aria-live="polite"></div>
@@ -315,7 +376,58 @@ dialog.find[open]{animation:dlgIn .22s ease-out}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="engine.js?v=3"></script>
+<script type="module">
+/* заставка грузится, только пока доступа нет */
+const root = document.documentElement, $ = s => document.querySelector(s);
+if (root.classList.contains('locked')) {
+  const CODES = {"5e8915a2896d9ce6f6f1cd3fc503be5d987c5e3f5b8c6454c2aeea2f92d84044":10,"7bebfca352e9018252d650cf95c3c0341681abac6e7d146db2c156e6c5760c51":"dev","91d6b4b7c34625959fc9d2664f94fad1705b6cb610ea59f921a8689b154eaefa":"key","b149108b30c1cbdfffb7677f1206dd72efe5b94ea2c712dac3ec6b609ab6887a":"key","1bda4936b2bf5668b4e5cc4c647965a3ca75150b5db037562b97e273bc27e8e8":"key","2d5723451b3dc7195b9cf3fbbc7b6cfc9becd353f74d7003eed41ddb53dc7623":"key","273b93e80513a44e9b334572526846374661e10f0c1eb4bcb016b5bb0aecd62d":"key","53aed65c822d6393893b89ce94a5bbd16063b967681169995bcc18bbf84a51b9":"key","2c82b051ff0caffce76f44c28c5a9df395b4c69bba3210d0225b30c757876f18":"key","9fa4c97ddd4ddde3d1ee999adc7e9c60fc16bbf0d01020e95f421eb3989de084":"key","ac39c9993f5e6d4ed1a5f22bf320701e0521320806b2c10754a509e3fe36039b":"key","641e72779e8c3dc8b417528e158a29ec1f3185229db7bf07f2a69429301a4db7":"key","a55f42fba3c5e543cf5ca3aba29e6af403f95fcfe232932c1eecd4c7ee820ded":"key","bf220e3028070b81f9da9bac2f86d56015a5d02d7d1cfc0d4b38d77aed52787a":"key","881bfd0da12025257bd5409b663a968eb0f88cb2e4f2bb98a1562571318bd06e":"key","97a4b6808ef0daad146eeec724a10e531eab1b0dbe6d758c49989ffdc14c5b6a":"key","50e88e72c2954bd8f8bbcee028621a13cc942af1005a00dd59007deb7e9f2f4a":"key","2f18d788a2e89bfe0aedbd9e4e0cddeb4287236c6417464af49891f996a7967e":"key","696ae39e96618674dec496bd929ac0d7bfe5d03111b0b09d5f17ece9c838d022":"key","ce24e72fe65bef7b6736e3843304e3be889be76efa4555bdd46c324b547f8840":"key","39ec6d8709c00953ad9b339ae4d8ac4005106dd4cb3ce39eaaebd1b764024c45":"key","27ba064aa9b3ce0c599452ee83ad9ec8bee76d73f202cce4001bbbef77312040":"key","5379e8e09b2ed1474520d73b18bf570edbb2a5e3aa52e25ab57abdedd274e4c1":"key","4ac41d5fc86b8f29fbf90555f88ba28b6690af92adeeb0971e249dda1b92689f":"key","c2b0d75758d1837c94dbffd6310ec13b0c96a6d692864cc5873d44c157b7be03":"key","eaaf07dbd9d59504b3e5751ecb9cc71c4a97039f7a2e380f0d3fc29685671d97":"key","c97e7a73ccc70326cfaad87dc4e8666c83db4b69c0252997ed7ddc53d8c96dc7":"key","4ba2070ca2da0f9776cb84d583aa45393973fb085a9611d5354690e0330625c0":"key","d426a0a917eb84a409f40800fd9b1264739edf63031757c7c787f9b8ecffcf12":"key","42aeb2b61896fe0e2d21ff71e77fd3cd1a9accf3ab59a8da85744976d858fb1e":"key","34abb9e75d931717ecbf173a9907ecb822b0a23d737f1d883ad4d8aa2cf3f185":"key","438c314e4afde830bc6ad92e0b4db6b3bd22ee140b45fdff4d3ec422df5bfd69":"key","8aaacb37b7d397db53f5dfe5f160ba287f3e5cc3cf12ac8abf3efa36ca1adfc6":"key","0f9984ca618d68c1e6bc3218bd3ccc1e23faf0385f621e7bed40ea7477693692":"key","db70925045b96b595425efa146c4ee12d52c9a07e69b37122ab5d6cf7783a4cc":"key","e35b633176ebe22d10ca617866121ca21e17b0cb47e2736e4a30568b1ddd502c":"key","95f341b5800168f0c37c479102f788a959d699f0bbc107e3d1c0a1c6daa91751":"key","e5c7177a8ca4b365cdc8ac2a259813fbb6428152fcb799a68809cd362cbc00b0":"key","aaab4384ea34be86b02f09b7059de8a62ee53e7e4bfbfb6eb275e2b98d51829d":"key","ea749edb9f9efe5379e5fafb9e439b6f3be13c41c986be70323d5934198eb890":"key","76fda58b4b670340104ada903a8f8bbb78b6e9c233e71551d91ec672c2d3dc73":"key","b53485e4abf95161228d83279d5cbf886c8d69ba6059d39a29ce6598b38334d6":"key"};
+  const PRICE = 6, MAIL = 'preispodev@gmail.com';
+  let show = null, off = 0;
+  const cap = $('#stageCap'), pause = $('#stagePause');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) pause.hidden = true;
+  (async () => {
+    try {
+      const m = await import('./promo.js?v=1');
+      await Promise.race([Promise.all(['500','700','800'].map(w => document.fonts.load(w + ' 40px Switzer', 'Аб$'))), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
+      if (!root.classList.contains('locked')) return;
+      show = m.start($('#stage'), {still, onCaption:c => { cap.style.opacity = c ? 1 : 0; if (c) cap.textContent = c; }});
+      window.__show = show;
+    } catch (e) { pause.hidden = true; $('#stage').style.display = 'none'; }
+  })();
+  pause.onclick = () => { if (!show) return; const p = show.toggle(); pause.setAttribute('aria-label', p ? 'Запустить анимацию' : 'Остановить анимацию');
+    pause.querySelector('path').setAttribute('d', p ? 'M8 5l11 7-11 7z' : 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'); };
+  const cost = () => '$' + (PRICE * (1 - off / 100)).toFixed(2).replace(/\.00$/, '');
+  const say = (t, bad) => { const p = $('#promoMsg'); p.textContent = t; p.classList.toggle('bad', !!bad); };
+  const hash = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('preispodev-leads:' + t)))].map(b => b.toString(16).padStart(2, '0')).join('');
+  let code = '';
+  $('#promoForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const c = $('#promo').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!c) return say('Введи промокод или ключ', true);
+    const hit = CODES[await hash(c)];
+    if (!hit) return say('Такого кода нет. Проверь, нет ли опечатки', true);
+    if (typeof hit === 'number') {
+      off = hit; code = c;
+      $('#price').innerHTML = `<b>${cost()}</b><s>$${PRICE}</s><span>один раз и навсегда</span>`;
+      $('#buy').textContent = 'Купить за ' + cost(); $('#pay').hidden = true;
+      return say(`Скидка ${hit}% применена`);
+    }
+    try { localStorage.setItem('preispodev-leads-access', hit); } catch (x) {}
+    root.classList.remove('locked'); if (show) show.stop();
+    dispatchEvent(new CustomEvent('unlocked', {detail:hit}));
+  });
+  $('#buy').addEventListener('click', () => {
+    const text = `Привет! Хочу купить парсер клиентов за ${cost()}${code ? ` (промокод ${code})` : ''}. Как оплатить?`;
+    const p = $('#pay'); p.hidden = false;
+    p.innerHTML = `Напиши на <b>${MAIL}</b>. В ответ придёт, как оплатить, а после оплаты — ключ. Его вводишь в поле выше.<br><button class="btn btn-sm" type="button">Скопировать почту</button>`;
+    p.querySelector('button').onclick = async ev => { try { await navigator.clipboard.writeText(MAIL); ev.target.textContent = 'Скопировано'; } catch (x) { ev.target.textContent = MAIL; } };
+    p.scrollIntoView({block:'nearest'});
+    location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Парсер клиентов')}&body=${encodeURIComponent(text)}`;
+  });
+}
+</script>
+<script src="engine.js?v=4"></script>
 <script>
 (() => {
 const ENG = window.LeadEngine;
@@ -687,9 +799,23 @@ S.find = S.find || {city:'Київ', cats:['dentist','clinic','beauty','auto'], 
 
 const catsAll = () => Object.entries(ENG.CATS).map(([k,c]) => [k, c[2]]);
 
+const access = () => { try { return localStorage.getItem('preispodev-leads-access'); } catch (e) { return null; } };
+const myData = () => S.me || (access() === 'dev' ? {name:'Арсен', site:'preispodev.xyz', price:'$40'} : {name:'', site:'', price:''});
+function applyMe(rewrite){
+  ENG.setMe(myData());
+  if (rewrite) { LEADS.forEach(l => { if (!('kind' in l)) ENG.refresh(l); }); persist(); if (sel) renderDetail(); }
+}
+applyMe();
+addEventListener('unlocked', () => { applyMe(); toast('Доступ открыт навсегда'); });
+
 function findForm(){
-  const f = S.find;
+  const f = S.find, me = myData();
   return `
+    <div class="me3">
+      <div class="field"><label class="lbl" for="mName">Твоё имя</label><input type="text" id="mName" value="${esc(me.name)}" autocomplete="given-name" maxlength="40"></div>
+      <div class="field"><label class="lbl" for="mSite">Ссылка на работы</label><input type="text" id="mSite" value="${esc(me.site)}" autocomplete="off" spellcheck="false" maxlength="80"></div>
+      <div class="field"><label class="lbl" for="mPrice">Цена от</label><input type="text" id="mPrice" value="${esc(me.price)}" placeholder="$40" autocomplete="off" maxlength="20"></div>
+    </div>
     <div class="row2">
       <div class="field"><label class="lbl" for="fCity">Город</label><input type="text" id="fCity" value="${esc(f.city)}" autocomplete="off" spellcheck="false"></div>
       <div class="field"><label class="lbl" for="fLimit">Максимум</label><input type="number" id="fLimit" min="0" step="50" inputmode="numeric" placeholder="все" value="${esc(f.limit)}"></div>
@@ -731,7 +857,7 @@ function paintFindBtn(st){
   } else { FB.textContent = 'Найти клиентов'; FB.removeAttribute('aria-busy'); }
 }
 
-FB.addEventListener('click', () => { paintFind(job); DLG.showModal(); const c = $('#fCity'); if (c) c.select(); });
+FB.addEventListener('click', () => { paintFind(job); DLG.showModal(); const c = $('#fCity'), n = $('#mName'); if (n && !n.value) n.focus(); else if (c) c.select(); });
 DLG.addEventListener('click', e => {
   if (e.target === DLG || e.target.closest('[data-close]')) { DLG.close(); return; }
   if (e.target.id === 'fStop') { if (stopper) stopper.abort(); return; }
@@ -759,7 +885,11 @@ $('#findForm').addEventListener('submit', async e => {
     check: $('#fCheck').checked,
     limit: $('#fLimit').value.trim(),
   };
-  S.find = req; store.save();
+  S.find = req;
+  const me = {name:$('#mName').value.trim(), site:$('#mSite').value.trim(), price:$('#mPrice').value.trim()};
+  if (!me.name) { err.textContent = 'Напиши своё имя: оно будет в сообщениях'; err.hidden = false; $('#mName').focus(); return; }
+  const changed = JSON.stringify(me) !== JSON.stringify(myData());
+  S.me = me; store.save(); applyMe(changed);
   err.hidden = true;
   if (!req.cats.length) { err.textContent = 'Выбери хотя бы одну категорию'; err.hidden = false; return; }
   runSearch({...req, limit:+req.limit || 0});
@@ -826,7 +956,7 @@ async function restore(){
 
 /* ───── клавиатура ───── */
 document.addEventListener('keydown', e => {
-  if (DLG.open) return;
+  if (DLG.open || document.documentElement.classList.contains('locked')) return;
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
   if (e.key === '/' && !typing) { e.preventDefault(); $('#q').focus(); return; }
   if (e.key === 'Escape') { if (typing) document.activeElement.blur(); else $('#detail').classList.remove('open'); return; }
