@@ -175,6 +175,12 @@ section h3{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px}
 textarea.msg{width:100%;min-height:230px;resize:vertical;padding:14px 16px;border-radius:14px;border:1px solid var(--line-strong);background:rgba(0,0,0,.28);font-size:14.5px;line-height:1.6;color:var(--ink);outline:none;field-sizing:content}
 textarea.msg:focus{border-color:var(--accent)}
 .msg-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.own-list{display:grid;gap:8px;margin-top:10px}
+.own-list[hidden]{display:none}
+.own-list button{display:block;width:100%;min-height:44px;text-align:left;padding:11px 14px;border-radius:14px;border:1px solid var(--line-strong);background:rgba(255,255,255,.03);font-size:13.5px;line-height:1.5;color:var(--muted);transition:border-color .15s ease-out,background .15s ease-out,transform .15s ease-out}
+.own-list button b{display:block;margin-bottom:2px;font-size:13px;color:var(--ink)}
+.own-list button:active{transform:scale(.985)}
+.own-list button[aria-pressed="true"]{border-color:var(--accent);background:rgba(255,106,43,.12)}
 .msg-foot .edited{font-size:12px;color:var(--muted-2)}
 .linkbtn{background:none;border:0;color:var(--muted-2);font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
 .linkbtn:hover{color:var(--ink)}
@@ -523,7 +529,7 @@ if (root.classList.contains('locked')) {
   });
 }
 </script>
-<script src="engine.js?v=5"></script>
+<script src="engine.js?v=6"></script>
 <script>
 (() => {
 const ENG = window.LeadEngine;
@@ -752,6 +758,7 @@ function select(id, fromClick){
   renderDetail();
 }
 
+let ownOpen = false;
 function renderDetail(){
   const box = $('#detail');
   const l = byId(sel);
@@ -804,7 +811,12 @@ function renderDetail(){
       <div class="msg-foot">
         ${best ? `<button class="btn btn-primary" type="button" id="copyOpen">${ico(CH[best.type].ico)}Скопировать и открыть ${CH[best.type].name}</button>` : ''}
         <button class="btn" type="button" id="copyBtn">${ico('i-copy')}Скопировать</button>
+        <button class="btn" type="button" id="ownBtn" aria-expanded="${ownOpen}" aria-controls="ownList">Выйти на владельца</button>
         ${edited ? '<button class="linkbtn" type="button" id="resetMsg">Вернуть исходный текст</button>' : ''}
+      </div>
+      <div class="own-list" id="ownList" ${ownOpen ? '' : 'hidden'}>
+        <p class="sub">Выбери текст, он встанет в поле выше. Его можно поправить.</p>
+        ${ENG.owner(l, lang).map(([k, t], i) => `<button type="button" data-own="${i}" aria-pressed="${t === msgOf(l, lang)}"><b>${k}</b>${esc(t)}</button>`).join('')}
       </div>
     </section>
 
@@ -839,6 +851,15 @@ $('#detail').addEventListener('click', e => {
   if (t.dataset.lang) return setLang(t.dataset.lang);
   if (t.id === 'copyBtn') return copyMsg(l, false);
   if (t.id === 'copyOpen') return copyMsg(l, true);
+  if (t.id === 'ownBtn') { ownOpen = !ownOpen; t.setAttribute('aria-expanded', ownOpen); $('#ownList').hidden = !ownOpen; return; }
+  if (t.dataset.own) {
+    const lang = S.lang, all = ENG.owner(l, lang).map(x => x[1]), was = S.msgs[l.id] && S.msgs[l.id][lang];
+    const put = v => { (S.msgs[l.id] = S.msgs[l.id] || {})[lang] = v; store.save(); if (sel === l.id) renderDetail(); };
+    put(all[+t.dataset.own]); $('#msg').scrollIntoView({block:'center'});
+    /* свой исправленный текст не теряем */
+    toast('Текст для владельца в поле', was != null && !all.includes(was) ? {label:'Вернуть мой', fn:() => put(was)} : null);
+    return;
+  }
   if (t.id === 'resetMsg') { delete S.msgs[l.id][S.lang]; store.save(); return renderDetail(); }
   if (t.dataset.copytext) { copy(t.dataset.copytext).then(() => toast('Номер скопирован')); return; }
   if (t.dataset.mark) {
