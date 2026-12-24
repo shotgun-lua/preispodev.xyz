@@ -157,3 +157,22 @@ aside{position:sticky;top:90px}aside h2{font-size:26px;margin-bottom:10px}
 }
 @media(max-height:560px) and (min-aspect-ratio:4/5){#pitch>p{display:none}#hero{min-height:320px}.item{height:440px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{transition:none!important}}
+
+/* Загрузка: циферблат заводится, пока модели готовятся к показу.
+   Стрелки двигаются через transform, поэтому не дёргаются, даже когда страница занята. */
+#boot{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:26px;touch-action:none;background:linear-gradient(#cfd7d4,#e6ebe9 62%,#d9e0dd);animation:bail 0s 20s forwards;transition:opacity .7s var(--ease),visibility 0s .9s}
+@keyframes bail{to{visibility:hidden}}
+#boot p{font-size:17px;color:var(--soft);transition:opacity .25s}
+.dial{--p:0;position:relative;width:min(58vmin,400px);aspect-ratio:1;transition:transform .9s var(--ease),opacity .6s var(--ease)}
+.dial>*{position:absolute}
+.tk{inset:0;border-radius:50%;background:repeating-conic-gradient(from -.5deg,#0c211966 0 1deg,#0000 1deg 6deg);mask:radial-gradient(closest-side,#0000 90%,#000 90.4%)}
+.tk.on{background:repeating-conic-gradient(from -.7deg,var(--ruby) 0 1.4deg,#0000 1.4deg 6deg);mask:radial-gradient(closest-side,#0000 85%,#000 85.4%),conic-gradient(from -1deg,#000 calc(var(--p)*1%),#0000 0);mask-composite:intersect}
+.win{right:19%;top:50%;transform:translateY(-50%);min-width:2.5em;padding:.18em .3em;border:1px solid #0c211966;border-radius:3px;background:#f4f7f5;font-size:clamp(17px,4.4vmin,28px);line-height:1.1;text-align:center;font-variant-numeric:tabular-nums}
+.dial b{left:50%;bottom:50%;transform-origin:50% 100%;border-radius:3px;will-change:transform}
+.hh{width:7px;height:24%;margin-left:-3.5px;background:var(--ink);transform:rotate(calc(245deg + var(--p)*.6deg));transition:transform .9s var(--ease)}
+.mh{width:5px;height:37%;margin-left:-2.5px;background:var(--ink);transform:rotate(calc(-660deg + var(--p)*7.2deg));transition:transform .9s var(--ease)}
+.sh{width:2px;height:43%;margin-left:-1px;background:var(--ruby);animation:sweep 2.4s linear infinite}
+.pin{width:14px;height:14px;margin:0 0 -7px -7px;border-radius:50%!important;background:var(--ruby)}
+@keyframes sweep{to{transform:rotate(360deg)}}
+#boot.gone{opacity:0;visibility:hidden;pointer-events:none}#boot.gone .dial{transform:scale(1.9);opacity:0}#boot.gone p{opacity:0}
+@media(prefers-reduced-motion:reduce){.sh{animation:none}}
