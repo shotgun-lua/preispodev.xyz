@@ -26,8 +26,8 @@ Visitors compare several freelancers and studios, often from a messenger link on
 
 - Static site on GitHub Pages (CNAME preispodev.xyz), plain HTML/CSS/JS, no build step.
 - Three languages: Russian, Ukrainian, English, all texts in the `I18N` object in index.html; language is picked once per session and switchable in the header.
-- Scope of the redesign: the home page only. `/bsafe/`, `/varka/`, `/myata/` are separate sample sites and keep their own look.
-- Sections that must stay: work samples (BSAFE, Varka, Myata with screenshots in `img/`), services and prices table, how the work goes (4 steps), about, FAQ (5 questions), contact with copy-email.
+- Scope of the redesign: the home page only. `/zavod/`, `/bsafe/`, `/varka/`, `/myata/` are separate sample sites and keep their own look.
+- Sections that must stay: work samples (Zavod, BSAFE, Varka, Myata with screenshots in `img/`), services and prices table, how the work goes (4 steps), about, FAQ (5 questions), contact with copy-email.
 
 ## Brand Commitments
 
@@ -37,8 +37,8 @@ Visitors compare several freelancers and studios, often from a messenger link on
 
 ## Evidence on Hand
 
-- Three case sites in the repo with screenshots: `img/bsafe.webp`, `img/varka.webp`, `img/myata.webp`.
-- BSAFE is a redesign concept for the live store be-safe.com.ua; Varka and Myata are concepts for fictional businesses. This must stay stated.
+- Four case sites in the repo with screenshots: `img/zavod.webp`, `img/bsafe.webp`, `img/varka.webp`, `img/myata.webp`.
+- BSAFE is a redesign concept for the live store be-safe.com.ua; Zavod (3D watch store), Varka and Myata are concepts for fictional businesses. Zavod shows third-party watch models and must keep its "not affiliated" note. This must stay stated.
 - No client testimonials, no client logos, no metrics. Do not invent them.
 
 ## Product Principles

@@ -360,11 +360,11 @@ body{background:var(--bg)}
         <span class="eyebrow" data-t="works.h" data-reveal></span>
         <h2 data-u="works.title" data-reveal style="--rd:90ms"></h2>
         <p data-t="works.note" data-reveal style="--rd:180ms"></p>
-        <a class="btn btn-primary" id="workOpen" href="/bsafe/" target="_blank" rel="noopener noreferrer" data-reveal style="--rd:270ms"><span data-u="works.open"></span><svg class="ico arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="btn btn-primary" id="workOpen" href="/zavod/" target="_blank" rel="noopener noreferrer" data-reveal style="--rd:270ms"><span data-u="works.open"></span><svg class="ico arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
       <div class="dashboard" data-reveal style="--rd:160ms">
         <div class="dash-top"><span data-u="works.dash"></span><span class="dash-live" data-u="works.live"></span></div>
-        <a class="dash-shot" id="workShot" href="/bsafe/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img id="workImg" src="img/bsafe.webp" alt="" width="1200" height="750" decoding="async"></a>
+        <a class="dash-shot" id="workShot" href="/zavod/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img id="workImg" src="img/zavod.webp" alt="" width="1200" height="750" decoding="async"></a>
         <div class="dash-rows" role="tablist" id="workTabs" data-ua="works.h"></div>
         <p class="dash-desc" id="workDesc" role="tabpanel" aria-live="polite"></p>
       </div>
@@ -429,7 +429,7 @@ body{background:var(--bg)}
       <div class="footer-cols">
         <div><h4 data-u="ftr.sections"></h4><ul><li><a href="#works" data-u="nav.works"></a></li><li><a href="#services" data-u="nav.services"></a></li><li><a href="#faq" data-u="nav.faq"></a></li><li><a href="/leads/" data-u="nav.parser"></a></li></ul></div>
         <div><h4 data-u="ftr.contact"></h4><ul><li><a data-me="mailLink" href="#" data-u="ftr.mail"></a></li><li><a data-me="tgLink" href="#" target="_blank" rel="noopener noreferrer">Telegram</a></li></ul></div>
-        <div><h4 data-t="works.h"></h4><ul><li><a href="/bsafe/" target="_blank" rel="noopener noreferrer">BSAFE</a></li><li><a href="/varka/" target="_blank" rel="noopener noreferrer" data-w="varka"></a></li><li><a href="/myata/" target="_blank" rel="noopener noreferrer" data-w="myata"></a></li></ul></div>
+        <div><h4 data-t="works.h"></h4><ul><li><a href="/zavod/" target="_blank" rel="noopener noreferrer" data-w="zavod"></a></li><li><a href="/bsafe/" target="_blank" rel="noopener noreferrer">BSAFE</a></li><li><a href="/varka/" target="_blank" rel="noopener noreferrer" data-w="varka"></a></li><li><a href="/myata/" target="_blank" rel="noopener noreferrer" data-w="myata"></a></li></ul></div>
       </div>
     </footer>
     <p class="copyright">© <span id="year"></span> <span data-me="name"></span> — preispodev.xyz</p>
@@ -443,6 +443,7 @@ body{background:var(--bg)}
    ================================================================ */
 const ME = { email: "preispodev@gmail.com", telegram: "Goreliyy" };
 const LINKS = {
+  zavod: { url: "/zavod/", img: "img/zavod.webp" },
   bsafe: { url: "/bsafe/", img: "img/bsafe.webp" },
   varka: { url: "/varka/", img: "img/varka.webp" },
   myata: { url: "/myata/", img: "img/myata.webp" }
@@ -457,7 +458,7 @@ const I18N = {
       "nav.aria": "Навигация", "nav.works": "Работы", "nav.services": "Услуги и цены", "nav.faq": "Вопросы", "nav.contact": "Написать мне",
       "hero.intro": "Делаю сайты для малого бизнеса и личных брендов: лендинги, визитки, интернет-магазины и редизайн старых сайтов. Сам рисую дизайн, сам верстаю и сам запускаю.",
       "hero.cta": "Обсудить проект", "hero.price": "Сколько стоит",
-      "works.h": "Работы", "works.note": "Сайты сделаны целиком: дизайн, вёрстка и рабочие формы. BSAFE — редизайн действующего магазина, «Варка» и «Мята» — концепты для вымышленных бизнесов.",
+      "works.h": "Работы", "works.note": "Сайты сделаны целиком: дизайн, вёрстка и рабочие формы. BSAFE — редизайн действующего магазина, «Завод», «Варка» и «Мята» — концепты для вымышленных бизнесов.",
       "svc.h": "Услуги и цены", "svc.lead": "Цены ориентировочные. Точную сумму называю после короткого разговора о задаче, до начала работы.",
       "th.what": "Что делаю", "th.inside": "Что внутри", "th.term": "Срок", "th.price": "Цена",
       "svc.incl": "В любой проект входит адаптив под телефоны, базовое SEO, правки по ходу работы и помощь с хостингом и доменом.",
@@ -475,7 +476,8 @@ const I18N = {
       "ct.copy": "Скопировать почту", "ct.tg": "или в Telegram:", "ftr.top": "Наверх", "langs.aria": "Язык сайта"
     },
     copied: "Почта скопирована", open: "Открыть сайт", term: "Срок: ",
-    works: { bsafe: ["BSAFE", "Редизайн магазина спецодежды, концепт", "Новый вид для действующего магазина be-safe.com.ua: каталог с фильтрами, выбор размера и роста, корзина, подбор размера по меркам, оптовая заявка и чат-помощник, который отвечает про доставку, возврат и размеры. Цены и условия взяты с текущего сайта."],
+    works: { zavod: ["Завод", "Магазин часов в 3D, концепт", "Демо-магазин с четырьмя моделями в 3D: часы можно покрутить, приблизить и перекрасить, а Datejust разбирается на восемь слоёв прямо при прокрутке. Каталог с фильтром, сравнение, корзина и оформление заказа. С марками часов сайт не связан."],
+             bsafe: ["BSAFE", "Редизайн магазина спецодежды, концепт", "Новый вид для действующего магазина be-safe.com.ua: каталог с фильтрами, выбор размера и роста, корзина, подбор размера по меркам, оптовая заявка и чат-помощник, который отвечает про доставку, возврат и размеры. Цены и условия взяты с текущего сайта."],
              varka: ["Варка", "Интернет-магазин кофе, концепт", "Магазин небольшой обжарочной: каталог с выбором веса и помола, корзина, оформление заказа с доставкой Новой Почтой, дата ближайшей обжарки считается сама. Политика конфиденциальности и условия возврата — на месте."],
              myata: ["Мята", "Сайт стоматологии, концепт", "Визитка клиники: цены таблицей, как проходит первый визит, онлайн-запись с выбором дня и свободного времени и отметка «открыто сейчас» по часам работы."] },
     services: [["Лендинг", "Одна страница под продукт или услугу, с формой заявки", "3–4 дня", "от $40"],
@@ -495,7 +497,7 @@ const I18N = {
       "nav.aria": "Навігація", "nav.works": "Роботи", "nav.services": "Послуги й ціни", "nav.faq": "Питання", "nav.contact": "Написати мені",
       "hero.intro": "Роблю сайти для малого бізнесу та особистих брендів: лендинги, візитки, інтернет-магазини й редизайн старих сайтів. Сам малюю дизайн, сам верстаю і сам запускаю.",
       "hero.cta": "Обговорити проєкт", "hero.price": "Скільки коштує",
-      "works.h": "Роботи", "works.note": "Сайти зроблені повністю: дизайн, верстка й робочі форми. BSAFE — редизайн діючого магазину, «Варка» і «Мята» — концепти для вигаданих бізнесів.",
+      "works.h": "Роботи", "works.note": "Сайти зроблені повністю: дизайн, верстка й робочі форми. BSAFE — редизайн діючого магазину, «Завод», «Варка» і «Мята» — концепти для вигаданих бізнесів.",
       "svc.h": "Послуги й ціни", "svc.lead": "Ціни орієнтовні. Точну суму називаю після короткої розмови про задачу, до початку роботи.",
       "th.what": "Що роблю", "th.inside": "Що всередині", "th.term": "Термін", "th.price": "Ціна",
       "svc.incl": "У будь-який проєкт входить адаптив під телефони, базове SEO, правки під час роботи й допомога з хостингом і доменом.",
@@ -513,7 +515,8 @@ const I18N = {
       "ct.copy": "Скопіювати пошту", "ct.tg": "або в Telegram:", "ftr.top": "Нагору", "langs.aria": "Мова сайту"
     },
     copied: "Пошту скопійовано", open: "Відкрити сайт", term: "Термін: ",
-    works: { bsafe: ["BSAFE", "Редизайн магазину спецодягу, концепт", "Новий вигляд для діючого магазину be-safe.com.ua: каталог із фільтрами, вибір розміру й зросту, кошик, підбір розміру за мірками, оптова заявка й чат-помічник, що відповідає про доставку, повернення й розміри. Ціни та умови взяті з поточного сайту."],
+    works: { zavod: ["Завод", "Магазин годинників у 3D, концепт (сайт російською)", "Демо-магазин із чотирма моделями в 3D: годинники можна покрутити, наблизити й перефарбувати, а Datejust розбирається на вісім шарів просто під час прокручування. Каталог із фільтром, порівняння, кошик і оформлення замовлення. З марками годинників сайт не пов'язаний."],
+             bsafe: ["BSAFE", "Редизайн магазину спецодягу, концепт", "Новий вигляд для діючого магазину be-safe.com.ua: каталог із фільтрами, вибір розміру й зросту, кошик, підбір розміру за мірками, оптова заявка й чат-помічник, що відповідає про доставку, повернення й розміри. Ціни та умови взяті з поточного сайту."],
              varka: ["Варка", "Інтернет-магазин кави, концепт (сайт російською)", "Магазин невеликої обсмажувальні: каталог із вибором ваги й помелу, кошик, оформлення замовлення з доставкою Новою Поштою, дата найближчого обсмаження рахується сама. Політика конфіденційності й умови повернення — на місці."],
              myata: ["М'ята", "Сайт стоматології, концепт (сайт російською)", "Візитка клініки: ціни таблицею, як проходить перший візит, онлайн-запис із вибором дня й вільного часу та позначка «відчинено зараз» за годинами роботи."] },
     services: [["Лендинг", "Одна сторінка під продукт або послугу, з формою заявки", "3–4 дні", "від $40"],
@@ -533,7 +536,7 @@ const I18N = {
       "nav.aria": "Navigation", "nav.works": "Work", "nav.services": "Services & prices", "nav.faq": "FAQ", "nav.contact": "Contact me",
       "hero.intro": "I build websites for small businesses and personal brands: landing pages, business-card sites, online stores and redesigns of old sites. I design, code and launch them myself.",
       "hero.cta": "Discuss a project", "hero.price": "What it costs",
-      "works.h": "Work", "works.note": "Complete websites: design, code and working forms. BSAFE is a redesign of a live store; Varka and Myata are concepts for fictional businesses.",
+      "works.h": "Work", "works.note": "Complete websites: design, code and working forms. BSAFE is a redesign of a live store; Zavod, Varka and Myata are concepts for fictional businesses.",
       "svc.h": "Services & prices", "svc.lead": "Prices are approximate. I give the exact amount after a short chat about the task, before any work starts.",
       "th.what": "What I make", "th.inside": "What's included", "th.term": "Time", "th.price": "Price",
       "svc.incl": "Every project includes a mobile-friendly layout, basic SEO, revisions along the way and help with hosting and a domain.",
@@ -551,7 +554,8 @@ const I18N = {
       "ct.copy": "Copy email", "ct.tg": "or on Telegram:", "ftr.top": "Back to top", "langs.aria": "Site language"
     },
     copied: "Email copied", open: "Open site", term: "Time: ",
-    works: { bsafe: ["BSAFE", "Workwear store redesign, concept (site in Ukrainian)", "A new look for the live store be-safe.com.ua: filtered catalogue, size and height picker, cart, size finder from body measurements, wholesale request form and a chat assistant that answers about delivery, returns and sizing. Prices and terms come from the current site."],
+    works: { zavod: ["Zavod", "3D watch store, concept (site in Russian)", "Demo store with four watches in 3D: turn them, zoom in, change colours, and scroll to take the Datejust apart into eight layers. Filtered catalogue, comparison, cart and checkout. Not affiliated with the watch brands."],
+             bsafe: ["BSAFE", "Workwear store redesign, concept (site in Ukrainian)", "A new look for the live store be-safe.com.ua: filtered catalogue, size and height picker, cart, size finder from body measurements, wholesale request form and a chat assistant that answers about delivery, returns and sizing. Prices and terms come from the current site."],
              varka: ["Varka", "Coffee online store, concept (site in Russian)", "Store for a small coffee roastery: catalogue with weight and grind options, cart, checkout with Nova Poshta delivery, and the next roast date worked out automatically. Privacy policy and returns policy included."],
              myata: ["Myata", "Dental clinic website, concept (site in Russian)", "Clinic website: price table, what happens at the first visit, online booking with a choice of day and free time, and an “open now” status based on opening hours."] },
     services: [["Landing page", "One page for a product or service, with an enquiry form", "3–4 days", "from $40"],
@@ -602,7 +606,7 @@ const UI = {
     "ct.mail": "Write an email", "ftr.tag": "Turnkey websites for small businesses and personal brands.", "ftr.sections": "Sections", "ftr.contact": "Contact", "ftr.mail": "Email"
   }
 };
-const WORK_ORDER = ["bsafe", "varka", "myata"];
+const WORK_ORDER = ["zavod", "bsafe", "varka", "myata"];
 const ICONS = {
   workflow: '<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M6 9v3a3 3 0 0 0 3 3h3"/>',
   analytics: '<path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16v-4"/><path d="M13 16V8"/><path d="M18 16v-7"/>',
@@ -620,7 +624,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let LANG = 'ru', WORK = 'bsafe';
+let LANG = 'ru', WORK = 'zavod';
 
 function renderWork(k, animate) {
   WORK = k;
@@ -721,7 +725,7 @@ $$('.langs button').forEach(b => b.addEventListener('click', () => applyLang(b.d
 $('#workTabs').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (b) renderWork(b.dataset.w, true); });
 $('#workTabs').addEventListener('keydown', e => {
   if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-  const i = WORK_ORDER.indexOf(WORK), n = WORK_ORDER[(i + (e.key === 'ArrowRight' ? 1 : 2)) % 3];
+  const i = WORK_ORDER.indexOf(WORK), n = WORK_ORDER[(i + (e.key === 'ArrowRight' ? 1 : WORK_ORDER.length - 1)) % WORK_ORDER.length];
   renderWork(n, true); $(`#workTabs [data-w="${n}"]`).focus();
 });
 $('#faqList').addEventListener('click', e => {
@@ -774,7 +778,7 @@ if (!calm) {
   if (document.readyState === 'complete') parts.load = 1;
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { parts.fonts = 1; update(); });
   /* the other work screenshots too, so switching tabs later is instant */
-  const extra = ['img/varka.webp', 'img/myata.webp'].map(src => { const i = new Image(); i.src = src; return i; });
+  const extra = ['img/bsafe.webp', 'img/varka.webp', 'img/myata.webp'].map(src => { const i = new Image(); i.src = src; return i; });
   const imgs = () => [...document.images, ...extra];
   function poll() {
     const all = imgs(), ok = all.filter(i => i.complete).length;

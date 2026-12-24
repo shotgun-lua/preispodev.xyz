@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Завод, магазин часов</title>
+<meta name="claude:search" content="Демо интернет-магазина часов «Завод» для портфолио веб-дизайнера. Четыре модели в 3D: Rolex Datejust, Hermès Heure H, Patek Philippe Nautilus и Seiko Astron. Часы можно крутить, менять цвет, разбирать на детали, класть в корзину и оформлять учебный заказ. 3D watch shop, ecommerce demo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Демо-магазин часов: четыре модели в 3D, которые можно покрутить, перекрасить и разобрать.">
+<meta name="theme-color" content="#dde3e1">
+<meta property="og:title" content="Завод, магазин часов">
+<meta property="og:description" content="Четыре модели в 3D, которые можно покрутить, перекрасить и разобрать. Демо для портфолио.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://preispodev.xyz/zavod/og.jpg">
+<meta property="og:url" content="https://preispodev.xyz/zavod/">
+<link rel="canonical" href="https://preispodev.xyz/zavod/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23082a1e'/%3E%3Cpath d='M16 16V6M16 16l7 4' stroke='%23dde3e1' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<a class="skip" href="#catalog">Сразу к каталогу</a>
+<header id="head">
+  <a class="mark" href="#home">Завод</a>
+  <nav aria-label="Главное меню">
+    <a href="#catalog">Каталог</a>
+    <a href="#compare" class="wide">Сравнение</a>
+    <a href="#film">Разбор</a>
+    <a href="#delivery" class="wide">Доставка</a>
+  </nav>
+  <button id="openCart" type="button" class="plain">Корзина <b id="count">0</b></button>
+</header>
+<div id="glbox" aria-hidden="true"><canvas id="gl"></canvas></div>
+
+<main id="main">
+
+<div data-view="home">
+  <section id="hero" aria-roledescription="карусель" aria-label="Часы в магазине">
+    <div id="dusk" aria-hidden="true"></div>
+    <h1 class="sr">Завод, магазин часов</h1>
+    <div id="word" aria-hidden="true"><span><i id="wl">DATE</i></span><span><i id="wr">JUST</i></span></div>
+    <div id="ring" data-slot="ring" tabindex="0" role="group" aria-label="Листайте стрелками влево и вправо"><img class="poster" src="img/datejust-green.webp" alt="" width="800" height="800"></div>
+    <div id="pitch" aria-live="polite">
+      <h2 id="hName"></h2><p id="hShort"></p>
+      <div class="buy"><a class="btn dark" id="hLink" href="#datejust">Рассмотреть</a><span id="hPrice"></span></div>
+    </div>
+    <div id="tabs" role="group" aria-label="Выбрать часы"></div>
+  </section>
+
+  <section id="catalog" tabindex="-1">
+    <div class="cathead">
+      <h2>Каталог</h2>
+      <div class="tools">
+        <div id="filter" role="group" aria-label="Фильтр по ремню">
+          <button type="button" data-f="all" aria-pressed="true">Все</button><button type="button" data-f="steel" aria-pressed="false">На стали</button><button type="button" data-f="leather" aria-pressed="false">На коже</button>
+        </div>
+        <label>Порядок <select id="sort"><option value="shop">как в витрине</option><option value="up">сначала дешевле</option><option value="down">сначала дороже</option></select></label>
+      </div>
+    </div>
+    <div id="grid"></div>
+  </section>
+
+  <section id="heart">
+    <div class="slot" data-slot="movement"></div>
+    <div class="heart-t"><h2>Что внутри Datejust</h2>
+      <p>Листаете страницу, и часы разбираются на восемь слоёв: от сапфирового стекла до браслета. А потом собираются обратно.</p>
+      <a class="btn lite" href="#film">Смотреть разбор</a></div>
+  </section>
+
+  <section id="compare" tabindex="-1">
+    <h2>Чем они отличаются</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Таблица сравнения"><table id="cmp"></table></div>
+  </section>
+
+  <section id="delivery" tabindex="-1">
+    <h2>Доставка и возврат</h2>
+    <div class="qa">
+      <details open><summary>Как быстро привезут</summary><p>По Киеву курьер приезжает на следующий день. По Украине посылка идёт Новой почтой один-три дня, её можно осмотреть до оплаты.</p></details>
+      <details><summary>Можно ли вернуть</summary><p>Да, в течение 14 дней, если часы не носили и сохранилась упаковка. Подробнее в <a href="#returns">условиях возврата</a>.</p></details>
+      <details><summary>Как оплатить</summary><p>При получении или картой после подтверждения заказа. На этом сайте данные карты вводить негде: это демо.</p></details>
+      <details><summary>Подгоните ли браслет</summary><p>Да. Укажите обхват запястья в комментарии к заказу, и мастер снимет лишние звенья до отправки.</p></details>
+    </div>
+  </section>
+</div>
+
+<div data-view="product" hidden>
+  <section id="prod">
+    <div id="viewer">
+      <div id="pslot" data-slot="product" tabindex="0" role="img" aria-label="Трёхмерная модель, поворачивается мышью или стрелками"><img class="poster" id="pPoster" alt="" width="800" height="800"></div>
+      <div id="views" role="group" aria-label="Ракурс">
+        <button type="button" data-v="front">Циферблат</button><button type="button" data-v="side">Сбоку</button><button type="button" data-v="back">Сзади</button><button type="button" data-z="1" aria-label="Приблизить">+</button><button type="button" data-z="-1" aria-label="Отдалить">−</button>
+      </div>
+      <label id="openBox">Разобрать на слои <input type="range" id="open" min="0" max="100" value="0"></label>
+    </div>
+    <div id="info">
+      <a class="back" href="#catalog">Весь каталог</a>
+      <p id="pBrand"></p><h1 id="pName" tabindex="-1"></h1>
+      <p id="pText"></p>
+      <fieldset id="opts"><legend></legend><div class="sw"></div></fieldset>
+      <p id="pPrice"></p>
+      <button class="btn ruby" id="add" type="button">В корзину</button>
+      <p class="hint" id="pFilm">Хотите увидеть механизм? <a href="#film">Посмотрите разбор Datejust</a></p>
+      <dl id="specs"></dl>
+    </div>
+  </section>
+  <section id="more"><h2>Рядом на витрине</h2><div id="moreList"></div></section>
+</div>
+
+<div data-view="checkout" hidden>
+  <section class="page" id="chk">
+    <h1 tabindex="-1">Оформление заказа</h1>
+    <p class="demo">Это демо для портфолио. Заказ никуда не отправится, а введённое останется в этой вкладке.</p>
+    <div class="cols">
+      <form id="form" novalidate>
+        <div class="f"><label for="fname">Имя и фамилия</label><input id="fname" name="name" autocomplete="name" required><p class="err" id="e-fname"></p></div>
+        <div class="f two"><div><label for="fphone">Телефон</label><input id="fphone" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 67 123 45 67" required><p class="err" id="e-fphone"></p></div>
+        <div><label for="fmail">Почта</label><input id="fmail" name="email" type="email" autocomplete="email" spellcheck="false" required><p class="err" id="e-fmail"></p></div></div>
+        <fieldset class="rad"><legend>Доставка</legend>
+          <label><input type="radio" name="ship" id="s1" value="np" checked> Новая почта, отделение</label><label><input type="radio" name="ship" id="s2" value="cour"> Курьер по Киеву</label></fieldset>
+        <div class="f"><label for="fcity" id="lcity">Город и номер отделения</label><input id="fcity" name="address" autocomplete="street-address" required><p class="err" id="e-fcity"></p></div>
+        <fieldset class="rad"><legend>Оплата</legend>
+          <label><input type="radio" name="pay" id="p1" value="cash" checked> При получении</label><label><input type="radio" name="pay" id="p2" value="card"> Картой после подтверждения</label></fieldset>
+        <div class="f"><label for="fnote">Комментарий, если нужен</label><textarea id="fnote" name="note" rows="3" placeholder="Например, обхват запястья"></textarea></div>
+        <label class="ok"><input type="checkbox" id="fok" required> Согласен с <a href="#terms">условиями</a> и <a href="#privacy">обработкой данных</a></label><p class="err" id="e-fok"></p>
+        <button class="btn ruby" id="send" type="submit">Оформить демо-заказ</button>
+      </form>
+      <aside aria-label="Состав заказа"><h2>В заказе</h2><ul id="sum"></ul><p class="tot"><span>Итого</span><b id="sumT"></b></p></aside>
+    </div>
+  </section>
+</div>
+
+<div data-view="done" hidden><section class="page done"><h1 tabindex="-1">Демо-заказ оформлен</h1><p id="doneT"></p><a class="btn dark" href="#home">Вернуться к часам</a></section></div>
+
+<div data-view="legal" hidden><section class="page text" id="legal"></section></div>
+
+<div data-view="film" hidden><div id="filmBox"></div></div>
+</main>
+
+<footer id="foot">
+  <p class="ask">Нужен магазин, где товар можно покрутить в руках?</p>
+  <a class="btn ruby" href="https://t.me/Goreliyy" target="_blank" rel="noopener">Написать в Telegram</a>
+  <nav aria-label="Документы"><a href="#terms">Условия</a><a href="#privacy">Конфиденциальность</a><a href="#returns">Возврат</a><a href="#cookies">Cookies</a></nav>
+  <div class="fine"><p>Демо-магазин для портфолио. Сделал Арсен Васюта, Киев. Здесь ничего не продаётся: цены, сроки и условия придуманы, заказы не отправляются, продавца не существует.</p>
+  <p>Сайт не связан с Rolex, Hermès, Patek Philippe и Seiko, названия и дизайн часов принадлежат им. 3D-модели сделали сторонние авторы, модель Astron подписана DevPoly3D. Циферблат Datejust переделан, расцветки часов условные.</p></div>
+</footer>
+
+<dialog id="cart" aria-labelledby="cartH">
+  <div class="ch"><h2 id="cartH">Корзина</h2><button type="button" class="plain" id="closeCart">Закрыть</button></div>
+  <ul id="items"></ul>
+  <div class="cf" id="cf"><p class="tot"><span>Итого</span><b id="tot"></b></p><a class="btn ruby" href="#checkout">Оформить</a></div>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script src="shop.js" defer></script>
+</body>
+</html>

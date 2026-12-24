@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Datejust в разборе</title>
+<meta name="claude:search" content="Концепт-страница о часах Rolex Datejust 41 со скролл-анимацией: трёхмерные часы вращаются, разбираются на восемь слоёв, показывают работающий механизм и собираются обратно. Светлая платиновая и тёмно-зелёная сцены, огромная типографика. Неофициальная работа для портфолио веб-дизайнера, 3D watch landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Rolex Datejust 41 по деталям: листайте, и часы разберутся на восемь слоёв. Неофициальный концепт.">
+<meta name="theme-color" content="#dde3e1">
+<meta property="og:title" content="Datejust в разборе">
+<meta property="og:description" content="Листайте, и часы разберутся на восемь слоёв. Неофициальный концепт.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://preispodev.xyz/zavod/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23082a1e'/%3E%3Cpath d='M16 16V6M16 16l7 4' stroke='%23dde3e1' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="film.css">
+</head>
+<body>
+<a class="skip" href="#specs">Сразу к характеристикам</a>
+
+<header id="bar">
+  <a href="index.html#datejust" class="mark" data-go="datejust">Назад в магазин</a>
+  <nav aria-label="Разделы">
+    <a href="#parts">Детали</a>
+    <a href="#movement">Механизм</a>
+    <a href="#specs">Параметры</a>
+  </nav>
+</header>
+
+<main>
+  <div id="stage">
+    <div id="night" aria-hidden="true"></div>
+
+    <div class="scene behind" data-s="hero">
+      <svg class="sec" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98.5" pathLength="60"/></svg>
+      <h1 aria-label="Datejust"><span class="l"><i>DATE</i></span><span class="r"><i>JUST</i></span></h1>
+    </div>
+    <div class="scene behind" data-s="words"><p class="huge">
+      <span>АВТОПОДЗАВОД</span><span>ВОДОЗАЩИТА</span><span>ХРОНОМЕТР</span><span>ДАТА В ОКНЕ</span></p></div>
+    <div class="scene behind" data-s="rate"><p class="huge">
+      <span>НЕ БОЛЬШЕ</span><span>ДВУХ СЕКУНД</span><span>РАСХОЖДЕНИЯ</span><span>ЗА СУТКИ</span></p></div>
+
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <div class="scene" data-s="hero2">
+      <p class="note hero-note">С 1945 года дата у этих часов живёт в окошке на трёх часах. Листайте вниз, и они разберутся до последнего колеса.</p>
+    </div>
+    <div class="scene" data-s="words2">
+      <p class="note words-note">Datejust стал первыми наручными часами, в которых всё это собралось вместе.</p>
+    </div>
+    <div class="scene" data-s="year">
+      <p class="note year-note">В 1945 году Rolex исполнилось сорок лет. К юбилею и вышел Datejust, сначала только в золоте.</p>
+    </div>
+    <div class="scene" data-s="parts">
+      <h2 class="parts-h">Восемь слоёв</h2>
+      <svg id="lines" aria-hidden="true"></svg>
+      <ul id="labels"></ul>
+    </div>
+    <div class="scene lite" data-s="heart">
+      <div class="heart-t">
+        <h2>Механическое сердце</h2>
+        <p>Калибр 3235 заводится сам: ротор ловит движение руки и крутится в обе стороны. Спуск Chronergy сделан из никель-фосфора, поэтому магниты ему почти не мешают.</p>
+      </div>
+      <p class="heart-n"><b>70 часов</b>идут часы, если снять их с руки в пятницу вечером. К утру понедельника они ещё тикают.</p>
+    </div>
+    <div class="scene" data-s="bezel">
+      <div class="bezel-t">
+        <h2>Безель, который закручивали ключом</h2>
+        <p>Зубцы на безеле придумали не для красоты. За них специальным ключом накручивали безель на корпус, чтобы внутрь не попала вода. Теперь это просто узнаваемая черта.</p>
+      </div>
+    </div>
+    <div class="scene" data-s="final">
+      <div class="spec">
+        <h2>Datejust 41</h2>
+        <dl>
+          <div><dt>Диаметр</dt><dd>41 мм</dd></div>
+          <div><dt>Водозащита</dt><dd>100 м</dd></div>
+          <div><dt>Калибр</dt><dd>3235, автоподзавод</dd></div>
+          <div><dt>Запас хода</dt><dd>около 70 часов</dd></div>
+          <div><dt>Точность</dt><dd>−2/+2 с в сутки</dd></div>
+          <div><dt>Стекло</dt><dd>сапфир с линзой Cyclops</dd></div>
+        </dl>
+        <button id="flip" type="button" aria-pressed="false">Посмотреть сзади</button>
+        <p class="live">Стрелки идут по вашему времени: <time id="now">00:00</time></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Дорожка скролла: длина каждой сцены в высотах экрана -->
+  <div id="track" aria-hidden="true">
+    <div id="top" style="--n:5.35"></div>
+    <div id="parts" style="--n:2.75"></div>
+    <div id="movement" style="--n:5.7"></div>
+    <div id="specs" style="--n:2.6"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot">
+    <p class="ask">Собрали обратно. Можно забирать</p>
+    <a class="btn" href="index.html#datejust" data-go="datejust">Выбрать цвет циферблата</a>
+    <div class="fine">
+      <p>Страницу сделал Арсен Васюта из Киева. Это неофициальный концепт для портфолио: он не связан с Rolex SA, ничего не продаёт, не собирает данные и не ставит cookies. Rolex, Datejust, Oyster, Cyclops и Chronergy принадлежат Rolex SA.</p>
+      <p>3D-модель часов сделал сторонний автор, циферблат переделан под Datejust, браслет остался исходным. Механизм нарисован условно и не повторяет настоящий калибр. Характеристики сверены с <a href="https://www.rolex.com/en-gb/watches/datejust/m126331-0023" target="_blank" rel="noopener">rolex.com</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="load" role="status"><span id="pct">0</span><p id="msg">Собираем часы</p><button id="retry" type="button" hidden>Загрузить ещё раз</button></div>
+
+<script src="film.js" defer></script>
+</body>
+</html>
