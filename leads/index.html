@@ -539,7 +539,7 @@ if (root.classList.contains('locked')) {
   });
 }
 </script>
-<script src="engine.js?v=6"></script>
+<script src="engine.js?v=7"></script>
 <script>
 (() => {
 const ENG = window.LeadEngine;
@@ -779,7 +779,8 @@ function select(id, fromClick){
   renderDetail();
 }
 
-let ownOpen = false;
+let openList = '';
+const LISTS = {own:{btn:'Выйти на владельца', toast:'Текст для владельца в поле'}, freebie:{btn:'Бесплатный пробник', toast:'Текст про пробник в поле'}};
 function renderDetail(){
   const box = $('#detail');
   const l = byId(sel);
@@ -832,13 +833,13 @@ function renderDetail(){
       <div class="msg-foot">
         ${best ? `<button class="btn btn-primary" type="button" id="copyOpen">${ico(CH[best.type].ico)}Скопировать и открыть ${CH[best.type].name}</button>` : ''}
         <button class="btn" type="button" id="copyBtn">${ico('i-copy')}Скопировать</button>
-        <button class="btn" type="button" id="ownBtn" aria-expanded="${ownOpen}" aria-controls="ownList">Выйти на владельца</button>
+        ${Object.entries(LISTS).map(([k, v]) => `<button class="btn" type="button" data-open="${k}" aria-expanded="${openList===k}" aria-controls="list-${k}">${v.btn}</button>`).join('')}
         ${edited ? '<button class="linkbtn" type="button" id="resetMsg">Вернуть исходный текст</button>' : ''}
       </div>
-      <div class="own-list" id="ownList" ${ownOpen ? '' : 'hidden'}>
+      ${Object.keys(LISTS).map(k => `<div class="own-list" id="list-${k}" ${openList===k ? '' : 'hidden'}>
         <p class="sub">Выбери текст, он встанет в поле выше. Его можно поправить.</p>
-        ${ENG.owner(l, lang).map(([k, t], i) => `<button type="button" data-own="${i}" aria-pressed="${t === msgOf(l, lang)}"><b>${k}</b>${esc(t)}</button>`).join('')}
-      </div>
+        ${ENG[k === 'own' ? 'owner' : k](l, lang).map(([label, text], i) => `<button type="button" data-kind="${k}" data-i="${i}" aria-pressed="${text === msgOf(l, lang)}"><b>${label}</b>${esc(text)}</button>`).join('')}
+      </div>`).join('')}
     </section>
 
     <section><h3>Куда писать</h3><div class="contacts">${contacts}</div></section>
@@ -872,13 +873,19 @@ $('#detail').addEventListener('click', e => {
   if (t.dataset.lang) return setLang(t.dataset.lang);
   if (t.id === 'copyBtn') return copyMsg(l, false);
   if (t.id === 'copyOpen') return copyMsg(l, true);
-  if (t.id === 'ownBtn') { ownOpen = !ownOpen; t.setAttribute('aria-expanded', ownOpen); $('#ownList').hidden = !ownOpen; return; }
-  if (t.dataset.own) {
-    const lang = S.lang, all = ENG.owner(l, lang).map(x => x[1]), was = S.msgs[l.id] && S.msgs[l.id][lang];
+  if (t.dataset.open) {
+    openList = openList === t.dataset.open ? '' : t.dataset.open;
+    for (const k in LISTS) { $('#list-' + k).hidden = openList !== k; $(`[data-open="${k}"]`).setAttribute('aria-expanded', openList === k); }
+    return;
+  }
+  if (t.dataset.kind) {
+    const lang = S.lang, was = S.msgs[l.id] && S.msgs[l.id][lang];
+    const texts = k => ENG[k === 'own' ? 'owner' : k](l, lang).map(x => x[1]);
+    const ready = Object.keys(LISTS).flatMap(texts);
     const put = v => { (S.msgs[l.id] = S.msgs[l.id] || {})[lang] = v; store.save(); if (sel === l.id) renderDetail(); };
-    put(all[+t.dataset.own]); $('#msg').scrollIntoView({block:'center'});
+    put(texts(t.dataset.kind)[+t.dataset.i]); $('#msg').scrollIntoView({block:'center'});
     /* свой исправленный текст не теряем */
-    toast('Текст для владельца в поле', was != null && !all.includes(was) ? {label:'Вернуть мой', fn:() => put(was)} : null);
+    toast(LISTS[t.dataset.kind].toast, was != null && !ready.includes(was) ? {label:'Вернуть мой', fn:() => put(was)} : null);
     return;
   }
   if (t.id === 'resetMsg') { delete S.msgs[l.id][S.lang]; store.save(); return renderDetail(); }
