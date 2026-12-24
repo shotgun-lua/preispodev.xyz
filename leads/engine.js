@@ -15,6 +15,7 @@ const CATS = {
   auto:[['shop=car_repair','shop=tyres','amenity=car_wash'],'Авто','Авто','автосервісу','автосервиса'],
   flowers:[['shop=florist'],'Квіти','Цветы','квіткового магазину','цветочного магазина'],
   vet:[['amenity=veterinary','shop=pet','shop=pet_grooming'],'Тварини','Животные','бізнесу для тварин','бизнеса для животных'],
+  workwear:[['shop=workwear','shop=safety_equipment','clothes=workwear','~(С|с)пец[ -]?(одяг|одежд|взутт|обув|івк)|СПЕЦ(ОДЯГ|ОДЕЖД)|(Р|р)обоч(ий одяг|е взуття)|(Р|р)абочая (одежда|обувь)|(W|w)orkwear'],'Спецодяг','Спецодежда','магазину спецодягу','магазина спецодежды'],
   shop:[['shop=clothes','shop=shoes','shop=jewelry','shop=gift','shop=furniture'],'Магазин','Магазин','магазину','магазина'],
   repair:[['craft=electronics_repair','shop=mobile_phone','shop=computer','craft=shoemaker','shop=dry_cleaning'],'Ремонт','Ремонт','сервісу','сервиса'],
   study:[['amenity=language_school','amenity=driving_school','amenity=music_school','amenity=prep_school'],'Навчання','Обучение','школи','школы'],
@@ -61,7 +62,11 @@ function normUrl(u){
 }
 
 function query(box, cats){
-  const parts = cats.flatMap(k => CATS[k][0]).map(f => { const [k, v] = f.split('='); return `nwr["${k}"="${v}"]["name"];`; });
+  // «~…» ищет по названию среди магазинов, мастерских и офисов
+  const parts = cats.flatMap(k => CATS[k][0]).flatMap(f => {
+    if (f[0] === '~') return ['shop', 'craft', 'office'].map(k => `nwr["${k}"]["name"~"${f.slice(1)}"];`);
+    const [k, v] = f.split('='); return [`nwr["${k}"="${v}"]["name"];`];
+  });
   return `[out:json][timeout:90][bbox:${box.join(',')}];(${parts.join('')});out center tags;`;
 }
 
@@ -104,7 +109,10 @@ async function osm(city, cats, progress, signal){
 
 function catOf(t, cats){
   for (const k of [...cats, ...Object.keys(CATS)])
-    if (CATS[k][0].some(f => { const [a, b] = f.split('='); return t[a] === b; })) return k;
+    if (CATS[k][0].some(f => {
+      if (f[0] === '~') return !!(t.shop || t.craft || t.office) && new RegExp(f.slice(1)).test(t.name);
+      const [a, b] = f.split('='); return t[a] === b;
+    })) return k;
   return cats[0];
 }
 function fromOsm(el, cats){
