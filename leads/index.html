@@ -543,7 +543,7 @@ if (root.classList.contains('locked')) {
   });
 }
 </script>
-<script src="engine.js?v=9"></script>
+<script src="engine.js?v=10"></script>
 <script>
 (() => {
 const ENG = window.LeadEngine;
@@ -1067,7 +1067,7 @@ function findForm(){
   return `
     <div class="row2">
       <div class="field"><label class="lbl" for="fCity">Город</label><input type="text" id="fCity" value="${esc(f.city)}" autocomplete="off" spellcheck="false"></div>
-      <div class="field"><label class="lbl" for="fLimit">Максимум</label><input type="number" id="fLimit" min="0" step="50" inputmode="numeric" placeholder="все" value="${esc(f.limit)}"></div>
+      <div class="field"><label class="lbl" for="fLimit">Максимум, до 100</label><input type="number" id="fLimit" min="0" max="100" step="10" inputmode="numeric" placeholder="100" value="${esc(f.limit)}"></div>
     </div>
     <fieldset class="field">
       <div class="cats-head"><legend class="lbl" style="margin:0 0 8px">Кого искать</legend>
@@ -1076,6 +1076,7 @@ function findForm(){
     </fieldset>
     <label class="check"><input type="checkbox" id="fCheck" ${f.check?'checked':''}><span>Проверить, открываются ли их сайты</span></label>
     <p class="err" id="fErr" role="alert" hidden></p>
+    <p class="sub">Каждое место достаётся только одному. Для этого на сервер уходят ID найденных мест и случайный номер твоего браузера.</p>
     <div class="find-foot">
       <button class="btn btn-primary" type="submit" id="fGo">Искать</button>
       <button class="btn" type="button" data-close>Отмена</button>
@@ -1169,7 +1170,7 @@ async function runSearch(req){
       },
     });
     persist();
-    finish(res.added ? `Нашёл ${res.added} ${plural(res.added,'новый бизнес','новых бизнеса','новых бизнесов')}` : res.found ? 'Новых нет — все уже в списке' : 'Ничего не нашлось, проверь название города');
+    finish(res.added ? `Нашёл ${res.added} ${plural(res.added,'новый бизнес','новых бизнеса','новых бизнесов')}` : res.taken ? 'Свободных мест не осталось, попробуй другой город или категорию' : res.found ? 'Новых нет — все уже в списке' : 'Ничего не нашлось, проверь название города');
   } catch (x) {
     if (stopper.signal.aborted) return finish(shownLeads ? 'Остановил, найденные остались в списке' : 'Поиск остановлен');
     job = null; stopper = null; paintFindBtn(null);
@@ -1200,7 +1201,15 @@ async function restore(){
     const v = await new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
     db.close();
     if (v && !LEADS.length) load(JSON.parse(v));
+    claimOld();
   } catch (e) {}
+}
+
+/* то, что уже лежит в списке, тоже занимаем, один раз */
+async function claimOld(){
+  const ids = LEADS.map(l => l.id).filter(id => id.startsWith('osm:'));
+  if (S.claimed || !ids.length) return;
+  try { await ENG.claim(S.uid, ids, ids.length); S.claimed = true; store.save(); } catch (e) {}
 }
 
 /* ───── клавиатура ───── */

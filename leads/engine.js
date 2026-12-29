@@ -293,12 +293,28 @@ function dedupe(list){
   return [...seen.values()];
 }
 
+/* общая база занятых мест: кому первому выдали, тому и остаётся. Ключ публичный, таблица закрыта, есть только функция claim */
+const DB = 'https://zcamtlkswxjjuovcihnx.supabase.co/rest/v1/rpc/claim', DB_KEY = 'sb_publishable_8rcCho-lwOVpe-stvFAvJQ_5RF7gh2i';
+const PER_SEARCH = 100; // без потолка первый поиск забрал бы весь город себе
+async function claim(uid, ids, want, signal){
+  const got = [];
+  try {
+    for (let i = 0; i < ids.length && got.length < want; i += 500) {
+      const body = JSON.stringify({p_uid:uid, p_ids:ids.slice(i, i + 500), p_want:want - got.length});
+      got.push(...await timed(DB, {method:'POST', headers:{apikey:DB_KEY, 'content-type':'application/json'}, body, json:true}, 20000, signal));
+    }
+  } catch (e) { if (signal && signal.aborted) throw e; throw new Error('не получилось проверить, какие места свободны'); }
+  return new Set(got);
+}
+
 /* known: Set уже найденных id; onLeads вызывается сразу, как только карта ответила */
 async function search({city, cats, limit, check}, {known, seed = '', progress, signal, onLeads}){
   const els = await osm(city, cats, progress, signal);
   const all = dedupe(els.filter(e => e.tags && e.tags.name).map(e => fromOsm(e, cats))).map(finalize);
   let fresh = all.filter(l => !known.has(l.id)).sort(rank(seed));
-  if (limit > 0) fresh = fresh.slice(0, limit);
+  const unknown = fresh.length;
+  const mine = unknown ? await claim(seed, fresh.map(l => l.id), Math.min(limit > 0 ? limit : PER_SEARCH, PER_SEARCH), signal) : new Set();
+  fresh = fresh.filter(l => mine.has(l.id));
   onLeads(fresh);
   if (check) {
     const q = fresh.filter(l => l.site.status === 'unk'), total = q.length;
@@ -315,8 +331,8 @@ async function search({city, cats, limit, check}, {known, seed = '', progress, s
     progress({stage:'sites', done:0, total});
     await Promise.all(Array.from({length:8}, work));
   }
-  return {found:all.length, added:fresh.length};
+  return {found:all.length, added:fresh.length, taken:unknown > 0 && !fresh.length};
 }
 
-return {CATS, ISSUES, owner, freebie, followup, rank, search, mark, query, refresh:finalize, sample:lang => message({name:lang === 'ua' ? 'Назва бізнесу' : 'Название бизнеса', cat:'beauty', ig:1, site:{status:'none'}}, lang), setMe:m => Object.assign(ME, m)};
+return {CATS, ISSUES, owner, freebie, followup, rank, claim, search, mark, query, refresh:finalize, sample:lang => message({name:lang === 'ua' ? 'Назва бізнесу' : 'Название бизнеса', cat:'beauty', ig:1, site:{status:'none'}}, lang), setMe:m => Object.assign(ME, m)};
 })();
