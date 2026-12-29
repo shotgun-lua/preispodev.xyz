@@ -233,6 +233,35 @@ function freebie(l, lang){
   ];
 }
 
+/* дожим: три напоминания по очереди, дальше ответы на частые отговорки */
+function followup(l, lang){
+  const n = l.name, f = ME.fem, ua = lang === 'ua';
+  return ua ? [
+    ['Напоминание 1', `Добрий день! ${f ? 'Писала' : 'Писав'} вам щодо сайту для «${n}». Чи мали нагоду подивитися?`],
+    ['Напоминание 2', `Добрий день! Щоб не бути голослівним: можу безкоштовно накидати перший екран сайту для «${n}», а ви вирішите, чи воно вам треба. Зробити?`],
+    ['Последнее', `Добрий день! Не хочу набридати, тому пишу востаннє. Якщо сайт для «${n}» стане актуальним, просто напишіть сюди.`],
+    ['Говорят «дорого»', `Розумію. Можемо почати з однієї сторінки: послуги, ціни, контакти й кнопка запису. Це дешевше, а решту додамо потім, якщо захочете. Підійде такий варіант?`],
+    ['Говорят «подумаю»', `Звісно. А що саме хочеться обдумати: ціну, терміни чи чи потрібен сайт взагалі? Відповім коротко, щоб було легше вирішити.`],
+    ['Говорят «есть Instagram»', `Instagram це добре, сайт його не замінює. Він потрібен тим, хто шукає в Google: щоб знайшли вас, побачили ціни й одразу написали. Показати, як це виглядало б?`]
+  ] : [
+    ['Напоминание 1', `Добрый день! ${f ? 'Писала' : 'Писал'} вам насчёт сайта для «${n}». Получилось посмотреть?`],
+    ['Напоминание 2', `Добрый день! Чтобы не быть голословным: могу бесплатно набросать первый экран сайта для «${n}», а вы решите, нужно ли оно вам. Сделать?`],
+    ['Последнее', `Добрый день! Не хочу надоедать, поэтому пишу в последний раз. Если сайт для «${n}» станет актуален, просто напишите сюда.`],
+    ['Говорят «дорого»', `Понимаю. Можем начать с одной страницы: услуги, цены, контакты и кнопка записи. Это дешевле, а остальное добавим потом, если захотите. Подойдёт такой вариант?`],
+    ['Говорят «подумаю»', `Конечно. А что именно хочется обдумать: цену, сроки или нужен ли сайт вообще? Отвечу коротко, чтобы было проще решить.`],
+    ['Говорят «есть Instagram»', `Instagram это хорошо, сайт его не заменяет. Он нужен тем, кто ищет в Google: чтобы нашли вас, увидели цены и сразу написали. Показать, как это выглядело бы?`]
+  ];
+}
+
+/* порядок «среди равных» свой у каждого: иначе все пишут в одни и те же места */
+function spread(seed, id){
+  let h = 2166136261;
+  for (const c of seed + '|' + id) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13;
+  return h >>> 0;
+}
+const rank = seed => (a, b) => Math.floor(b.score / 20) - Math.floor(a.score / 20) || spread(seed, a.id) - spread(seed, b.id);
+
 function finalize(l){
   l.channels = channels(l); l.score = score(l);
   l.prio = l.score >= 70 ? 'high' : l.score >= 40 ? 'mid' : 'low';
@@ -265,10 +294,10 @@ function dedupe(list){
 }
 
 /* known: Set уже найденных id; onLeads вызывается сразу, как только карта ответила */
-async function search({city, cats, limit, check}, {known, progress, signal, onLeads}){
+async function search({city, cats, limit, check}, {known, seed = '', progress, signal, onLeads}){
   const els = await osm(city, cats, progress, signal);
   const all = dedupe(els.filter(e => e.tags && e.tags.name).map(e => fromOsm(e, cats))).map(finalize);
-  let fresh = all.filter(l => !known.has(l.id)).sort((a, b) => b.score - a.score);
+  let fresh = all.filter(l => !known.has(l.id)).sort(rank(seed));
   if (limit > 0) fresh = fresh.slice(0, limit);
   onLeads(fresh);
   if (check) {
@@ -289,5 +318,5 @@ async function search({city, cats, limit, check}, {known, progress, signal, onLe
   return {found:all.length, added:fresh.length};
 }
 
-return {CATS, ISSUES, owner, freebie, search, mark, query, refresh:finalize, sample:lang => message({name:lang === 'ua' ? 'Назва бізнесу' : 'Название бизнеса', cat:'beauty', ig:1, site:{status:'none'}}, lang), setMe:m => Object.assign(ME, m)};
+return {CATS, ISSUES, owner, freebie, followup, rank, search, mark, query, refresh:finalize, sample:lang => message({name:lang === 'ua' ? 'Назва бізнесу' : 'Название бизнеса', cat:'beauty', ig:1, site:{status:'none'}}, lang), setMe:m => Object.assign(ME, m)};
 })();

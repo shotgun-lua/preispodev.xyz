@@ -325,6 +325,9 @@ dialog.find[open]{animation:dlgIn .22s ease-out}
 .f-toggle{display:none}
 .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 12px;flex:none}
 .quick button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 8px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;touch-action:manipulation;transition:transform .15s ease-out,background-color .15s ease-out,border-color .15s ease-out}
+.duebtn{margin:0 12px 10px;justify-content:center;flex:none}
+.duebtn[hidden]{display:none}
+.duebtn[aria-pressed="true"]{background:rgba(166,255,134,.13);border-color:rgba(166,255,134,.45);color:var(--live)}
 .quick button:hover{transform:scale(1.02)}
 .quick button:active{transform:scale(.97)}
 .quick svg{width:17px;height:17px;flex:none}
@@ -428,6 +431,7 @@ dialog.find[open]{animation:dlgIn .22s ease-out}
         </select>
       </div>
       <div class="quick" id="quick" role="group" aria-label="Где есть аккаунт"></div>
+      <button class="btn duebtn" type="button" id="dueBtn" aria-pressed="false" hidden></button>
       <div class="tabs" id="tabs" role="group" aria-label="Раздел">
         <button type="button" data-tab="new">Ещё не писал<b></b></button>
         <button type="button" data-tab="written">Уже написал<b></b></button>
@@ -539,7 +543,7 @@ if (root.classList.contains('locked')) {
   });
 }
 </script>
-<script src="engine.js?v=8"></script>
+<script src="engine.js?v=9"></script>
 <script>
 (() => {
 const ENG = window.LeadEngine;
@@ -593,6 +597,15 @@ const WRITTEN = ['sent','reply','deal','no'];
 if (!F.status.length) F.status = ['new'];
 
 const statusOf = l => S.status[l.id] || 'new';
+if (!S.uid) { S.uid = Math.random().toString(36).slice(2) + Date.now().toString(36); store.save(); }
+S.sentAt = S.sentAt || {}; S.nudge = S.nudge || {}; S.kind = S.kind || {};
+
+/* дожим: через 2 дня, потом ещё через 3 и ещё через 5 */
+const WAIT = [2, 3, 5];
+const nudges = l => (S.nudge[l.id] || {n:0}).n;
+const due = l => statusOf(l) === 'sent' && nudges(l) < WAIT.length &&
+  Date.now() - ((S.nudge[l.id] || {}).at || S.sentAt[l.id] || 0) >= WAIT[nudges(l)] * 864e5;
+let dueOnly = false;
 
 /* ───── фильтрация ───── */
 function match(l, skip){
@@ -616,9 +629,10 @@ function match(l, skip){
 }
 
 function apply(){
-  VIEW = LEADS.filter(l => match(l));
+  if (dueOnly && !LEADS.some(due)) dueOnly = false;
+  VIEW = LEADS.filter(l => dueOnly ? due(l) : match(l));
   const by = {
-    score:(a,b)=> (statusRank(a)-statusRank(b)) || b.score-a.score || a.name.localeCompare(b.name,'uk'),
+    score:(a,b)=> (statusRank(a)-statusRank(b)) || ENG.rank(S.uid)(a,b) || a.name.localeCompare(b.name,'uk'),
     name:(a,b)=> a.name.localeCompare(b.name,'uk'),
     cat:(a,b)=> a.cat.localeCompare(b.cat) || b.score-a.score,
   }[F.sort];
@@ -642,18 +656,23 @@ function checkbox(group, value, label, n, extra=''){
 function renderTabs(){
   document.querySelectorAll('[data-tab]').forEach(b => {
     const set = b.dataset.tab === 'new' ? ['new'] : WRITTEN;
-    b.setAttribute('aria-pressed', String(F.status.every(s => set.includes(s))));
+    b.setAttribute('aria-pressed', String(dueOnly ? b.dataset.tab !== 'new' : F.status.every(s => set.includes(s))));
     b.querySelector('b').textContent = countFor('status', l => set.includes(statusOf(l)));
   });
 }
 $('#tabs').addEventListener('click', e => {
   const b = e.target.closest('[data-tab]'); if (!b) return;
+  dueOnly = false;
   F.status = b.dataset.tab === 'new' ? ['new'] : [...WRITTEN];
   apply(); $('#list').scrollTop = 0;
 });
 
 function renderFilters(){
   renderTabs();
+  const dueN = LEADS.filter(due).length, db = $('#dueBtn');
+  db.hidden = !dueN;
+  db.textContent = dueOnly ? 'Показать всех' : `Пора дожать: ${dueN}`;
+  db.setAttribute('aria-pressed', String(dueOnly));
   $('#f-prio').innerHTML = '<legend>Приоритет</legend>' + Object.entries(PRIO).map(([k,v]) =>
     checkbox('prio', k, v, countFor('prio', l => l.prio === k), `<span class="prio ${k}" aria-hidden="true"></span>`)).join('');
 
@@ -683,6 +702,7 @@ function renderFilters(){
   $('#sort').value = F.sort;
 }
 
+$('#dueBtn').addEventListener('click', () => { dueOnly = !dueOnly; apply(); $('#list').scrollTop = 0; });
 $('#quick').addEventListener('click', e => {
   const b = e.target.closest('[data-ch]'); if (!b) return;
   const c = b.dataset.ch;
@@ -780,7 +800,7 @@ function select(id, fromClick){
 }
 
 let openList = '';
-const LISTS = {own:{btn:'Выйти на владельца', toast:'Текст для владельца в поле'}, freebie:{btn:'Бесплатный пробник', toast:'Текст про пробник в поле'}};
+const LISTS = {push:{fn:'followup', btn:'Дожать клиента', toast:'Текст дожима в поле'}, own:{fn:'owner', btn:'Выйти на владельца', toast:'Текст для владельца в поле'}, freebie:{fn:'freebie', btn:'Бесплатный пробник', toast:'Текст про пробник в поле'}};
 function renderDetail(){
   const box = $('#detail');
   const l = byId(sel);
@@ -838,7 +858,7 @@ function renderDetail(){
       </div>
       ${Object.keys(LISTS).map(k => `<div class="own-list" id="list-${k}" ${openList===k ? '' : 'hidden'}>
         <p class="sub">Выбери текст, он встанет в поле выше. Его можно поправить.</p>
-        ${ENG[k === 'own' ? 'owner' : k](l, lang).map(([label, text], i) => `<button type="button" data-kind="${k}" data-i="${i}" aria-pressed="${text === msgOf(l, lang)}"><b>${label}</b>${esc(text)}</button>`).join('')}
+        ${ENG[LISTS[k].fn](l, lang).map(([label, text], i) => `<button type="button" data-kind="${k}" data-i="${i}" aria-pressed="${text === msgOf(l, lang)}"><b>${label}</b>${esc(text)}</button>`).join('')}
       </div>`).join('')}
     </section>
 
@@ -880,15 +900,15 @@ $('#detail').addEventListener('click', e => {
   }
   if (t.dataset.kind) {
     const lang = S.lang, was = S.msgs[l.id] && S.msgs[l.id][lang];
-    const texts = k => ENG[k === 'own' ? 'owner' : k](l, lang).map(x => x[1]);
+    const texts = k => ENG[LISTS[k].fn](l, lang).map(x => x[1]);
     const ready = Object.keys(LISTS).flatMap(texts);
     const put = v => { (S.msgs[l.id] = S.msgs[l.id] || {})[lang] = v; store.save(); if (sel === l.id) renderDetail(); };
-    put(texts(t.dataset.kind)[+t.dataset.i]); $('#msg').scrollIntoView({block:'center'});
+    S.kind[l.id] = t.dataset.kind; put(texts(t.dataset.kind)[+t.dataset.i]); $('#msg').scrollIntoView({block:'center'});
     /* свой исправленный текст не теряем */
     toast(LISTS[t.dataset.kind].toast, was != null && !ready.includes(was) ? {label:'Вернуть мой', fn:() => put(was)} : null);
     return;
   }
-  if (t.id === 'resetMsg') { delete S.msgs[l.id][S.lang]; store.save(); return renderDetail(); }
+  if (t.id === 'resetMsg') { delete S.kind[l.id]; delete S.msgs[l.id][S.lang]; store.save(); return renderDetail(); }
   if (t.dataset.copytext) { copy(t.dataset.copytext).then(() => toast('Номер скопирован')); return; }
   if (t.dataset.mark) {
     ENG.mark(l, t.dataset.mark); persist();
@@ -903,7 +923,8 @@ $('#detail').addEventListener('click', e => {
 });
 
 function setStatus(l, s){
-  if (s === 'new') delete S.status[l.id]; else S.status[l.id] = s;
+  if (s === 'new') { delete S.status[l.id]; delete S.sentAt[l.id]; delete S.nudge[l.id]; }
+  else { S.status[l.id] = s; if (s === 'sent') S.sentAt[l.id] = S.sentAt[l.id] || Date.now(); }
   store.save();
   const list = $('#list'), y = list.scrollTop, n = shown, dy = $('#detail').scrollTop;
   const open = $('#detail').classList.contains('open');
@@ -938,6 +959,11 @@ async function copyMsg(l, open){
   const ok = await copy(text);
   if (open && url) window.open(url, '_blank', 'noopener');
   if (!ok) return toast('Не получилось скопировать');
+  if (statusOf(l) === 'sent' && S.kind[l.id] === 'push' && due(l)) {
+    S.nudge[l.id] = {n:nudges(l) + 1, at:Date.now()}; delete S.kind[l.id];
+    setStatus(l, 'sent');
+    return toast(nudges(l) < WAIT.length ? `Дожим ${nudges(l)} из 3 отмечен, следующий через ${WAIT[nudges(l)]} ${plural(WAIT[nudges(l)],'день','дня','дней')}` : 'Это было последнее напоминание');
+  }
   if (statusOf(l) !== 'new') return toast(open ? 'Текст скопирован — вставь в чат' : 'Текст скопирован');
   setStatus(l, 'sent');
   if (open) $('#detail').classList.remove('open');
@@ -1130,7 +1156,7 @@ async function runSearch(req){
   paint();
   try {
     const res = await ENG.search(req, {
-      known:new Set(LEADS.map(l => l.id)), signal:stopper.signal,
+      known:new Set(LEADS.map(l => l.id)), seed:S.uid, signal:stopper.signal,
       progress:p => { job = {running:true, ...p}; paint(); },
       onLeads:fresh => {
         shownLeads = fresh.length;
