@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Арсен Васюта — веб-разработчик</title>
+<title>Synthropic: сайты для малого бизнеса</title>
 <meta name="description" content="Сайты под ключ: лендинги, визитки, интернет-магазины и редизайн. Дизайн, вёрстка и запуск.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Арсен Васюта — веб-разработчик">
+<meta property="og:title" content="Synthropic: сайты для малого бизнеса">
 <meta property="og:description" content="Сайты под ключ для малого бизнеса: лендинги, визитки, интернет-магазины и редизайн.">
-<meta property="og:image" content="https://preispodev.xyz/og.jpg">
+<meta property="og:image" content="https://preispodev.xyz/og.jpg?v=3">
 <meta property="og:url" content="https://preispodev.xyz/">
 <link rel="canonical" href="https://preispodev.xyz/">
-<link rel="icon" type="image/svg+xml" href="img/mark.svg?v=2">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#03140a">
+<meta name="theme-color" content="#070b16">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Onest:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#03140a; --bg-2:#052010; --ink:#f4fff6; --muted:#b9d0be; --muted-2:#8eab95;
-  --line:rgba(205,255,215,.13); --line-strong:rgba(205,255,215,.24);
-  --accent:#ff6a2b; --accent-2:#ef4d12; --accent-ink:#1c0700;
-  --glass:rgba(3,26,11,.6); --glass-2:rgba(3,26,11,.72);
+  --bg:#070b16; --bg-2:#0c1326; --ink:#eef2fb; --muted:#b3bfd9; --muted-2:#8896b6;
+  --line:rgba(190,210,255,.13); --line-strong:rgba(190,210,255,.24);
+  --accent:#2f62e0; --accent-text:#8fb4ff; --accent-2:#1e49c4; --accent-ink:#ffffff;
+  --glass:rgba(7,11,22,.6); --glass-2:rgba(7,11,22,.72);
   --radius:18px; --radius-lg:26px; --maxw:1180px;
   --shadow:0 30px 80px -30px rgba(0,0,0,.75);
   --font:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
@@ -33,9 +33,9 @@ html{scroll-behavior:smooth}
 body{font-family:var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 /* loading screen: the mark in pulsing dots that fill up from the bottom as the page loads */
-.loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 45%, #06260f 0%, #020c05 70%);transition:opacity .9s cubic-bezier(.4,0,.2,1),visibility 0s .9s}
+.loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 45%, #0b1121 0%, #03060b 70%);transition:opacity .9s cubic-bezier(.4,0,.2,1),visibility 0s .9s}
 .loader canvas{width:min(46vw,300px);height:min(56vw,366px)}
-.loader-pct{position:absolute;left:0;right:0;bottom:12vh;text-align:center;font:600 12px/1 var(--font);letter-spacing:.3em;color:#8eab95;font-variant-numeric:tabular-nums}
+.loader-pct{position:absolute;left:0;right:0;bottom:12vh;text-align:center;font:600 12px/1 var(--font);letter-spacing:.3em;color:#8896b6;font-variant-numeric:tabular-nums}
 .loader.out{opacity:0;visibility:hidden}
 html.loading{overflow:hidden}
 html.loading [data-reveal]{opacity:0 !important;transform:translate3d(0,18px,0) !important;transition:none !important}
@@ -52,31 +52,31 @@ html.lenis,html.lenis body{height:auto}
 .liquid-canvas{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;display:block;z-index:0;pointer-events:none}
 .page{position:relative;z-index:1}
 .section{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:clamp(80px,12vw,160px) 24px}
-.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#ff9a66;margin-bottom:18px;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 14px rgba(0,12,4,.9)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8fb4ff;margin-bottom:18px;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 14px rgba(3,5,9,.9)}
 .section-head{max-width:680px;margin:0 auto clamp(48px,6vw,80px);text-align:center}
-.section-head h2,.showcase-copy h2,.cta-card h2{font-size:clamp(30px,4.4vw,50px);font-weight:800;line-height:1.05;letter-spacing:-.02em;text-shadow:0 2px 3px rgba(0,0,0,.5),0 0 40px rgba(0,12,4,.85)}
-.section-head p{margin-top:18px;color:#dcebdf;font-size:18px;line-height:1.65;text-shadow:0 1px 2px rgba(0,0,0,.7),0 0 22px rgba(0,12,4,.9)}
+.section-head h2,.showcase-copy h2,.cta-card h2{font-size:clamp(30px,4.4vw,50px);font-weight:800;line-height:1.05;letter-spacing:-.02em;text-shadow:0 2px 3px rgba(0,0,0,.5),0 0 40px rgba(3,5,9,.85)}
+.section-head p{margin-top:18px;color:#d6dff2;font-size:18px;line-height:1.65;text-shadow:0 1px 2px rgba(0,0,0,.7),0 0 22px rgba(3,5,9,.9)}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;padding:13px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .25s ease,background .2s ease,border-color .2s ease;white-space:nowrap;font-family:inherit}
 .btn svg{width:17px;height:17px}
-.btn-primary{color:var(--accent-ink);background:linear-gradient(180deg,var(--accent),var(--accent-2));box-shadow:0 10px 30px -8px rgba(255,106,43,.55),inset 0 1px 0 rgba(255,255,255,.4)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px -8px rgba(255,106,43,.7)}
+.btn-primary{color:var(--accent-ink);background:linear-gradient(180deg,var(--accent),var(--accent-2));box-shadow:0 10px 30px -8px rgba(79,131,245,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px -8px rgba(79,131,245,.7)}
 .btn-outline{color:var(--ink);background:rgba(255,255,255,.04);border-color:var(--line-strong);backdrop-filter:blur(10px)}
 .btn-outline:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
 .btn-ghost{color:var(--ink);background:rgba(255,255,255,.05);border-color:var(--line-strong);padding:9px 18px}
 .btn-ghost:hover{background:rgba(255,255,255,.1)}
 .ico{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ico.arrow{stroke-width:2}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px;border-radius:10px}
 ::selection{background:var(--accent);color:var(--accent-ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ===== HERO ===== */
-.hero{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(70% 60% at 30% 48%, rgba(2,14,6,.6) 0%, rgba(2,14,6,.2) 55%, transparent 78%)}
+.hero{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(70% 60% at 30% 48%, rgba(4,6,12,.6) 0%, rgba(4,6,12,.2) 55%, transparent 78%)}
 .nav{position:relative;z-index:3;width:100%;max-width:var(--maxw);margin:0 auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:.16em}
-.brand-mark{display:block;width:15px;height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
-.nav-links{display:flex;gap:30px;font-size:14.5px;color:#dcebdf;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 14px rgba(0,12,4,.9)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:'Onest',var(--font);font-weight:600;font-size:23px;letter-spacing:-.03em}
+.brand-mark{display:block;width:21px;height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.nav-links{display:flex;gap:30px;font-size:14.5px;color:#d6dff2;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 14px rgba(3,5,9,.9)}
 .nav-links a{transition:color .2s}
 .nav-links a:hover{color:var(--ink)}
 .nav-right{display:flex;align-items:center;gap:10px}
@@ -92,12 +92,12 @@ html.lenis,html.lenis body{height:auto}
 .mark-stage:active{cursor:grabbing}
 .mark-fallback{position:absolute;inset:16%;width:68%;height:68%;object-fit:contain;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55));pointer-events:none}
 html.gl .mark-fallback{visibility:hidden}
-.mark-hint{margin-top:4px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#dcebdf;opacity:.8;transition:opacity .6s;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 14px rgba(0,12,4,.9)}
+.mark-hint{margin-top:4px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#d6dff2;opacity:.8;transition:opacity .6s;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 14px rgba(3,5,9,.9)}
 .mark-hint.gone{opacity:0}
 .no-gl .mark-hint{display:none}
 .hero-title{font-size:clamp(34px,3.9vw,54px);font-weight:800;line-height:1.04;letter-spacing:-.03em;max-width:15ch;text-shadow:0 2px 50px rgba(0,0,0,.55)}
-.hero-title em{font-style:normal;background:linear-gradient(180deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-sub{margin-top:24px;max-width:560px;font-size:clamp(16px,2vw,19px);line-height:1.6;color:#e2f0e5;text-shadow:0 1px 2px rgba(0,0,0,.7),0 0 22px rgba(0,12,4,.9)}
+.hero-title em{font-style:normal;background:linear-gradient(180deg,#a9c6ff,#5b8def);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{margin-top:24px;max-width:560px;font-size:clamp(16px,2vw,19px);line-height:1.6;color:#dde5f6;text-shadow:0 1px 2px rgba(0,0,0,.7),0 0 22px rgba(3,5,9,.9)}
 .hero-actions{margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .logos{text-align:center;padding:0 24px clamp(36px,6vw,64px)}
 .logos-label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
@@ -105,7 +105,7 @@ html.gl .mark-fallback{visibility:hidden}
 .marquee-track{display:flex;width:max-content;animation:marquee 38s linear infinite}
 .logos-row:hover .marquee-track{animation-play-state:paused}
 .marquee-set{display:flex;align-items:center;flex:none}
-.marquee-set .sep{margin:0 clamp(18px,3vw,34px);color:#a6ff86;font-size:15px;line-height:1;text-shadow:0 0 12px rgba(166,255,134,.6)}
+.marquee-set .sep{margin:0 clamp(18px,3vw,34px);color:#8fb4ff;font-size:15px;line-height:1;text-shadow:0 0 12px rgba(143,180,255,.6)}
 @keyframes marquee{to{transform:translate3d(-50%,0,0)}}
 .logo{font-size:17px;font-weight:700;color:var(--muted-2);opacity:.85;white-space:nowrap;transition:color .2s,opacity .2s}
 .logo:hover{color:var(--ink);opacity:1}
@@ -114,29 +114,29 @@ html.gl .mark-fallback{visibility:hidden}
 .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .process-grid{grid-template-columns:repeat(4,1fr)}
 .card{position:relative;overflow:hidden;padding:30px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .3s ease,border-color .3s ease,background .3s ease}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 120% at 0% 0%, rgba(255,106,43,.08), transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 120% at 0% 0%, rgba(79,131,245,.08), transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
 .card:hover{transform:translateY(-4px);border-color:var(--line-strong);background:var(--glass-2)}
 .card:hover::before{opacity:1}
 /* the card's own hover transition would cut the reveal short, so it only takes over once the reveal is done */
 .card[data-reveal]:not(.done){transition:opacity 1s cubic-bezier(.3,.1,.25,1) calc(var(--rd,0ms)*.7),transform 1.2s cubic-bezier(.16,.7,.2,1) calc(var(--rd,0ms)*.7)}
 .card[data-reveal]:not(.in){transform:translate3d(0,18px,0)}
-.card-icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:var(--accent);background:rgba(255,106,43,.1);border:1px solid rgba(255,106,43,.18);margin-bottom:22px}
+.card-icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:var(--accent-text);background:rgba(79,131,245,.1);border:1px solid rgba(79,131,245,.18);margin-bottom:22px}
 .card-icon svg{width:22px;height:22px}
 .card-icon.num{font-weight:800;font-size:16px;letter-spacing:-.01em}
 .card h3{font-size:19px;font-weight:700;line-height:1.3}
 .card p{margin-top:10px;font-size:15px;line-height:1.6;color:var(--muted)}
 .card .meta{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--muted)}
-.card .meta b{font-size:18px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.card .meta b{font-size:18px;font-weight:800;color:var(--accent-text);font-variant-numeric:tabular-nums}
 
 /* ===== SHOWCASE (work) + STATS ===== */
 .showcase-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(36px,6vw,72px);align-items:center}
-.showcase-copy p{margin-top:18px;color:#dcebdf;font-size:17px;line-height:1.65;max-width:52ch;text-shadow:0 1px 2px rgba(0,0,0,.7),0 0 22px rgba(0,12,4,.9)}
+.showcase-copy p{margin-top:18px;color:#d6dff2;font-size:17px;line-height:1.65;max-width:52ch;text-shadow:0 1px 2px rgba(0,0,0,.7),0 0 22px rgba(3,5,9,.9)}
 .showcase-copy .btn{margin-top:30px}
 .dashboard{position:relative;padding:24px;border-radius:var(--radius-lg);background:var(--glass-2);border:1px solid var(--line-strong);box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.dashboard::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg, rgba(255,106,43,.35), transparent 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.dashboard::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg, rgba(79,131,245,.35), transparent 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-weight:700;font-size:15px}
-.dash-live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#a6ff86}
-.dash-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#a6ff86;box-shadow:0 0 0 4px rgba(166,255,134,.16)}
+.dash-live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#8fb4ff}
+.dash-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#8fb4ff;box-shadow:0 0 0 4px rgba(143,180,255,.16)}
 .dash-shot{position:relative;display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.25);border:1px solid var(--line)}
 .dash-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease,transform .6s cubic-bezier(.22,.7,.2,1)}
 .dash-shot img.out{opacity:0;transform:scale(1.03)}
@@ -151,11 +151,11 @@ html.gl .mark-fallback{visibility:hidden}
 .dash-fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--accent-2),var(--accent));transition:width .6s cubic-bezier(.22,.7,.2,1)}
 .dash-row[aria-selected=true] .dash-fill{width:100%}
 .dash-desc{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--muted);min-height:4.8em}
-.dash-link{display:inline-flex;align-items:center;gap:7px;margin-top:10px;font-size:14px;font-weight:600;color:var(--accent)}
+.dash-link{display:inline-flex;align-items:center;gap:7px;margin-top:10px;font-size:14px;font-weight:600;color:var(--accent-text)}
 .dash-link svg{width:15px;height:15px}
 .stats{margin-top:clamp(56px,8vw,96px);display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .stat{text-align:center;padding:30px 18px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.stat-value{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.02em;background:linear-gradient(180deg,#fff,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.stat-value{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.02em;background:linear-gradient(180deg,#fff,var(--accent-text));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
 .stat-label{margin-top:8px;font-size:14px;color:var(--muted)}
 
 /* ===== ABOUT + FAQ ===== */
@@ -165,14 +165,14 @@ html.gl .mark-fallback{visibility:hidden}
 .faq-card .eyebrow{display:block;margin:18px 0 6px}
 .faq-row + .faq-row{border-top:1px solid var(--line)}
 .faq-b{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:none;border:0;cursor:pointer;text-align:left}
-.faq-b .plus{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--accent);background:rgba(255,106,43,.1);border:1px solid rgba(255,106,43,.18);transition:transform .3s ease}
+.faq-b .plus{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--accent-text);background:rgba(79,131,245,.1);border:1px solid rgba(79,131,245,.18);transition:transform .3s ease}
 .faq-b .plus svg{width:14px;height:14px}
 .faq-b[aria-expanded=true] .plus{transform:rotate(45deg)}
 .faq-p{height:0;overflow:hidden;transition:height .35s cubic-bezier(.22,.7,.2,1)}
 .faq-p p{padding:0 44px 18px 0;font-size:15px;line-height:1.65;color:var(--muted)}
 
 /* ===== CTA + FOOTER ===== */
-.cta-card{max-width:760px;margin:0 auto;text-align:center;padding:clamp(48px,7vw,80px) clamp(28px,5vw,64px);border-radius:var(--radius-lg);background:radial-gradient(120% 140% at 50% 0%, rgba(255,106,43,.12), transparent 55%), var(--glass-2);border:1px solid var(--line-strong);box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.cta-card{max-width:760px;margin:0 auto;text-align:center;padding:clamp(48px,7vw,80px) clamp(28px,5vw,64px);border-radius:var(--radius-lg);background:radial-gradient(120% 140% at 50% 0%, rgba(79,131,245,.12), transparent 55%), var(--glass-2);border:1px solid var(--line-strong);box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .cta-card > p{margin:18px auto 34px;max-width:520px;color:var(--muted);font-size:17px;line-height:1.65}
 .cta-card .hero-actions{margin-top:0}
 .cta-mail{margin-top:28px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
@@ -184,21 +184,21 @@ html.gl .mark-fallback{visibility:hidden}
 .footer-cols h4{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 .footer-cols ul{list-style:none;display:grid;gap:10px;font-size:14px;color:var(--muted)}
 .footer-cols a:hover{color:var(--ink)}
-.copyright{margin-top:28px;text-align:center;font-size:13px;color:#dcebdf;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 14px rgba(0,12,4,.9)}
+.copyright{margin-top:28px;text-align:center;font-size:13px;color:#d6dff2;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 14px rgba(3,5,9,.9)}
 
 /* liquid glass: when the WebGL backdrop runs, the canvas itself bends the liquid behind these
    elements, so the DOM layer only keeps a hairline rim and stays sharp (no CSS blur). */
 html.gl :is(.card,.dashboard,.faq-card,.cta-card,.stat,.footer,.btn-outline,.btn-ghost,.langs){
   background:rgba(255,255,255,.018);backdrop-filter:none;-webkit-backdrop-filter:none;
-  border-color:rgba(225,255,230,.2);
+  border-color:rgba(215,228,255,.2);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.25),0 28px 60px -30px rgba(0,0,0,.65)}
-html.gl.fling :is(.card,.dashboard,.faq-card,.cta-card,.stat,.footer){background:rgba(3,26,11,.62)}
+html.gl.fling :is(.card,.dashboard,.faq-card,.cta-card,.stat,.footer){background:rgba(7,11,22,.62)}
 html.gl .card:hover{background:rgba(255,255,255,.04)}
-html.gl .cta-card{background:radial-gradient(120% 140% at 50% 0%, rgba(255,106,43,.08), transparent 55%)}
+html.gl .cta-card{background:radial-gradient(120% 140% at 50% 0%, rgba(79,131,245,.08), transparent 55%)}
 html.gl .btn-outline:hover,html.gl .btn-ghost:hover{background:rgba(255,255,255,.08)}
-/* no WebGL: a still green ground with CSS glass */
+/* no WebGL: a still blue ground with CSS glass */
 .no-gl .liquid-canvas{display:none}
-.no-gl body{background:repeating-linear-gradient(90deg,rgba(0,0,0,.55) 0 1px,rgba(255,255,255,.035) 2px 6px,rgba(0,0,0,.18) 11px 14px,rgba(0,0,0,.55) 15px),repeating-linear-gradient(0deg,rgba(0,0,0,.4) 0 1px,transparent 2px 58px),radial-gradient(40% 35% at 62% 38%, #1f8f36 0%, transparent 70%),radial-gradient(45% 40% at 20% 75%, #0d4a1c 0%, transparent 70%),#031109;background-attachment:fixed}
+.no-gl body{background:repeating-linear-gradient(90deg,rgba(0,0,0,.55) 0 1px,rgba(255,255,255,.035) 2px 6px,rgba(0,0,0,.18) 11px 14px,rgba(0,0,0,.55) 15px),repeating-linear-gradient(0deg,rgba(0,0,0,.4) 0 1px,transparent 2px 58px),radial-gradient(40% 35% at 62% 38%, #2c4682 0%, transparent 70%),radial-gradient(45% 40% at 20% 75%, #152242 0%, transparent 70%),#05080f;background-attachment:fixed}
 body{background:var(--bg)}
 
 /* ===== responsive ===== */
@@ -231,7 +231,7 @@ body{background:var(--bg)}
   .footer{flex-direction:column}
   .nav-right .btn-ghost{display:none}
   .faq-card{padding:6px 18px}
-  .logos{margin:0 16px 22px;padding:16px 14px;border-radius:var(--radius);background:rgba(2,18,8,.72);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .logos{margin:0 16px 22px;padding:16px 14px;border-radius:var(--radius);background:rgba(5,8,15,.72);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
   .logo{font-size:15px;color:var(--muted)}
 }
 @media (max-width:380px){
@@ -248,9 +248,9 @@ body{background:var(--bg)}
   .dash-fill,.dash-shot img,.faq-p,.card{transition:none}
   .card[data-reveal]:not(.done){transition:none}
 }
-@media (max-width:980px){.nav-links{gap:18px;white-space:nowrap}.nav .brand{letter-spacing:.08em}}
-@media (min-width:721px) and (max-width:860px){.nav-links{gap:14px;font-size:13.5px}.nav .brand{font-size:16px}.nav-right .btn-ghost{display:none}}
-@media (max-width:560px){.nav{gap:8px}.nav .brand{font-size:15px;letter-spacing:.05em;gap:7px}.nav-links{margin-right:2px}.nav .langs button{padding:8px 7px}}
+@media (max-width:980px){.nav-links{gap:18px;white-space:nowrap}.nav .brand{letter-spacing:-.03em}}
+@media (min-width:721px) and (max-width:860px){.nav-links{gap:14px;font-size:13.5px}.nav .brand{font-size:20px}.nav-right .btn-ghost{display:none}}
+@media (max-width:560px){.nav{gap:8px}.nav .brand{font-size:19px;gap:7px}.nav-links{margin-right:2px}.nav .langs button{padding:8px 7px}}
 </style>
 </head>
 <body>
@@ -260,11 +260,15 @@ body{background:var(--bg)}
 (() => {
   const root = document.documentElement; root.classList.add('loading');
   const cv = document.getElementById('loaderDots'), ctx = cv.getContext('2d'), pct = document.getElementById('loaderPct');
-  const POLY = [[[259,88],[169,179],[145,220],[204,223],[241,232],[270,88]],[[283,88],[256,223],[321,170],[394,189],[292,88]],[[140,232],[137,303],[147,349],[172,436],[220,549],[255,640],[277,679],[257,408],[240,245],[202,236]],[[253,242],[270,407],[288,650],[343,381],[353,192],[324,184]],[[366,196],[356,382],[294,684],[308,677],[380,532],[409,437],[422,320],[426,223],[400,205]]];
-  const inside = (x, y, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
-  const dots = [], STEP = 12;
-  for (let y = 73; y < 705; y += STEP * 0.866) for (let x = 26 + ((Math.round((y - 73) / (STEP * 0.866)) % 2) ? STEP / 2 : 0); x < 539; x += STEP)
-    if (POLY.some(p => inside(x, y, p))) dots.push([x, y, Math.hypot(x - 282, y - 389)]);
+  /* the S of four threads, in a 100-unit box, laid over the 513x632 field below */
+  const PATH = [];
+  [[-11.1, -8, -38], [-3.7, -18, -28], [3.7, -28, -18], [11.1, -38, -8]].forEach(([o, e1, e2]) => {
+    const add = (cy, r, a0, a1) => { for (let i = 0; i <= 60; i++) { const a = (a0 + (a1 - a0) * i / 60) * Math.PI / 180; PATH.push([282 + r * Math.cos(a) * 6.1, 389 + (cy + r * Math.sin(a)) * 6.1]); } };
+    add(-18, 18 + o, e1, -270); add(18, 18 - o, -90, 180 + e2);
+  });
+  const dots = [], STEP = 8.4;
+  for (let y = 73, row = 0; y < 705; y += STEP * 0.866, row++) for (let x = 26 + (row % 2 ? STEP / 2 : 0); x < 539; x += STEP)
+    if (PATH.some(p => Math.abs(p[0] - x) < 12.5 && Math.hypot(p[0] - x, p[1] - y) < 12.5)) dots.push([x, y, Math.hypot(x - 282, y - 389)]);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let shown = 0, W = 0, H = 0, dpr = 1, burst = -1;
   const L = window.__loader = { target: 0, done: false, set(p) { this.target = Math.max(this.target, p); } };
@@ -285,7 +289,7 @@ body{background:var(--bg)}
       const wave = lit === 1 && Math.abs(y - fill) < 22 ? 1.35 : 1;
       let r = STEP * k * (0.16 + 0.2 * s) * wave * (1 + b * 1.4);
       ctx.globalAlpha = (lit === 1 ? 0.45 + 0.55 * s : lit) * (1 - b);
-      ctx.fillStyle = lit === 1 ? (s > 0.8 ? '#ffb27a' : '#ff6a2b') : '#a6ff86';
+      ctx.fillStyle = lit === 1 ? (s > 0.8 ? '#c9dbff' : '#4f83f5') : '#8fb4ff';
       ctx.beginPath(); ctx.arc(ox + (x + (x - 282) * b * 0.25) * k, oy + (y + (y - 389) * b * 0.25) * k, r, 0, 6.2832); ctx.fill();
     }
     if (!L.gone) requestAnimationFrame(draw);
@@ -310,7 +314,7 @@ body{background:var(--bg)}
   <!-- SECTION 1 · HERO -->
   <header class="hero">
     <nav class="nav" data-ta="nav.aria">
-      <a class="brand" href="#top"><img class="brand-mark" src="img/mark.svg?v=2" alt="" width="15" height="29">PREISPODEV</a>
+      <a class="brand" href="#top"><img class="brand-mark" src="img/mark-small.svg?v=3" alt="" width="21" height="32">synthropic</a>
       <div class="nav-links">
         <a href="#works" data-u="nav.works"></a>
         <a href="#services" data-u="nav.services"></a>
@@ -333,7 +337,7 @@ body{background:var(--bg)}
         </div>
       </div>
       <div class="mark-wrap">
-        <div class="mark-stage" id="markStage" aria-hidden="true"><img class="mark-fallback" src="img/mark.svg?v=2" alt=""></div>
+        <div class="mark-stage" id="markStage" aria-hidden="true"><img class="mark-fallback" src="img/mark.svg?v=3" alt=""></div>
         <p class="mark-hint" id="markHint" data-u="hero.spin" aria-hidden="true"></p>
       </div>
     </div>
@@ -423,7 +427,7 @@ body{background:var(--bg)}
 
     <footer class="footer">
       <div class="footer-brand">
-        <a class="brand" href="#top"><img class="brand-mark" src="img/mark.svg?v=2" alt="" width="15" height="29">PREISPODEV</a>
+        <a class="brand" href="#top"><img class="brand-mark" src="img/mark-small.svg?v=3" alt="" width="21" height="32">synthropic</a>
         <p data-u="ftr.tag"></p>
       </div>
       <div class="footer-cols">
@@ -452,7 +456,7 @@ const LINKS = {
 /* Тексты сайта на трёх языках. Ключи t-* совпадают с data-t в разметке. */
 const I18N = {
   ru: {
-    name: "Арсен Васюта", title: "Арсен Васюта — веб-разработчик",
+    name: "Арсен Васюта", title: "Synthropic: сайты для малого бизнеса",
     desc: "Сайты под ключ: лендинги, визитки, интернет-магазины и редизайн. Дизайн, вёрстка и запуск.",
     t: {
       "nav.aria": "Навигация", "nav.works": "Работы", "nav.services": "Услуги и цены", "nav.faq": "Вопросы", "nav.contact": "Написать мне",
@@ -491,7 +495,7 @@ const I18N = {
           ["Поможете с хостингом и доменом?", "Да. Подскажу, где разместить сайт, подключу домен и всё настрою, вам останется только открыть ссылку."]]
   },
   uk: {
-    name: "Арсен Васюта", title: "Арсен Васюта — веб-розробник",
+    name: "Арсен Васюта", title: "Synthropic: сайти для малого бізнесу",
     desc: "Сайти під ключ: лендинги, візитки, інтернет-магазини й редизайн. Дизайн, верстка й запуск.",
     t: {
       "nav.aria": "Навігація", "nav.works": "Роботи", "nav.services": "Послуги й ціни", "nav.faq": "Питання", "nav.contact": "Написати мені",
@@ -530,7 +534,7 @@ const I18N = {
           ["Допоможете з хостингом і доменом?", "Так. Підкажу, де розмістити сайт, підключу домен і все налаштую — вам залишиться тільки відкрити посилання."]]
   },
   en: {
-    name: "Arsen Vasiuta", title: "Arsen Vasiuta — web developer",
+    name: "Arsen Vasiuta", title: "Synthropic: websites for small business",
     desc: "Turnkey websites: landing pages, business-card sites, online stores and redesigns. Design, code and launch.",
     t: {
       "nav.aria": "Navigation", "nav.works": "Work", "nav.services": "Services & prices", "nav.faq": "FAQ", "nav.contact": "Contact me",
@@ -841,15 +845,15 @@ function start() {
     return s;
   }
   float band(float v, float at, float w){ float d = (v - at) / w; return exp(-d * d); }
-  /* what lies behind the fluted glass: a dark green room, two slow ambient glows and the light that follows the cursor */
+  /* what lies behind the fluted glass: a dark blue room, two slow ambient glows and the light that follows the cursor */
   vec3 lightAt(vec2 q, float m){
-    vec3 col = vec3(0.006, 0.032, 0.014);
+    vec3 col = vec3(0.012, 0.018, 0.042);
     vec2 a1 = uRes * vec2(0.2 + 0.08 * sin(uTime * 0.11), 0.72 + 0.08 * cos(uTime * 0.09) + uScroll);
     vec2 a2 = uRes * vec2(0.82 + 0.07 * cos(uTime * 0.07), 0.26 + 0.1 * sin(uTime * 0.1) + uScroll);
-    col += vec3(0.02, 0.17, 0.055) * exp(-dot(q - a1, q - a1) / (m * m * 0.2));
-    col += vec3(0.016, 0.13, 0.045) * exp(-dot(q - a2, q - a2) / (m * m * 0.16));
+    col += vec3(0.018, 0.05, 0.17) * exp(-dot(q - a1, q - a1) / (m * m * 0.2));
+    col += vec3(0.014, 0.036, 0.13) * exp(-dot(q - a2, q - a2) / (m * m * 0.16));
     vec2 d = q - uLight.xy; float r2 = dot(d, d);
-    col += uLight.z * (vec3(0.05, 0.46, 0.14) * exp(-r2 / (m * m * 0.032)) + vec3(0.3, 0.95, 0.32) * exp(-r2 / (m * m * 0.0045)));
+    col += uLight.z * (vec3(0.05, 0.15, 0.52) * exp(-r2 / (m * m * 0.032)) + vec3(0.26, 0.46, 0.95) * exp(-r2 / (m * m * 0.0045)));
     return col;
   }
   void main(){
@@ -868,8 +872,8 @@ function start() {
     vec2 dl = uLight.xy - px;
     vec3 tl = normalize(vec3(dl, 240.0 * uPx));
     float near = exp(-dot(dl, dl) / (m * m * 0.022));
-    c += vec3(0.45, 1.0, 0.5) * pow(max(dot(n, tl), 0.0), 16.0) * near * uLight.z * 0.42;
-    c += vec3(0.04, 0.12, 0.06) * pow(max(dot(n, normalize(vec3(-0.45, 0.25, 1.0))), 0.0), 22.0) * 0.7;
+    c += vec3(0.45, 0.65, 1.0) * pow(max(dot(n, tl), 0.0), 16.0) * near * uLight.z * 0.42;
+    c += vec3(0.04, 0.06, 0.13) * pow(max(dot(n, normalize(vec3(-0.45, 0.25, 1.0))), 0.0), 22.0) * 0.7;
     /* dark grooves between ribs and thin seams between cells */
     c *= mix(0.22, 1.0, smoothstep(1.0, 0.78, abs(u)));
     c *= mix(0.45, 1.0, smoothstep(1.0, 0.9, abs(v)));
@@ -923,11 +927,11 @@ function start() {
       c.b = texture2D(uTex, base + off * 1.2).b;
       /* the rim stays clear and bright, the body is tinted so text on it reads */
       c *= mix(tint, 1.15, rimZone);
-      c += vec3(0.85, 1.0, 0.9) * min(light, 1.0) * 0.6;
+      c += vec3(0.85, 0.92, 1.0) * min(light, 1.0) * 0.6;
     } else {
       c = texture2D(uTex, base).rgb;
     }
-    /* green gel bubbles around the mark: a ball lens that flips the satin behind it */
+    /* blue gel bubbles around the mark: a ball lens that flips the satin behind it */
     for (int i = 0; i < 8; i++) {
       if (i >= uBubN) break;
       vec4 B = uBub[i];
@@ -940,12 +944,12 @@ function start() {
       vec2 ro = -q * rr * (1.1 - 0.45 * nn.z);
       vec2 o2 = vec2(ro.x, -ro.y) * uDpr / uRes;
       vec3 bg = vec3(texture2D(uTex, base + o2 * 0.9).r, texture2D(uTex, base + o2).g, texture2D(uTex, base + o2 * 1.12).b);
-      vec3 gel = bg * vec3(0.5, 1.0, 0.55) * 0.8 + vec3(0.02, 0.2, 0.05) * (0.5 + 0.5 * nn.z);
+      vec3 gel = bg * vec3(0.5, 0.65, 1.0) * 0.8 + vec3(0.02, 0.06, 0.2) * (0.5 + 0.5 * nn.z);
       float fr = pow(1.0 - nn.z, 2.6);
-      gel = mix(gel, vec3(0.5, 1.0, 0.4), fr * 0.6);
-      gel += vec3(0.35, 1.0, 0.3) * pow(max(dot(nn, normalize(vec3(0.45, 0.55, 0.45))), 0.0), 5.0) * 0.4;   /* light gathered at the far side */
+      gel = mix(gel, vec3(0.45, 0.65, 1.0), fr * 0.6);
+      gel += vec3(0.3, 0.5, 1.0) * pow(max(dot(nn, normalize(vec3(0.45, 0.55, 0.45))), 0.0), 5.0) * 0.4;   /* light gathered at the far side */
       gel += vec3(1.0) * pow(max(dot(nn, normalize(vec3(-0.42, -0.55, 0.72))), 0.0), 80.0) * 1.4;           /* key highlight, top left */
-      gel += vec3(0.9, 1.0, 0.85) * pow(max(dot(nn, normalize(vec3(0.5, 0.62, 0.6))), 0.0), 140.0) * 0.5;   /* small kicker, bottom right */
+      gel += vec3(0.88, 0.93, 1.0) * pow(max(dot(nn, normalize(vec3(0.5, 0.62, 0.6))), 0.0), 140.0) * 0.5;   /* small kicker, bottom right */
       c = mix(c, gel, cov);
     }
     c += (fract(sin(dot(frag, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;
@@ -970,103 +974,69 @@ function start() {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
-  /* ---------- the mark: a crystal built from closed shards, so every break shows a finished inside ---------- */
-  const crystal = (() => {
-    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-    const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], norm = a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
-    const mid = v => v.reduce(add).map(x => x / v.length);
-    const data = [];
-    /* a tetrahedron around its own centre; kind 0 is the polished skin, 1 the broken inside, 2 the core */
-    function solid(verts, kinds) {
-      const c = mid(verts), first = data.length / 10;
-      [[0, 1, 2], [0, 3, 1], [1, 3, 2], [2, 3, 0]].forEach((f, i) => {
-        let [x, y, z] = f.map(k => sub(verts[k], c));
-        let n = norm(cross(sub(y, x), sub(z, x)));
-        if (dot(n, mid([x, y, z])) < 0) { [y, z] = [z, y]; n = n.map(v => -v); }
-        [x, y, z].forEach((v, k) => data.push(...v, ...n, k === 0, k === 1, k === 2, kinds[i]));
-      });
-      return { c, first };
-    }
-    const rings = [[1.75, .1], [1.0, .62], [.72, .76], [.1, .77], [-.7, .58], [-1.35, .3], [-1.8, .04]], N = 7;
-    const P = rings.map(([y, r], k) => Array.from({ length: N }, (_, i) => {
-      const a = i / N * Math.PI * 2 + (k % 2) * .16, j = k && k < 6 ? .92 + rnd() * .16 : 1, dy = k > 0 && k < 6 ? (rnd() - .5) * .22 : 0;
-      return [Math.cos(a) * r * j, y + dy, Math.sin(a) * r * j * .8];
-    }));
-    const tris = [];
-    for (let k = 0; k < rings.length - 1; k++) for (let i = 0; i < N; i++) { const n = (i + 1) % N; tris.push([P[k][i], P[k][n], P[k + 1][i]], [P[k][n], P[k + 1][n], P[k + 1][i]]); }
-    for (let i = 1; i < N - 1; i++) tris.push([P[0][0], P[0][i + 1], P[0][i]], [P[6][0], P[6][i], P[6][i + 1]]);
-    const shards = tris.map(t => {
-      const m = mid(t), inner = [m[0] * .12, m[1] * .72, m[2] * .12];
-      const sh = solid([...t, inner], [0, 1, 1, 1]);
-      sh.d = [m[0] * 2.4, m[1] * .9, m[2] * 2.4 + .3].map(v => v * (.55 + rnd() * .75));
-      sh.axis = norm([rnd() - .5, rnd() - .5, rnd() - .5]); sh.spin = rnd() * 7 - 3.5; sh.k = rnd();
-      return sh;
+  /* ---------- the mark: an S of four threads, round in section; "open" fans them apart, "grow" pulls them out ---------- */
+  const threads = (() => {
+    const K = 0.0355, RAD = 2.35 * K, SEG = 84, SIDE = 12, data = [];
+    [[-11.1, -8, -38], [-3.7, -18, -28], [3.7, -28, -18], [11.1, -38, -8]].forEach(([o, e1, e2], idx) => {
+      const pts = [], arc = (cy, r, a0, a1, n) => { for (let i = 0; i < n; i++) { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180, d = Math.sign(a1 - a0);
+        pts.push([r * Math.cos(a) * K, -(cy + r * Math.sin(a)) * K, -Math.sin(a) * d, -Math.cos(a) * d]); } };
+      arc(-18, 18 + o, e1, -270, SEG); arc(18, 18 - o, -90, 180 + e2, SEG);
+      { const a = (180 + e2) * Math.PI / 180, r = 18 - o; pts.push([r * Math.cos(a) * K, -(18 + r * Math.sin(a)) * K, -Math.sin(a), -Math.cos(a)]); }
+      /* rings along the thread; three extra at each end close it with a round cap */
+      const last = pts.length - 1, rings = [], cap = [90, 60, 30];
+      cap.forEach(d => rings.push([pts[0], -Math.sin(d * Math.PI / 180), Math.cos(d * Math.PI / 180), 0]));
+      pts.forEach((q, i) => rings.push([q, 0, 1, i / last]));
+      [30, 60, 90].forEach(d => rings.push([pts[last], Math.sin(d * Math.PI / 180), Math.cos(d * Math.PI / 180), 1]));
+      const at = (ring, j) => {
+        const [[x, y, tx, ty], push, w, s] = ring, f = j / SIDE * Math.PI * 2, c = Math.cos(f) * w, z = Math.sin(f) * w;
+        const nx = -ty * c + tx * push, ny = tx * c + ty * push;
+        return [x + nx * RAD, y + ny * RAD, z * RAD, nx, ny, z, s, idx - 1.5, f];
+      };
+      for (let i = 0; i < rings.length - 1; i++) for (let j = 0; j < SIDE; j++) {
+        const a = at(rings[i], j), b = at(rings[i], j + 1), c = at(rings[i + 1], j), d = at(rings[i + 1], j + 1);
+        data.push(...a, ...c, ...b, ...b, ...c, ...d);
+      }
     });
-    /* the heart: a small octahedron that shows only when the shell opens */
-    const R = .34, H = .72, eq = [[R, 0, 0], [0, 0, R], [-R, 0, 0], [0, 0, -R]];
-    const core = [];
-    for (const tip of [H, -H]) for (let i = 0; i < 4; i++) core.push(solid([eq[i], eq[(i + 1) % 4], [0, tip, 0], [0, 0, 0]], [2, 2, 2, 2]));
+    const count3 = data.length / 9;
 
-    const vs = `attribute vec3 aPos, aNor, aBary; attribute float aKind;
-      uniform mat3 uRot, uOwn; uniform vec3 uC, uOff; uniform vec4 uPlace; uniform vec2 uRes;
-      varying vec3 vN, vP, vO, vB; varying float vKind;
+    const vs = `attribute vec3 aPos, aNor, aEx;
+      uniform mat3 uRot; uniform vec3 uPlace; uniform vec2 uRes; uniform float uTime, uOpen;
+      varying vec3 vN, vP, vO, vEx;
       void main(){
-        vec3 own = uOwn * aPos;
-        vec3 p = uRot * (own * uPlace.w + uC + uOff);
-        vN = uRot * (uOwn * aNor); vP = p; vO = aPos + uC; vB = aBary; vKind = aKind;
+        /* apart: each thread turns by its own angle around the axis, steps back in depth and ripples like cloth */
+        float a = aEx.y * uOpen * 0.95, c = cos(a), s = sin(a);
+        mat3 own = mat3(c, 0.0, -s, 0.0, 1.0, 0.0, s, 0.0, c);
+        vec3 p = own * aPos;
+        float w = aEx.x * 9.0 + aEx.y * 1.3 + uTime * 1.5;
+        p += vec3(sin(w) * 0.16, cos(w * 0.8) * 0.1 + aEx.y * 0.12, aEx.y * 0.4) * uOpen;
+        p = uRot * p;
+        vN = uRot * (own * aNor); vP = p; vO = aPos; vEx = aEx;
         float persp = 9.0 / (9.0 - p.z);
-        vec2 s = uPlace.xy + vec2(p.x, -p.y) * uPlace.z * persp;
-        gl_Position = vec4(s.x / uRes.x * 2.0 - 1.0, 1.0 - s.y / uRes.y * 2.0, 0.0, 1.0);
+        vec2 q = uPlace.xy + vec2(p.x, -p.y) * uPlace.z * persp;
+        gl_Position = vec4(q.x / uRes.x * 2.0 - 1.0, 1.0 - q.y / uRes.y * 2.0, -p.z * 0.15, 1.0);
       }`;
     const fs = `precision highp float;
-      uniform float uTime, uAlpha, uOpen, uDpr, uH; uniform vec3 uLamp;
+      uniform float uTime, uAlpha, uGrow, uDpr, uH; uniform vec3 uLamp;
       uniform int uCount; uniform vec4 uRect[${MAX}];
-      varying vec3 vN, vP, vO, vB; varying float vKind;
+      varying vec3 vN, vP, vO, vEx;
       float lobe(vec3 r, vec3 d, float k){ return pow(max(dot(r, normalize(d)), 0.0), k); }
-      vec3 film(float x){ return 0.5 + 0.5 * cos(6.2831 * (x + vec3(0.0, 0.33, 0.67))); }
       void main(){
+        if (vEx.x > uGrow) discard;
         vec3 n = normalize(vN), v = normalize(vec3(0.0, 0.0, 9.0) - vP);
-        if (!gl_FrontFacing) n = -n;
         vec3 r = reflect(-v, n);
         float fr = pow(1.0 - max(dot(n, v), 0.0), 3.0);
-        float y = vO.y;
-        vec3 base = y > 0.7 ? mix(vec3(0.6, 0.09, 0.02), vec3(0.93, 0.75, 0.55), clamp((y - 0.7) / 0.7, 0.0, 1.0))
-                            : mix(vec3(1.0, 0.46, 0.12), vec3(0.6, 0.09, 0.02), clamp((y + 1.3) / 1.8, 0.0, 1.0));
-        base += vec3(0.25, 0.22, 0.2) * smoothstep(-0.9, -1.75, y);
-        /* a small studio of light strips, as in the film */
-        vec3 env = vec3(1.0, 0.94, 0.88) * lobe(r, vec3(-0.85, 0.25, 0.45), 14.0) * 1.3
-                 + vec3(1.0, 0.6, 0.38) * lobe(r, vec3(0.9, 0.15, 0.3), 18.0)
-                 + vec3(0.45, 1.0, 0.5) * lobe(r, vec3(0.0, -0.95, 0.3), 5.0) * 0.45
-                 + vec3(1.0) * lobe(r, vec3(0.15, 0.9, 0.35), 40.0)
-                 + vec3(1.0, 0.42, 0.17) * lobe(r, vec3(0.35, 0.0, -0.9), 6.0) * 0.7;
-        float hue = dot(n, vec3(0.55, 0.35, 0.2)) + vO.y * 0.16 + uTime * 0.07;
-        float sweep = pow(max(0.0, sin(vP.y * 1.7 + vP.x * 1.1 - uTime * 1.25)), 18.0);
-        float edge = 1.0 - smoothstep(0.0, 0.045, min(vB.x, min(vB.y, vB.z)));
-        float diff = 0.35 + 0.65 * max(dot(n, normalize(vec3(-0.45, 0.7, 0.55))), 0.0);
-        float spark = lobe(r, uLamp, 30.0);
-        vec3 c; float a;
-        if (vKind < 0.5) {
-          c = base * (diff * diff * 0.95 + 0.32) + env * 1.25;
-          c += film(hue) * (0.07 + 0.9 * fr) * 0.7 + film(hue + 0.3) * sweep * 0.5;
-          c += vec3(1.0, 0.8, 0.62) * (edge * (0.2 + 0.35 * fr) + spark * 0.7);
-          a = gl_FrontFacing ? mix(0.82, 0.93, uOpen) + 0.18 * fr : 0.97;
-        } else if (vKind < 1.5) {
-          /* inside: growth bands, fine veins and a warm glow toward the heart */
-          float depth = length(vO.xz * vec2(1.0, 1.25));
-          float band = 0.5 + 0.5 * sin(vO.y * 17.0 + sin(vO.x * 9.0 + vO.z * 7.0) * 1.8);
-          float vein = pow(1.0 - abs(sin(vO.x * 13.0 + vO.y * 6.0 + sin(vO.z * 11.0 + vO.y * 4.0) * 2.0)), 9.0);
-          c = mix(vec3(0.19, 0.035, 0.012), vec3(0.78, 0.24, 0.035), band * 0.55 + 0.25) * (0.55 + 0.6 * diff);
-          c += vec3(1.0, 0.45, 0.1) * (1.0 - smoothstep(0.05, 0.6, depth)) * 0.65;
-          c += vec3(1.0, 0.76, 0.45) * vein * 0.55 + film(hue * 1.6 + band * 0.25) * (0.1 + 0.5 * fr) + env * 0.45;
-          c += vec3(1.0, 0.72, 0.48) * edge * 0.55 + spark * 0.4;
-          a = mix(0.1, 0.97, uOpen);
-        } else {
-          c = mix(vec3(1.0, 0.38, 0.06), vec3(1.0, 0.86, 0.62), diff * 0.8) * (0.8 + 0.3 * sin(vO.y * 22.0 - uTime * 3.0)) + film(hue) * fr * 0.8 + env * 0.5 + edge * 0.5;
-          a = 0.96;
-        }
-        /* glass panels of the page stay in front of the crystal */
+        /* the logo's own ramp, light at the top left, deep at the bottom right */
+        float k = clamp(0.5 + (vO.x * 0.55 - vO.y * 0.8) * 0.32, 0.0, 1.0);
+        vec3 base = k < 0.5 ? mix(vec3(0.56, 0.71, 1.0), vec3(0.18, 0.38, 0.9), k * 2.0) : mix(vec3(0.18, 0.38, 0.9), vec3(0.1, 0.23, 0.66), k * 2.0 - 1.0);
+        /* a fine twist in the fibre */
+        base *= 0.95 + 0.05 * sin(vEx.z * 3.0 + vEx.x * 330.0);
+        float diff = 0.42 + 0.58 * max(dot(n, normalize(vec3(-0.45, 0.6, 0.65))), 0.0);
+        float sweep = pow(max(0.0, sin(vEx.x * 7.0 - uTime * 1.1)), 26.0);
+        vec3 c = base * (diff * 1.05 + 0.08);
+        c += vec3(0.8, 0.88, 1.0) * lobe(r, vec3(-0.6, 0.65, 0.5), 22.0) * 0.55;
+        c += vec3(0.3, 0.5, 1.0) * lobe(r, vec3(0.9, -0.1, 0.25), 8.0) * 0.4;
+        c += vec3(0.5, 0.68, 1.0) * (fr * 0.35 + sweep * 0.22) + vec3(0.7, 0.82, 1.0) * lobe(r, uLamp, 30.0) * 0.35;
+        /* glass panels of the page stay in front of the threads */
         vec2 css = vec2(gl_FragCoord.x / uDpr, uH - gl_FragCoord.y / uDpr);
         float veil = 1.0;
         for (int i = 0; i < ${MAX}; i++) {
@@ -1074,56 +1044,39 @@ function start() {
           vec2 q = abs(css - uRect[i].xy) - uRect[i].zw;
           if (q.x < -3.0 && q.y < -3.0) veil = 0.13;
         }
-        a = clamp(a, 0.0, 1.0) * uAlpha * veil;
+        float a = uAlpha * veil;
         gl_FragColor = vec4(min(c, vec3(1.0)) * a, a);
       }`;
     const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x);
       if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
     const p = gl.createProgram();
     gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
-    ['aPos', 'aNor', 'aBary', 'aKind'].forEach((n, i) => gl.bindAttribLocation(p, i, n));
+    ['aPos', 'aNor', 'aEx'].forEach((n, i) => gl.bindAttribLocation(p, i, n));
     gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
-    const u = {}; for (const n of ['uRot', 'uOwn', 'uC', 'uOff', 'uPlace', 'uRes', 'uTime', 'uAlpha', 'uOpen', 'uDpr', 'uH', 'uLamp', 'uCount', 'uRect']) u[n] = gl.getUniformLocation(p, n);
+    const u = {}; for (const n of ['uRot', 'uPlace', 'uRes', 'uTime', 'uAlpha', 'uOpen', 'uGrow', 'uDpr', 'uH', 'uLamp', 'uCount', 'uRect']) u[n] = gl.getUniformLocation(p, n);
     const vbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
 
-    const ident = [1, 0, 0, 0, 1, 0, 0, 0, 1];
-    function axisRot([x, y, z], a) {
-      const c = Math.cos(a), s = Math.sin(a), k = 1 - c;
-      return [c + x * x * k, y * x * k + z * s, z * x * k - y * s, x * y * k - z * s, c + y * y * k, z * y * k + x * s, x * z * k + y * s, y * z * k - x * s, c + z * z * k];
-    }
-    /* place: centre x, y and height in CSS px; open: 0 whole, 1 fully apart */
-    function draw({ x, y, h, rx, ry, open, alpha, time, lamp, rects, count, resW, resH, dpr }) {
+    /* place: centre x, y and height in CSS px; open: 0 the S, 1 threads fully apart */
+    function draw({ x, y, h, rx, ry, open, grow, alpha, time, lamp, rects, count, resW, resH, dpr }) {
       gl.useProgram(p);
       gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
-      [[0, 3, 0], [1, 3, 12], [2, 3, 24], [3, 1, 36]].forEach(([i, n, o]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 40, o); });
+      [0, 1, 2].forEach(i => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 36, i * 12); });
       const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
-      const rot = [cy, sy * sx, -sy * cx, 0, cx, sx, sy, -cy * sx, cy * cx];
-      gl.uniformMatrix3fv(u.uRot, false, rot);
-      gl.uniform4f(u.uPlace, x, y, h / 3.55, 1);
+      gl.uniformMatrix3fv(u.uRot, false, [cy, sy * sx, -sy * cx, 0, cx, sx, sy, -cy * sx, cy * cx]);
+      gl.uniform3f(u.uPlace, x, y, h / 3.75);
       gl.uniform2f(u.uRes, resW, resH);
-      gl.uniform1f(u.uTime, time); gl.uniform1f(u.uAlpha, alpha); gl.uniform1f(u.uOpen, Math.min(1, open * 2.2));
+      gl.uniform1f(u.uTime, time); gl.uniform1f(u.uAlpha, alpha); gl.uniform1f(u.uOpen, open); gl.uniform1f(u.uGrow, grow >= 1 ? 2 : grow);
       gl.uniform1f(u.uDpr, dpr); gl.uniform1f(u.uH, resH); gl.uniform3fv(u.uLamp, lamp);
       gl.uniform1i(u.uCount, count); gl.uniform4fv(u.uRect, rects);
-      const depth = c => rot[2] * c[0] + rot[5] * c[1] + rot[8] * c[2];
-      const items = shards.map(sh => {
-        const k = Math.max(0, Math.min(1, open * 1.5 - sh.k * .5)), off = sh.d.map(v => v * k);
-        return { sh, k, off, z: depth([sh.c[0] + off[0], sh.c[1] + off[1], sh.c[2] + off[2]]) };
-      });
-      if (open > .02) for (const sh of core) items.push({ sh, k: 0, off: [0, 0, 0], core: true, z: depth(sh.c) });
-      items.sort((a, b) => a.z - b.z);                  /* far shards first */
+      gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      gl.enable(gl.CULL_FACE);
-      for (const it of items) {
-        gl.uniform3fv(u.uC, it.sh.c); gl.uniform3fv(u.uOff, it.off);
-        gl.uniformMatrix3fv(u.uOwn, false, it.core ? axisRot([0, 1, 0], time * .9) : it.k ? axisRot(it.sh.axis, it.sh.spin * it.k) : ident);
-        gl.uniform4f(u.uPlace, x, y, h / 3.55, it.core ? 1 : 1 - it.k * .28);
-        /* while whole the shards share their inner walls; draw the far half first so it reads as one stone */
-        gl.cullFace(gl.FRONT); gl.drawArrays(gl.TRIANGLES, it.sh.first, 12);
-        gl.cullFace(gl.BACK); gl.drawArrays(gl.TRIANGLES, it.sh.first, 12);
-      }
-      gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
-      for (let i = 1; i < 4; i++) gl.disableVertexAttribArray(i);
+      /* depth first, then colour, so a see-through thread never shows the one behind it */
+      gl.colorMask(false, false, false, false); gl.drawArrays(gl.TRIANGLES, 0, count3);
+      gl.colorMask(true, true, true, true); gl.depthFunc(gl.LEQUAL); gl.drawArrays(gl.TRIANGLES, 0, count3);
+      gl.depthFunc(gl.LESS); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+      for (let i = 1; i < 3; i++) gl.disableVertexAttribArray(i);
       gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     }
     return { draw };
@@ -1162,7 +1115,7 @@ function start() {
         q.x *= uVP.z / uVP.w;
         float r2 = dot(q * vec2(1.0, 0.85), q * vec2(1.0, 0.85));
         float pulse = 0.85 + 0.15 * sin(uTime * 1.6);
-        vec3 c = vec3(1.0, 0.45, 0.1) * (exp(-r2 * 2.6) * 0.32 + exp(-r2 * 8.0) * 0.2) * pulse * edge;
+        vec3 c = vec3(0.1, 0.24, 0.8) * (exp(-r2 * 2.6) * 0.32 + exp(-r2 * 8.0) * 0.2) * pulse * edge;
         gl_FragColor = vec4(c * uAlpha, 0.0);
       }`;
     const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x);
@@ -1174,7 +1127,7 @@ function start() {
     const u = n => gl.getUniformLocation(p, n);
     return { p, vp: u('uVP'), time: u('uTime'), alpha: u('uAlpha') };
   })();
-  /* a soft orange halo behind the mark, inside the stage box */
+  /* a soft blue halo behind the mark, inside the stage box */
   function halo(vx, vy, vw, vh, alpha) {
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -1226,7 +1179,9 @@ function start() {
     if (!S.drag) {
       S.ry += S.vy * dt; S.rx += S.vx * dt;
       S.vy *= Math.exp(-dt * 2.2); S.vx *= Math.exp(-dt * 3);
-      if (!calm) S.ry += dt * 0.32;
+      /* swings a little around its front, so the S always reads */
+      const home = Math.round(S.ry / 6.2832) * 6.2832 + (calm ? 0 : 0.42 * Math.sin(t * 0.55));
+      S.ry += (home - S.ry) * (1 - Math.exp(-dt * 1.1));
       S.rx += ((calm ? 0.06 : 0.06 + 0.09 * Math.sin(t * 0.4)) - S.rx) * (1 - Math.exp(-dt * 1.1));
     }
     const top = r.top + scrollY, leave = Math.max(innerHeight * 0.55, top + r.height * 0.6);
@@ -1247,14 +1202,14 @@ function start() {
     const burst = !calm && burstAge < 1 ? Math.pow(Math.sin(Math.PI * burstAge), 2) * 0.85 : 0;
     const crossing = Math.pow(Math.sin(Math.PI * Math.min(u, 8)), 2) * 0.62 * away;
     const leaving = Math.sin(Math.PI * away) * 0.55;
-    const open = Math.max(born, burst, crossing, leaving);
-    const alpha = Math.min(1, age / 0.5) * (1 - away * (narrow ? 0.45 : 0.22));
+    const open = Math.max(born * 0.6, burst, crossing, leaving);
+    const alpha = Math.min(1, age / 0.5) * (1 - away * (narrow ? 0.6 : 0.45));
     if (age > 1.3) window.__risenOnce = true;
     const k = W / cw;
     halo((x - h * 0.6) * k, H - (y + h * 0.6) * k, h * 1.2 * k, h * 1.2 * k, alpha * (1 - away * 0.4));
     gl.viewport(0, 0, W, H);
     const lx = (light.x - cx - x) / 300, ly = -(light.y - cy - y) / 300, ll = Math.hypot(lx, ly, 1);
-    crystal.draw({ x, y, h, rx: S.rx, ry: S.ry + (calm ? 0 : u * 2.2), open, alpha, time: t,
+    threads.draw({ x, y, h, rx: S.rx, ry: S.ry, open, grow: calm ? 1 : smooth(age / 1.6), alpha, time: t,
       lamp: [lx / ll, ly / ll, 1 / ll], rects, count, resW: cw, resH: ch, dpr: k });
   }
 
