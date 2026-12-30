@@ -7,7 +7,7 @@ related_targets: []
 
 # Home page (index.html)
 
-Scope: home page only; /bsafe/, /varka/, /myata/ untouched. Mode: Persuade. Audience and proof: see PRODUCT.md. Constraints: static GitHub Pages, RU/UK/EN in the I18N object, no invented claims. Contact: email preispodev@gmail.com, Telegram @Goreliyy. Build path: code-led (no image generation in this session).
+Scope: home page only; /bsafe/, /varka/, /myata/ untouched. Mode: Persuade. Audience and proof: see PRODUCT.md. Constraints: static GitHub Pages, RU/UK/EN in the I18N object, no invented claims. Contact: email preispodev@gmail.com, Telegram @shardcod3. Build path: code-led (no image generation in this session).
 
 ## Direction contract
 
